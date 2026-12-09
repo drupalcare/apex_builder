@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_industry
+    - node.type.apex_case_study
+    - taxonomy.vocabulary.apex_tx_industry
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_industry
+field_name: apex_case_study_industry
+entity_type: node
+bundle: apex_case_study
+label: Industry
+description: 'Client industry. Lets visitors filter case studies by industry segment.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      apex_tx_industry: apex_tx_industry
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

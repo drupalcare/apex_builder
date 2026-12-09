@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_square_xs
+    - image.style.apex_ri_square_sm
+    - image.style.apex_ri_square_md
+    - image.style.apex_ri_square_lg
+    - image.style.apex_ri_square_xl
+    - image.style.apex_ri_square_fallback
+  enforced:
+    module:
+      - apex_builder
+id: apex_square
+label: 'APEX Square (1:1)'
+mappings:
+  -
+    image_style: apex_ri_square_xs
+  -
+    image_style: apex_ri_square_sm
+  -
+    image_style: apex_ri_square_md
+  -
+    image_style: apex_ri_square_lg
+  -
+    image_style: apex_ri_square_xl
+fallback_image_style: apex_ri_square_fallback

@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_deliverables
+    - node.type.apex_service
+  module:
+    - text
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_deliverables
+field_name: apex_service_deliverables
+entity_type: node
+bundle: apex_service
+label: Deliverables
+description: 'What the client receives — list, document, code, training materials, etc. Use rich text for bullet lists.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

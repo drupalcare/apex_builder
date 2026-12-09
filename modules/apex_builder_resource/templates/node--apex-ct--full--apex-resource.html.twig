@@ -1,0 +1,180 @@
+{#
+/**
+ * @file
+ * Resource full page: no hero. Lede and byline beside a sticky get panel
+ * (cover, type, facts, up to two actions); then the family rail (Share,
+ * Topics) beside the about text and "more fields"
+ * (FAMILY F4, F21, F22, F23, F25; resource-display.md sections 1-2).
+ *
+ * The h1 is the page-title block, so it is not printed here. Every group
+ * prints only when one of its fields has a value. "More" is the family
+ * partial, fed everything this template does not design, so a field a site
+ * builder adds always shows. The action never points at this page (v1 rule,
+ * CD M2): a URL equal to the node itself prints no button.
+ *
+ * Variables added by ApexBuilderResourceCtHooks::preprocessNode():
+ * - apex_ct_author_portrait, apex_ct_author_role: the author's parts.
+ * - apex_ct_file_size: the file size, human readable (or absent).
+ * - apex_ct_comments: comment-type fields, printed after "more".
+ *
+ * @see \Drupal\apex_builder_resource\Hook\ApexBuilderResourceCtHooks
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{% set has_summary = content.apex_summary and not node.apex_summary.isEmpty %}
+{% set has_author = content.apex_author and not node.apex_author.isEmpty %}
+{% set has_date = content.apex_published_date and not node.apex_published_date.isEmpty %}
+{% set has_cover = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_type = content.apex_resource_type and not node.apex_resource_type.isEmpty %}
+{% set has_format = content.apex_resource_format and not node.apex_resource_format.isEmpty %}
+{% set has_length = content.apex_resource_length and not node.apex_resource_length.isEmpty %}
+{% set has_audience = content.apex_resource_audience and not node.apex_resource_audience.isEmpty %}
+{% set has_body = content.apex_body and not node.apex_body.isEmpty %}
+{% set format_label = has_format ? content.apex_resource_format[0]['#markup']|default('')|striptags|trim : '' %}
+{# The file formatter output is the access and cache gate: no file in the render array, no button. #}
+{% set file = content.apex_resource_file[0]['#file']|default(null) %}
+{% set file_cache = file ? content.apex_resource_file|render : '' %}
+{% set url_item = content.apex_resource_url[0]['#url']|default(null) %}
+{% set url_is_self = url_item and url_item.isRouted and url_item.routeName == 'entity.node.canonical' and url_item.routeParameters.node == node.id %}
+{% set has_url = url_item and not url_is_self and not node.apex_resource_url.isEmpty %}
+{% set url_title = node.apex_resource_url.0.title|default('')|trim %}
+{% set has_actions = file or has_url %}
+{% set has_facts = has_format or has_length or has_audience %}
+{% set has_panel = has_cover or has_type or has_facts or has_actions %}
+{% set body_h2 = has_body and node.apex_body.value|trim|lower starts with '<h2' %}
+{% set more_html %}{{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_summary', 'apex_author', 'apex_published_date', 'apex_featured_image', 'apex_resource_type', 'apex_resource_format', 'apex_resource_length', 'apex_resource_audience', 'apex_resource_file', 'apex_resource_url', 'apex_body', 'apex_share', 'apex_category', 'apex_tags', 'links')}, false) }}{% endset %}
+{% set rail_share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set rail_topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set has_rail = rail_share|trim is not empty or rail_topics|trim is not empty %}
+{% set has_more = more_html|trim is not empty %}
+{% set has_intro = has_summary or has_author or has_date %}
+{% set panel_only = has_panel and not has_intro and not has_body and not has_more %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-resource',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not has_rail ? 'apex-ct--no-rail',
+    panel_only ? 'apex-ct-resource--panel-only',
+    not has_panel ? 'apex-ct-resource--no-panel',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct-resource__layout">
+    {% if has_intro %}
+      <div class="apex-ct-resource__intro">
+        {% if has_summary %}
+          <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+        {% endif %}
+        {% if has_author or has_date %}
+          <div class="apex-ct__byline">
+            {% if has_author %}
+              <div class="apex-ct__author">
+                {% if apex_ct_author_portrait %}
+                  <div class="apex-ct__avatar">{{ apex_ct_author_portrait }}</div>
+                {% endif %}
+                <div class="apex-ct__by">{{ 'By'|t }} {{ content.apex_author }}</div>
+                {% if apex_ct_author_role %}
+                  <div class="apex-ct__role">{{ apex_ct_author_role }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% if has_date %}
+              <ul class="apex-ct__meta">
+                <li class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}<span class="visually-hidden">{{ 'Published'|t }} </span>{{ content.apex_published_date }}</li>
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if has_panel %}
+      <section class="apex-ct-resource__get" aria-label="{{ 'Get this resource'|t }}">
+        <div class="apex-ct-resource__get-inner">
+          {% if has_cover %}
+            <figure class="apex-ct__media apex-ct-resource__cover">{{ content.apex_featured_image }}</figure>
+          {% endif %}
+          <div class="apex-ct-resource__get-text">
+            {% if has_type %}
+              <div class="apex-ct__eyebrow">{{ content.apex_resource_type }}</div>
+            {% endif %}
+            {% if has_facts %}
+              <dl class="apex-ct__facts" aria-label="{{ 'Resource details'|t }}">
+                {% if has_format %}
+                  <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'description', path: apex_ct_icons.description}, false) }}{{ content.apex_resource_format['#title'] }}</dt><dd>{{ content.apex_resource_format }}</dd></div>
+                {% endif %}
+                {% if has_length %}
+                  <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_resource_length['#title'] }}</dt><dd>{{ content.apex_resource_length }}</dd></div>
+                {% endif %}
+                {% if has_audience %}
+                  <div>
+                    <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'group', path: apex_ct_icons.group}, false) }}{{ 'Who it is for'|t }}</dt>
+                    <dd>
+                      {{ include('@apex_builder/apex-ct-chips.html.twig', {items: content.apex_resource_audience, label: 'Who it is for'|t}, false) }}
+                    </dd>
+                  </div>
+                {% endif %}
+              </dl>
+            {% endif %}
+            {% if has_actions %}
+              <div class="apex-ct__actions">
+                {% if file %}
+                  <a class="button" href="{{ file_url(file.uri.value) }}" download>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'download', path: apex_ct_icons.download}, false) }} {% if format_label %}{{ 'Download @format'|t({'@format': format_label}) }}{% else %}{{ 'Download'|t }}{% endif %}</a>
+                  {% if format_label or apex_ct_file_size %}
+                    <p class="apex-ct-resource__note">{{ [format_label, apex_ct_file_size]|filter(part => part)|join(', ') }}</p>
+                  {% endif %}
+                {% endif %}
+                {% if has_url %}
+                  <a class="{{ file ? 'button button--secondary' : 'button' }}" href="{{ url_item.toString }}" target="_blank" rel="noopener">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'open_in_new', path: apex_ct_icons.open_in_new}, false) }} {{ url_title ?: 'Open resource'|t }}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span></a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+    {% if has_rail or has_body or has_more %}
+      <div class="apex-ct-resource__body">
+        <div class="apex-ct-resource__body-inner">
+          {% if has_rail %}
+            <aside class="apex-ct-resource__rail" aria-label="{{ 'Share and topics'|t }}">
+              {% if rail_share|trim is not empty %}
+                <div class="apex-ct-resource__rail-part">{{ rail_share }}</div>
+              {% endif %}
+              {% if rail_topics|trim is not empty %}
+                <div class="apex-ct-resource__rail-part">{{ rail_topics }}</div>
+              {% endif %}
+            </aside>
+          {% endif %}
+          <div class="apex-ct-resource__main">
+            {% if has_body %}
+              <section class="apex-ct-resource__about"{% if not body_h2 %} aria-labelledby="apex-ct-resource-about-{{ node.id }}"{% endif %}>
+                {% if not body_h2 %}
+                  <h2 id="apex-ct-resource-about-{{ node.id }}">{{ 'About this resource'|t }}</h2>
+                {% endif %}
+                <div class="apex-ct__prose">{{ content.apex_body }}</div>
+              </section>
+            {% endif %}
+            {{ more_html }}
+            {% if apex_ct_comments %}
+              {{ apex_ct_comments }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% elseif apex_ct_comments %}
+      <div class="apex-ct-resource__body">{{ apex_ct_comments }}</div>
+    {% endif %}
+  </div>
+</article>
+{% endif %}

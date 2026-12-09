@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_type
+    - node.type.apex_service
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_type
+field_name: apex_service_type
+entity_type: node
+bundle: apex_service
+label: 'Service type'
+description: 'High-level category — drives Schema.org serviceType.'
+required: true
+translatable: false
+default_value:
+  -
+    value: consulting
+default_value_callback: ''
+settings: {  }
+field_type: list_string

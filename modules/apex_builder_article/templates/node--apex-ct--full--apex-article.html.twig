@@ -1,0 +1,106 @@
+{#
+/**
+ * @file
+ * Article full page: lede, byline bar, hero, rail (share, topics) beside the
+ * prose, "more fields" (FAMILY F4, F20, F23, F25; article-display.md section 2).
+ *
+ * The h1 is the page-title block, so it is not printed here. Every group
+ * prints only when one of its fields has a value. The rail is the family
+ * partials Share and Topics; "more" is the family partial, fed everything this
+ * template does not design, so a field a site builder adds always shows.
+ *
+ * Variables added by ApexBuilderArticleCtHooks::preprocessNode():
+ * - apex_ct_author_portrait: render array of the author's square portrait.
+ * - apex_ct_author_role: render array of the author's role.
+ * - apex_ct_comments: comment-type fields, printed after "more".
+ *
+ * @see \Drupal\apex_builder_article\Hook\ApexBuilderArticleCtHooks
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{% set has_author = content.apex_author and not node.apex_author.isEmpty %}
+{% set has_category = content.apex_category and not node.apex_category.isEmpty %}
+{% set has_date = content.apex_published_date and not node.apex_published_date.isEmpty %}
+{% set has_time = content.apex_article_reading_time and not node.apex_article_reading_time.isEmpty %}
+{% set rail_share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set rail_topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: null, tags: content.apex_tags}, false) }}{% endset %}
+{% set has_rail = rail_share|trim is not empty or rail_topics|trim is not empty %}
+{% set has_main = content.apex_body and not node.apex_body.isEmpty %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-article',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not has_rail ? 'apex-ct--no-rail',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if content.apex_summary and not node.apex_summary.isEmpty %}
+    <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+  {% endif %}
+  {% if has_author or has_category or has_date or has_time %}
+    <div class="apex-ct__byline">
+      {% if has_author %}
+        <div class="apex-ct__author">
+          {% if apex_ct_author_portrait %}
+            <div class="apex-ct__avatar">{{ apex_ct_author_portrait }}</div>
+          {% endif %}
+          <div class="apex-ct__by">{{ 'By'|t }} {{ content.apex_author }}</div>
+          {% if apex_ct_author_role %}
+            <div class="apex-ct__role">{{ apex_ct_author_role }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if has_category or has_date or has_time %}
+        <ul class="apex-ct__meta">
+          {% if has_category %}
+            <li class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}{{ content.apex_category }}</li>
+          {% endif %}
+          {% if has_date %}
+            <li class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</li>
+          {% endif %}
+          {% if has_time %}
+            <li class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_article_reading_time }}</li>
+          {% endif %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+    <figure class="apex-ct__media apex-ct__hero">{{ content.apex_featured_image }}</figure>
+  {% endif %}
+  {% if has_rail or has_main %}
+    <div class="apex-ct-article__body">
+      {% if has_rail %}
+        <aside class="apex-ct-article__rail" aria-label="{{ 'Share and topics'|t }}">
+          {% if rail_share|trim is not empty %}
+            <div class="apex-ct-article__rail-part">{{ rail_share }}</div>
+          {% endif %}
+          {% if rail_topics|trim is not empty %}
+            <div class="apex-ct-article__rail-part">{{ rail_topics }}</div>
+          {% endif %}
+        </aside>
+      {% endif %}
+      <div class="apex-ct-article__main">
+        {% if has_main %}
+          <div class="apex-ct__prose">{{ content.apex_body }}</div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_summary', 'apex_author', 'apex_category', 'apex_published_date', 'apex_article_reading_time', 'apex_featured_image', 'apex_share', 'apex_tags', 'apex_body', 'links')}, false) }}
+  {% if apex_ct_comments %}
+    {{ apex_ct_comments }}
+  {% endif %}
+</article>
+{% endif %}

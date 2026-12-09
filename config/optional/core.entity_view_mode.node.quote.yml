@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - apex_builder
+id: node.quote
+label: Quote
+description: 'Embedded voice - a quote and who said it, no title link.'
+targetEntityType: node
+cache: true

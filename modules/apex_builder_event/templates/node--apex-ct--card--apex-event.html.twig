@@ -1,0 +1,66 @@
+{#
+/**
+ * @file
+ * Event card (F7, F8): media with the date tile over its corner, then body
+ * { type eyebrow, h3, summary, meta }.
+ *
+ * One link only: the h3. Without an image the tile joins the eyebrow line. Meta
+ * is the start time, the venue, the format when it is not in person, and the
+ * status word when the event is not simply scheduled.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-event',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set ev = apex_ct_event %}
+{% set tile = ev.tile %}
+{% set has_image = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_type = content.apex_event_type and not node.apex_event_type.isEmpty %}
+{% set has_start = content.apex_event_start and not node.apex_event_start.isEmpty %}
+{% set has_where = content.apex_event_location and not node.apex_event_location.isEmpty %}
+{% set has_mode = content.apex_event_attendance_mode and not node.apex_event_attendance_mode.isEmpty and node.apex_event_attendance_mode.value != 'offline' %}
+{% set has_status = ev.exceptional and content.apex_event_status and not node.apex_event_status.isEmpty %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% set tile_html %}{% if tile %}<time class="apex-ct-event__tile" datetime="{{ tile.datetime }}"><span class="visually-hidden">{{ tile.label }}</span><span class="apex-ct-event__tile-day" aria-hidden="true">{{ tile.day }}</span><span class="apex-ct-event__tile-month" aria-hidden="true">{{ tile.month }}</span></time>{% endif %}{% endset %}
+  {% if has_image %}
+    <figure class="apex-ct__media">{{ content.apex_featured_image }}{{ tile_html }}</figure>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if not has_image and (tile or has_type) %}
+      <div class="apex-ct-event__cardhead">
+        {{ tile_html }}
+        {% if has_type %}<div class="apex-ct__eyebrow">{{ content.apex_event_type }}</div>{% endif %}
+      </div>
+    {% elseif has_type %}
+      <div class="apex-ct__eyebrow">{{ content.apex_event_type }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if has_start or has_where or has_mode or has_status %}
+      <div class="apex-ct__meta">
+        {% if has_start %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_event_start }}</span>
+        {% endif %}
+        {% if has_where %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ content.apex_event_location }}</span>
+        {% endif %}
+        {% if has_mode %}
+          <span class="apex-ct__meta-item">{{ content.apex_event_attendance_mode }}</span>
+        {% endif %}
+        {% if has_status %}
+          <span class="apex-ct__meta-item apex-ct-event__word">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}{{ content.apex_event_status }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

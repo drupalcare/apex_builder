@@ -1,0 +1,191 @@
+{#
+/**
+ * @file
+ * Event full page (v2 "ticket" page). No h1 here, the page-title block owns it.
+ *
+ * Order: lede, head { hero | ticket }, layout { rail (Share, Topics, Listed) |
+ * main (About, body, more fields) | people (Organized by) }, Speakers band. The
+ * ticket holds the date tile, type and format, the date status, the facts and
+ * the one Register button. Every block prints only when its field has a value.
+ * DOM order is visual order.
+ *
+ * Variables:
+ * - apex_ct_event: built by ApexBuilderEventCtHooks (status, tile, date_status,
+ *   venue, register, online, online_primary).
+ *
+ * cspell:ignore nopeople norail noimage datestatus
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-event',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set ev = apex_ct_event %}
+{% set tile = ev.tile %}
+{% set has_image = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_type = content.apex_event_type and not node.apex_event_type.isEmpty %}
+{% set has_mode = content.apex_event_attendance_mode and not node.apex_event_attendance_mode.isEmpty %}
+{% set has_start = content.apex_event_start and not node.apex_event_start.isEmpty %}
+{% set has_end = content.apex_event_end and not node.apex_event_end.isEmpty %}
+{% set has_zone = content.apex_event_timezone and not node.apex_event_timezone.isEmpty %}
+{% set has_where = content.apex_event_location and not node.apex_event_location.isEmpty %}
+{% set has_price = content.apex_event_price and not node.apex_event_price.isEmpty %}
+{% set has_capacity = content.apex_event_capacity and not node.apex_event_capacity.isEmpty %}
+{% set has_status = ev.exceptional and content.apex_event_status and not node.apex_event_status.isEmpty %}
+{% set has_actions = ev.register or ev.online %}
+{% set has_ticket = tile or has_type or has_mode or has_status or has_start or has_where or has_price or has_capacity or has_actions %}
+{% set has_people = content.apex_event_organizer and not node.apex_event_organizer.isEmpty %}
+{% set has_speakers = content.apex_event_speakers and not node.apex_event_speakers.isEmpty %}
+{% set has_listed = content.apex_published_date and not node.apex_published_date.isEmpty %}
+{% set topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set has_rail = topics|trim is not empty or share|trim is not empty or has_listed %}
+{% set head_classes = ['apex-ct-event__head', not has_image ? 'apex-ct-event__head--noimage'] %}
+{% set layout_classes = ['apex-ct__layout', not has_people ? 'apex-ct__layout--nopeople', not has_rail ? 'apex-ct__layout--norail'] %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+    <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+  {% endif %}
+  {% if has_image or has_ticket %}
+    <div{{ create_attribute().addClass(head_classes) }}>
+      {% if has_image %}
+        <figure class="apex-ct__media">{{ content.apex_featured_image }}</figure>
+      {% endif %}
+      {% if has_ticket %}
+        <aside class="apex-ct__aside" aria-labelledby="apex-ct-event-facts-{{ node.id }}">
+          {% if has_status %}
+            <div class="apex-ct-event__status" role="note">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}{{ content.apex_event_status }}</div>
+          {% endif %}
+          {% if tile or has_type or has_mode or ev.date_status %}
+            <div class="apex-ct-event__ticket-top">
+              {% if tile %}
+                <time class="apex-ct-event__tile" datetime="{{ tile.datetime }}"><span class="visually-hidden">{{ tile.label }}</span><span class="apex-ct-event__tile-day" aria-hidden="true">{{ tile.day }}</span><span class="apex-ct-event__tile-month" aria-hidden="true">{{ tile.month }}</span></time>
+              {% endif %}
+              <div>
+                {% if has_type or has_mode %}
+                  <div class="apex-ct__eyebrow">
+                    {% if has_type %}<div>{{ content.apex_event_type }}</div>{% endif %}
+                    {% if has_mode %}<div>{{ content.apex_event_attendance_mode }}</div>{% endif %}
+                  </div>
+                {% endif %}
+                {% if ev.date_status %}
+                  <div class="apex-ct-event__datestatus">{{ ev.date_status }}</div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+          <h2 id="apex-ct-event-facts-{{ node.id }}" class="visually-hidden">{{ 'Event details'|t }}</h2>
+          {% if has_start or has_where or has_price or has_capacity %}
+            <dl class="apex-ct__facts">
+              {% if has_start %}
+                <div class="apex-ct-event__when">
+                  <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ 'When'|t }}</dt>
+                  <dd>
+                    {{ content.apex_event_start }}{% if has_end %} {{ 'to'|t }}<br>{{ content.apex_event_end }}{% endif %}
+                    {% if has_zone %}<div class="apex-ct-event__tz">{{ content.apex_event_timezone }}</div>{% endif %}
+                  </dd>
+                </div>
+              {% endif %}
+              {% if has_where %}
+                <div>
+                  <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ 'Where'|t }}</dt>
+                  <dd>
+                    {{ content.apex_event_location }}
+                    {% set venue = ev.venue %}
+                    {% if venue.street or venue.city or venue.region or venue.postal %}
+                      <address>
+                        {# Plain text parts: the field wrappers are block boxes, so joining
+                           around them put a space before the comma (F11). #}
+                        {% set street_text %}{{ venue.street }}{% endset %}
+                        {% set city_text %}{{ venue.city }}{% endset %}
+                        {% set region_text %}{{ venue.region }}{% endset %}
+                        {% set postal_text %}{{ venue.postal }}{% endset %}
+                        {% set place_line = [city_text|striptags|trim, region_text|striptags|trim]|filter(v => v is not empty)|join(', ') %}
+                        {% set place_line = [place_line, postal_text|striptags|trim]|filter(v => v is not empty)|join(' ') %}
+                        {% if venue.street %}{{ street_text|striptags|trim|raw }}<br>{% endif %}
+                        {{ place_line|raw }}
+                      </address>
+                    {% endif %}
+                  </dd>
+                </div>
+              {% endif %}
+              {% if has_price %}
+                <div>
+                  <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'sell', path: apex_ct_icons.sell}, false) }}{{ 'Price'|t }}</dt>
+                  <dd>{{ content.apex_event_price }}{% if content.apex_event_currency and not node.apex_event_currency.isEmpty %} {{ content.apex_event_currency }}{% endif %}</dd>
+                </div>
+              {% endif %}
+              {% if has_capacity %}
+                <div>
+                  <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'group', path: apex_ct_icons.group}, false) }}{{ 'Places'|t }}</dt>
+                  <dd>{{ content.apex_event_capacity }}</dd>
+                </div>
+              {% endif %}
+            </dl>
+          {% endif %}
+          {% if has_actions %}
+            <div class="apex-ct__actions">
+              {{ ev.register }}
+              {% if ev.online %}
+                {% if ev.online_primary %}
+                  {{ ev.online }}
+                {% else %}
+                  <span class="apex-ct-event__online-wrap">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'open_in_new', path: apex_ct_icons.open_in_new}, false) }}{{ ev.online }}</span>
+                {% endif %}
+              {% endif %}
+            </div>
+          {% endif %}
+        </aside>
+      {% endif %}
+    </div>
+  {% endif %}
+  <div{{ create_attribute().addClass(layout_classes) }}>
+    {% if has_rail %}
+      <aside class="apex-ct__rail" aria-label="{{ 'Share and topics'|t }}">
+        {% if share|trim is not empty %}
+          <div class="apex-ct__share">{{ share }}</div>
+        {% endif %}
+        {% if topics|trim is not empty %}
+          <div class="apex-ct__topics">{{ topics }}</div>
+        {% endif %}
+        {% if has_listed %}
+          <div class="apex-ct__meta"><div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ 'Listed'|t }} {{ content.apex_published_date }}</div></div>
+        {% endif %}
+      </aside>
+    {% endif %}
+    <div class="apex-ct__main">
+      {% if (content.apex_body and not node.apex_body.isEmpty) %}
+        <p class="apex-ct__eyebrow">{{ 'About this event'|t }}</p>
+        <div class="apex-ct__prose">{{ content.apex_body }}</div>
+      {% endif %}
+      {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('title', 'apex_short_title', 'apex_summary', 'apex_featured_image', 'apex_event_type', 'apex_event_attendance_mode', 'apex_event_status', 'apex_event_start', 'apex_event_end', 'apex_event_timezone', 'apex_event_location', 'apex_event_price', 'apex_event_currency', 'apex_event_capacity', 'apex_event_register_url', 'apex_event_online_url', 'apex_body', 'apex_event_organizer', 'apex_category', 'apex_tags', 'apex_published_date', 'apex_event_speakers', 'apex_share', 'links')}, false) }}
+    </div>
+    {% if has_people %}
+      <aside class="apex-ct-event__people" aria-labelledby="apex-ct-event-org-{{ node.id }}">
+        <h2 id="apex-ct-event-org-{{ node.id }}">{{ 'Organized by'|t }}</h2>
+        <div class="apex-ct__people">{{ content.apex_event_organizer }}</div>
+      </aside>
+    {% endif %}
+  </div>
+  {% if has_speakers %}
+    <section class="apex-ct-event__speakers" aria-labelledby="apex-ct-event-speakers-{{ node.id }}">
+      <h2 id="apex-ct-event-speakers-{{ node.id }}">{{ 'Speakers'|t }}</h2>
+      <div class="apex-ct-event__speakers-list">{{ content.apex_event_speakers }}</div>
+    </section>
+  {% endif %}
+</article>
+{% endif %}

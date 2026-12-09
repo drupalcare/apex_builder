@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_type
+    - node.type.apex_event
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_type
+field_name: apex_event_type
+entity_type: node
+bundle: apex_event
+label: 'Event type'
+description: 'What kind of event — drives Schema.org subtype (Conference, EducationEvent, BusinessEvent, etc.).'
+required: true
+translatable: false
+default_value:
+  -
+    value: conference
+default_value_callback: ''
+settings: {  }
+field_type: list_string

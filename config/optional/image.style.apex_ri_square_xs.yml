@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_xs
+label: 'APEX Square XS 480x480'
+effects:
+  71efd4d7-4355-5e02-8472-8ded3a9510e0:
+    uuid: 71efd4d7-4355-5e02-8472-8ded3a9510e0
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  059cd9e3-85f5-50b6-8c5e-1bce602faa3a:
+    uuid: 059cd9e3-85f5-50b6-8c5e-1bce602faa3a
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 480
+      height: 480
+      anchor: center-center

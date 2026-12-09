@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_announcement_expires
+    - node.type.apex_announcement
+  module:
+    - datetime
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.apex_announcement_expires
+field_name: apex_announcement_expires
+entity_type: node
+bundle: apex_announcement
+label: 'Expires on'
+description: 'When this announcement becomes stale. v1.0: drives Views filter to hide after date. v1.1+: optional Scheduler integration auto-unpublishes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

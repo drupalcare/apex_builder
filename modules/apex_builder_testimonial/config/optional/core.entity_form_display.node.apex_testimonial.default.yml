@@ -1,0 +1,288 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_testimonial.apex_meta_description
+    - field.field.node.apex_testimonial.apex_short_title
+    - field.field.node.apex_testimonial.apex_featured_image
+    - field.field.node.apex_testimonial.apex_social_image
+    - field.field.node.apex_testimonial.apex_tags
+    - field.field.node.apex_testimonial.apex_testimonial_author_name
+    - field.field.node.apex_testimonial.apex_testimonial_author_role
+    - field.field.node.apex_testimonial.apex_testimonial_company
+    - field.field.node.apex_testimonial.apex_testimonial_company_url
+    - field.field.node.apex_testimonial.apex_testimonial_date
+    - field.field.node.apex_testimonial.apex_testimonial_quote
+    - field.field.node.apex_testimonial.apex_testimonial_stars
+    - field.field.node.apex_testimonial.apex_testimonial_subject
+    - image.style.medium
+    - node.type.apex_testimonial
+  module:
+    - datetime
+    - field_group
+    - image
+    - link
+    - path
+    - text
+  enforced:
+    module:
+      - apex_builder_testimonial
+third_party_settings:
+  field_group:
+    group_seo:
+      children:
+        - apex_short_title
+        - apex_meta_description
+      label: 'SEO and sharing'
+      region: content
+      parent_name: ''
+      weight: 8
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: 'How this page appears in search results and when shared. Leave empty and the page title and summary are used.'
+        required_fields: false
+    group_content:
+      children:
+        - apex_testimonial_subject
+        - apex_testimonial_quote
+      label: Content
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_author:
+      children:
+        - apex_testimonial_author_name
+        - apex_testimonial_author_role
+        - apex_testimonial_company
+        - apex_testimonial_company_url
+      label: Author
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_details:
+      children:
+        - apex_testimonial_stars
+        - apex_testimonial_date
+      label: Details
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_media:
+      children:
+        - apex_featured_image
+        - apex_social_image
+      label: Media
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_taxonomy:
+      children:
+        - apex_tags
+      label: Taxonomy
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+id: node.apex_testimonial.default
+targetEntityType: node
+bundle: apex_testimonial
+mode: default
+content:
+  apex_meta_description:
+    type: string_textarea
+    weight: 90
+    region: content
+    settings:
+      rows: 3
+      placeholder: 'Search-result sentence, 50-160 characters'
+    third_party_settings: {  }
+  apex_short_title:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Short title for cards and tabs (max 60)'
+    third_party_settings: {  }
+  apex_featured_image:
+    type: image_image
+    weight: 30
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_social_image:
+    type: image_image
+    weight: 31
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_tags:
+    type: entity_reference_autocomplete_tags
+    weight: 41
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_testimonial_author_name:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_testimonial_author_role:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_testimonial_company:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_testimonial_company_url:
+    type: link_default
+    weight: 13
+    region: content
+    settings:
+      placeholder_url: 'https://'
+      placeholder_title: ''
+    third_party_settings: {  }
+  apex_testimonial_date:
+    type: datetime_default
+    weight: 21
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_testimonial_quote:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: 'The testimonial text...'
+    third_party_settings: {  }
+  apex_testimonial_stars:
+    type: number
+    weight: 20
+    region: content
+    settings:
+      placeholder: '5'
+    third_party_settings: {  }
+  apex_testimonial_subject:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: 'What is being reviewed (product/service/org name)'
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 60
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 70
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 75
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 80
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 78
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Internal label (e.g., "Acme — Sarah Chen 2026")'
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 90
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

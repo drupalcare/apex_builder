@@ -1,0 +1,42 @@
+services:
+
+  logger.channel.apex_builder_ai_bridge:
+    parent: logger.channel_base
+    arguments: ['apex_builder_ai_bridge']
+
+  # Decorates the seam Compose and Assist use, which apex_ai_bridge cannot
+  # reach: apex_builder_ai.services.yml:12-13 injects the apex_ai_gateway
+  # providers directly, bypassing `apex_ai_gateway.gateway`.
+  #
+  # All five consumers go through this id:
+  #   apex_builder_compose.services.yml:57, :73
+  #   apex_builder_assist.services.yml:21, :29, :52
+  #
+  # `@flood` and `@current_user` enforce the per-user cap (see
+  # DrupalAiBuilderGateway::FLOOD_EVENT).
+  apex_builder_ai_bridge.gateway:
+    class: Drupal\apex_builder_ai_bridge\Service\Gateway\DrupalAiBuilderGateway
+    decorates: apex_builder_ai.gateway
+    arguments:
+      - '@.inner'
+      - '@ai.provider'
+      - '@apex_builder_ai.json_response_parser'
+      - '@logger.channel.apex_builder_ai_bridge'
+      - '@flood'
+      - '@current_user'
+
+  # Puts the APEX Editor chat on the node forms where content is written.
+  #
+  # `@?` on the profile provider: apex_builder_assist is not a dependency, the
+  # tools that need it declare `module_dependencies`, and without it the
+  # surface never appears.
+  apex_builder_ai_bridge.editor_surface:
+    class: Drupal\apex_builder_ai_bridge\Service\Chat\EditorSurface
+    arguments:
+      - '@module_handler'
+      - '@plugin.manager.block'
+      - '@entity_type.manager'
+      - '@current_user'
+      - '@?Drupal\apex_builder_assist\Service\Assist\AssistProfileProviderInterface'
+
+  Drupal\apex_builder_ai_bridge\Service\Chat\EditorSurfaceInterface: '@apex_builder_ai_bridge.editor_surface'

@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_status
+    - node.type.apex_event
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_status
+field_name: apex_event_status
+entity_type: node
+bundle: apex_event
+label: 'Event status'
+description: 'Schema.org EventStatusType — keep up to date as plans change so search engines surface accurate status.'
+required: true
+translatable: false
+default_value:
+  -
+    value: scheduled
+default_value_callback: ''
+settings: {  }
+field_type: list_string

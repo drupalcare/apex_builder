@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_address_region
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_address_region
+field_name: apex_location_address_region
+entity_type: node
+bundle: apex_location
+label: 'State / region'
+description: 'State, province, or region (e.g. "California", "Ontario", "Bavaria").'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

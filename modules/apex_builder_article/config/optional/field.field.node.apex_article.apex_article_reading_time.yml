@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_article_reading_time
+    - node.type.apex_article
+  enforced:
+    module:
+      - apex_builder_article
+id: node.apex_article.apex_article_reading_time
+field_name: apex_article_reading_time
+entity_type: node
+bundle: apex_article
+label: 'Reading time'
+description: 'Estimated reading time in minutes. Optional; can be manually set or auto-calculated from body word count via apex_builder service.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ' min read'
+field_type: integer

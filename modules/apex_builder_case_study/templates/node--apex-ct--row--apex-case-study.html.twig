@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Case study row (F13, no date column): h3 + summary | client, duration.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes).addClass('apex-ct--no-date') }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if (content.apex_case_study_client_name and not node.apex_case_study_client_name.isEmpty) or (content.apex_case_study_duration and not node.apex_case_study_duration.isEmpty) %}
+    <div class="apex-ct__meta">
+      {% if (content.apex_case_study_client_name and not node.apex_case_study_client_name.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'corporate_fare', path: apex_ct_icons.corporate_fare}, false) }}<span class="visually-hidden">{{ content.apex_case_study_client_name['#title'] }} </span>{{ content.apex_case_study_client_name }}</span>
+      {% endif %}
+      {% if (content.apex_case_study_duration and not node.apex_case_study_duration.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}<span class="visually-hidden">{{ content.apex_case_study_duration['#title'] }} </span>{{ content.apex_case_study_duration }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

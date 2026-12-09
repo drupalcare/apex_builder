@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_testimonial_company_url
+    - node.type.apex_testimonial
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_testimonial
+id: node.apex_testimonial.apex_testimonial_company_url
+field_name: apex_testimonial_company_url
+entity_type: node
+bundle: apex_testimonial
+label: 'Author company URL'
+description: 'Optional link to the company website.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_announcement_type
+    - node.type.apex_announcement
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.apex_announcement_type
+field_name: apex_announcement_type
+entity_type: node
+bundle: apex_announcement
+label: Type
+description: 'Classification of the announcement.'
+required: false
+translatable: false
+default_value:
+  -
+    value: company_update
+default_value_callback: ''
+settings: {  }
+field_type: list_string

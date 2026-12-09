@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event_attendance_mode
+field_name: apex_event_attendance_mode
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: offline
+      label: In-person
+    -
+      value: online
+      label: Online
+    -
+      value: mixed
+      label: 'Hybrid (in-person and online)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

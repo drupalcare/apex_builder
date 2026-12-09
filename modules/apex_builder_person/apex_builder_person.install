@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for apex_builder_person.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_builder\Helper\BundleReferenceCleanup;
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Other bundles (announcement, article, case_study, event, resource, service)
+ * have entity_reference fields targeting apex_person. Clean them up here
+ * before Drupal's cascade fires, to avoid noisy "no longer has any valid
+ * bundle" errors and orphaned fields on partial uninstalls.
+ */
+function apex_builder_person_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  BundleReferenceCleanup::removeReferencesTo('node', 'apex_person');
+}

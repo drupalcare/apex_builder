@@ -1,0 +1,8 @@
+# Type-only look of apex_service (full page parts, fact panel rows, checklist).
+# Unlayered like the family it builds on; attached by ApexBuilderServiceCtHooks.
+ct:
+  css:
+    theme:
+      css/apex-builder-service.css: {}
+  dependencies:
+    - apex_builder/ct-family

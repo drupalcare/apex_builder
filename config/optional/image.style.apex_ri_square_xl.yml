@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_xl
+label: 'APEX Square XL 1440x1440'
+effects:
+  7ccf40f1-d05e-5586-9f6a-2969666f7a56:
+    uuid: 7ccf40f1-d05e-5586-9f6a-2969666f7a56
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  8a9f9d25-d51d-50d7-b43f-4fa69fc8f042:
+    uuid: 8a9f9d25-d51d-50d7-b43f-4fa69fc8f042
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1440
+      height: 1440
+      anchor: center-center

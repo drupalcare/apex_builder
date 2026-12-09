@@ -1,0 +1,44 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service_pricing_model
+field_name: apex_service_pricing_model
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: fixed
+      label: 'Fixed price'
+    -
+      value: hourly
+      label: Hourly
+    -
+      value: monthly
+      label: 'Monthly subscription'
+    -
+      value: annually
+      label: 'Annual subscription'
+    -
+      value: project
+      label: 'Per project'
+    -
+      value: custom_quote
+      label: 'Custom quote'
+    -
+      value: free
+      label: Free
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

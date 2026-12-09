@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_summary
+    - node.type.apex_case_study
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_summary
+field_name: apex_summary
+entity_type: node
+bundle: apex_case_study
+label: Summary
+description: 'Short summary used in case study listings, social cards, and SEO meta description.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

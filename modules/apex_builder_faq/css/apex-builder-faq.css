@@ -1,0 +1,286 @@
+/**
+ * @file
+ * The FAQ's parts of the content-type look (FAMILY F9, F13, F14; faq-display.md).
+ *
+ * Everything shared (card box, row flex, chips, more fields, share) lives in
+ * css/apex-ct-family.css; only what is unique to the FAQ is here: the question
+ * strip, the answer sheet with its left rail, the accordion index and the
+ * card's "Read the answer" cue.
+ *
+ * Unlayered on purpose, like css/apex-ct-family.css: paragraphs_bundles and APEX
+ * integration CSS are unlayered, so a layered rule here would lose to them.
+ * Tokens only; the node is the family's `apex-ct` size container.
+ */
+
+/* Question strip: only when the question differs from the title. */
+.apex-faq-full .apex-ct-faq__question {
+  display: grid;
+  gap: var(--apex-space-2xs);
+  max-inline-size: 68ch;
+  padding: var(--apex-space-m);
+  background: var(--apex-ct-tint);
+  border-radius: var(--apex-radius-lg);
+}
+
+.apex-faq-full .apex-ct-faq__question-text {
+  margin: 0;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+  text-wrap: pretty;
+}
+
+/* Answer sheet: the answer first in the DOM; the rail follows it. */
+.apex-faq-full .apex-ct-faq__body {
+  display: grid;
+  gap: var(--apex-space-xl);
+}
+
+.apex-faq-full .apex-ct-faq__answer {
+  order: 1;
+  display: grid;
+  gap: var(--apex-space-xs);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.apex-faq-full .apex-ct-faq__answer .apex-ct__prose > :first-child {
+  margin-block-start: 0;
+}
+
+.apex-faq-full .apex-ct-faq__rail {
+  order: 2;
+  display: grid;
+  gap: var(--apex-space-l);
+  align-content: start;
+  padding-block-start: var(--apex-space-m);
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-faq-full .apex-ct-faq__part {
+  display: grid;
+  gap: var(--apex-space-2xs);
+  align-content: start;
+}
+
+.apex-faq-full .apex-ct-faq__figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--apex-ratio-photo);
+  object-fit: cover;
+  border-radius: var(--apex-radius-lg);
+}
+
+/* FX5: one column at every width. The answer is capped at 760px and the
+   rail ("All questions") always sits UNDER it, never in a side column. */
+.apex-faq-full .apex-ct-faq__body {
+  max-inline-size: 760px;
+}
+
+/* Phone: the picture stays small instead of filling the width. */
+@container apex-ct (width < 30rem) {
+  .apex-faq-full .apex-ct-faq__figure {
+    max-inline-size: 12rem;
+  }
+}
+
+.apex-faq-full .apex-ct-faq__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: var(--apex-font-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.apex-faq-full .apex-ct-faq__all:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Card: the "Read the answer" cue is a span (one link per card, F8). */
+.apex-faq-card .apex-ct__meta-item {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-link);
+}
+
+/* Accordion (VVJ:vvja): the index page and the "More questions" block. The
+   wrapper class comes from the view's css_class option. */
+.apex-faq-index {
+  max-inline-size: 52rem;
+}
+
+.apex-faq-index .global-toggle {
+  display: flex;
+  justify-content: end;
+  margin-block-end: var(--apex-space-2xs);
+}
+
+.apex-faq-index .vvja-item {
+  border-block-end: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-faq-index .vvja-item:first-of-type {
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+/* vvja gives every trigger class "button": undo apex_theme's button look inside
+   the accordion only, or each question renders as a filled button. */
+.apex-faq-index .button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+  inline-size: 100%;
+  min-block-size: 3rem;
+  margin: 0;
+  padding: var(--apex-space-s) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--r-heading);
+  font: inherit;
+  text-align: start;
+}
+
+.apex-faq-index .global-toggle .button {
+  inline-size: auto;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  justify-content: center;
+  padding: 0;
+  color: var(--r-link);
+}
+
+.apex-faq-index .btn-inner {
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+  text-wrap: pretty;
+}
+
+/* The accordion buttons carry the theme's .button class, whose hover adds a
+   1px margin-top and a translateY lift: the row grew 57px -> 58px and the whole
+   list shook (owner, 2026-10-21, measured). An accordion row stays still on
+   hover: no margin, no lift, no underline; only the background tints. */
+.apex-faq-index .vvja-item .vvja-button,
+.apex-faq-index .vvja-item .vvja-button:hover,
+.apex-faq-index .vvja-item .vvja-button:focus,
+.apex-faq-index .vvja-item .vvja-button:active {
+  margin-block: 0;
+  transform: none;
+  transition-property: color, background-color;
+}
+
+.apex-faq-index .single-toggle {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The state icon is Material expand_more; open turns it 180 degrees. */
+.apex-faq-index .vvja-button[aria-expanded="true"] .single-toggle svg {
+  transform: rotate(180deg);
+}
+
+.apex-faq-index .vvja-pane-inner {
+  padding-block-end: var(--apex-space-m);
+}
+
+/* An answer in a pane reads one step smaller than on the full page. */
+.apex-faq-index .apex-ct__prose {
+  font-size: var(--apex-text-base);
+}
+
+.apex-faq-index .apex-ct__prose h2 {
+  margin-block-start: var(--apex-space-l);
+  font-size: var(--apex-text-xl);
+}
+
+.apex-faq-index .apex-ct__prose h3 {
+  font-size: var(--apex-text-lg);
+}
+
+/* The "Open this question" link is the last element of the pane (Views field
+   view_node, no wrapper). */
+.apex-faq-index .vvja-pane-inner > a:last-child {
+  display: inline-block;
+  margin-block-start: var(--apex-space-s);
+  font-size: var(--apex-text-xs);
+}
+
+/* The injected state icons are plain svg without a size. */
+.apex-faq-index :is(.single-toggle, .group-toggle) svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .apex-faq-index .single-toggle svg {
+    transition: transform 0.2s;
+  }
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-faq-full,
+  .apex-faq-card,
+  .apex-faq-row,
+  .apex-faq-compact,
+  .apex-faq-full *,
+  .apex-faq-card *,
+  .apex-faq-row *,
+  .apex-faq-compact *,
+  .apex-faq-full *::before,
+  .apex-faq-card *::before,
+  .apex-faq-row *::before,
+  .apex-faq-compact *::before,
+  .apex-faq-full *::after,
+  .apex-faq-card *::after,
+  .apex-faq-row *::after,
+  .apex-faq-compact *::after,
+  .apex-faq-index,
+  .apex-faq-index * {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-faq-card :is(.apex-ct__meta, .apex-ct__eyebrow) {
+    color: CanvasText;
+  }
+
+  .apex-faq-full .apex-ct-faq__question {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-faq-full .apex-icon,
+  .apex-faq-card .apex-icon,
+  .apex-faq-index svg {
+    fill: CanvasText;
+  }
+
+  .apex-faq-full .apex-ct-faq__question {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-faq-full .apex-ct-faq__rail {
+    position: static;
+  }
+
+  .apex-faq-full .apex-ct__media img {
+    break-inside: avoid;
+  }
+
+  .apex-faq-index .vvja-pane {
+    display: block;
+  }
+}

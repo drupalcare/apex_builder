@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_lg
+label: 'APEX Logo LG 384x192'
+effects:
+  ea5c1ea3-38a0-5256-82b1-b94ecd01bdaa:
+    uuid: ea5c1ea3-38a0-5256-82b1-b94ecd01bdaa
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  ceefe4d7-4c0f-5299-b381-72ee7d628858:
+    uuid: ceefe4d7-4c0f-5299-b381-72ee7d628858
+    id: image_scale
+    weight: 2
+    data:
+      width: 384
+      height: 192
+      upscale: false

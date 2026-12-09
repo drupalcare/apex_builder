@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_type
+    - node.type.apex_resource
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_type
+field_name: apex_resource_type
+entity_type: node
+bundle: apex_resource
+label: 'Resource type'
+description: 'What kind of resource — drives Schema.org subtype (Book for ebook, Report, HowTo for guide, etc.).'
+required: true
+translatable: false
+default_value:
+  -
+    value: whitepaper
+default_value_callback: ''
+settings: {  }
+field_type: list_string

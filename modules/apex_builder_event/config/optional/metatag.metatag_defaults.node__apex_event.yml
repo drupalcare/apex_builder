@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_event
+  module:
+    - metatag
+    - schema_event
+id: node__apex_event
+label: 'Content: Event'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_event_description: '[node:apex_meta_description]'
+  schema_event_end_date: '[node:apex_event_end:date:custom:Y-m-d\TH:i:sP]'
+  schema_event_id: '[node:url]#event'
+  schema_event_image: 'a:2:{s:5:"@type";s:11:"ImageObject";s:3:"url";s:35:"[node:apex_social_image:entity:url]";}'
+  schema_event_location: 'a:3:{s:5:"@type";s:5:"Place";s:4:"name";s:39:"[node:apex_event_location:entity:title]";s:3:"url";s:37:"[node:apex_event_location:entity:url]";}'
+  schema_event_name: '[node:title]'
+  schema_event_organizer: 'a:3:{s:5:"@type";s:12:"Organization";s:4:"name";s:11:"[site:name]";s:3:"url";s:10:"[site:url]";}'
+  schema_event_start_date: '[node:apex_event_start:date:custom:Y-m-d\TH:i:sP]'
+  schema_event_type: Event
+  schema_event_url: '[node:url]'

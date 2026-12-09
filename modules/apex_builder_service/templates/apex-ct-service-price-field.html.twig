@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * The service price as one field (ServicePriceFormatter, for Views listings).
+ *
+ * Draws the 'compact' variant of apex-ct-service-price.html.twig, the one
+ * template that turns a price into markup, with no icon.
+ *
+ * Variables:
+ * - price: the ServicePrice result (never empty here).
+ * - model_label: the pricing model's label.
+ */
+#}
+{{ include('@apex_builder_service/apex-ct-service-price.html.twig', {price: price, model_label: model_label, field_label: '', variant: 'compact', icon_path: ''}, false) }}

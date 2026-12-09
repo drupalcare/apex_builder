@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_capacity
+    - node.type.apex_event
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_capacity
+field_name: apex_event_capacity
+entity_type: node
+bundle: apex_event
+label: Capacity
+description: 'Maximum number of attendees. Empty = unlimited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

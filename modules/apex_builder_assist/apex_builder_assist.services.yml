@@ -1,0 +1,69 @@
+services:
+
+  # Field-aware profiles: what each content type's fields mean.
+  apex_builder_assist.profile_provider:
+    class: Drupal\apex_builder_assist\Service\Assist\AssistProfileProvider
+
+  # Turns a profile + request into system/user prompts.
+  apex_builder_assist.prompt_builder:
+    class: Drupal\apex_builder_assist\Service\Assist\AssistPromptBuilder
+
+  # Guarantees hard-capped fields fit by trimming to a sentence boundary.
+  apex_builder_assist.sentence_trimmer:
+    class: Drupal\apex_builder_assist\Service\Assist\SentenceTrimmer
+
+  # Orchestrates profile + prompt + the AI gateway.
+  apex_builder_assist.assist_service:
+    class: Drupal\apex_builder_assist\Service\Assist\AssistService
+    arguments:
+      - '@apex_builder_assist.profile_provider'
+      - '@apex_builder_assist.prompt_builder'
+      - '@apex_builder_ai.gateway'
+      - '@apex_builder_assist.sentence_trimmer'
+
+  # Drafts a whole content type from one brief via the gateway's JSON mode.
+  apex_builder_assist.document_generator:
+    class: Drupal\apex_builder_assist\Service\Assist\DocumentGenerator
+    arguments:
+      - '@apex_builder_assist.profile_provider'
+      - '@apex_builder_ai.gateway'
+      - '@apex_builder_assist.sentence_trimmer'
+
+  # Lists the AI-fillable fields per content type (the "Skip fields" source).
+  apex_builder_assist.generatable_fields_provider:
+    class: Drupal\apex_builder_assist\Service\Assist\GeneratableFieldsProvider
+    arguments:
+      - '@apex_builder_assist.profile_provider'
+      - '@entity_field.manager'
+
+  # Creates + reuses a shared placeholder file for empty image fields.
+  apex_builder_assist.placeholder_image_provider:
+    class: Drupal\apex_builder_assist\Service\Assist\PlaceholderImageProvider
+    arguments:
+      - '@entity_type.manager'
+      - '@file.repository'
+      - '@file_system'
+      - '@extension.path.resolver'
+
+  # Suggests + safely resolves taxonomy terms (dedup; match-only for fixed).
+  apex_builder_assist.taxonomy_tagger:
+    class: Drupal\apex_builder_assist\Service\Assist\TaxonomyTagger
+    arguments:
+      - '@apex_builder_ai.gateway'
+      - '@entity_field.manager'
+      - '@entity_type.manager'
+
+  # Interface aliases for autowiring in the form/hook layer.
+  Drupal\apex_builder_assist\Service\Assist\AssistProfileProviderInterface: '@apex_builder_assist.profile_provider'
+  Drupal\apex_builder_assist\Service\Assist\AssistPromptBuilderInterface: '@apex_builder_assist.prompt_builder'
+  Drupal\apex_builder_assist\Service\Assist\SentenceTrimmerInterface: '@apex_builder_assist.sentence_trimmer'
+  Drupal\apex_builder_assist\Service\Assist\AssistServiceInterface: '@apex_builder_assist.assist_service'
+  Drupal\apex_builder_assist\Service\Assist\DocumentGeneratorInterface: '@apex_builder_assist.document_generator'
+  Drupal\apex_builder_assist\Service\Assist\TaxonomyTaggerInterface: '@apex_builder_assist.taxonomy_tagger'
+  Drupal\apex_builder_assist\Service\Assist\GeneratableFieldsProviderInterface: '@apex_builder_assist.generatable_fields_provider'
+  Drupal\apex_builder_assist\Service\Assist\PlaceholderImageProviderInterface: '@apex_builder_assist.placeholder_image_provider'
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_assist\Hook\ApexBuilderAssistHooks:
+    class: Drupal\apex_builder_assist\Hook\ApexBuilderAssistHooks
+    autowire: true

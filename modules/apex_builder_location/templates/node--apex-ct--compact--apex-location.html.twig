@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Location compact (F14): h3 (short title, else title) and the city.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-location',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if content.apex_short_title and not node.apex_short_title.isEmpty %}{{ content.apex_short_title }}{% else %}{{ label }}{% endif %}
+  {% if (content.apex_location_address_city and not node.apex_location_address_city.isEmpty) %}
+    <div class="apex-ct__meta">
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ content.apex_location_address_city }}</span>
+    </div>
+  {% endif %}
+</article>

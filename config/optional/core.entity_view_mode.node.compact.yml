@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - apex_builder
+id: node.compact
+label: Compact
+description: 'Dense line - title and one fact, nothing else.'
+targetEntityType: node
+cache: true

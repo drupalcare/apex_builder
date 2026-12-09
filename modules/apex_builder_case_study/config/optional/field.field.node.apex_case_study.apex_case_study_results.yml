@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_results
+    - node.type.apex_case_study
+  module:
+    - text
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_results
+field_name: apex_case_study_results
+entity_type: node
+bundle: apex_case_study
+label: Results
+description: 'Outcomes narrative — what changed for the client. Pair with the metrics field for hard numbers.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

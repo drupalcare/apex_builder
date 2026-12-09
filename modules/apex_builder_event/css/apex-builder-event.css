@@ -1,0 +1,468 @@
+/**
+ * @file
+ * Event-only parts. The shared card, row, compact, fact and "more fields"
+ * recipe is ct-family. Unlayered and scoped under .apex-ct-event (see
+ * apex_builder/ct-family). Colours are tokens only; sizes read the APEX tokens.
+ */
+
+/* The date tile: a calendar page. A <time>, the visible parts are decoration. */
+.apex-event-full .apex-ct-event__tile,
+.apex-event-card .apex-ct-event__tile,
+.apex-event-row .apex-ct-event__tile {
+  display: grid;
+  place-items: center;
+  min-inline-size: 5.5rem;
+  padding: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem);
+  border: var(--apex-border-thin, 1px) solid var(--r-border);
+  border-radius: var(--apex-radius-md, 0.25rem);
+  background: var(--r-background);
+  color: var(--r-text);
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.apex-event-full .apex-ct-event__tile-day,
+.apex-event-card .apex-ct-event__tile-day,
+.apex-event-row .apex-ct-event__tile-day {
+  font-size: var(--apex-text-2xl, 1.9531rem);
+  font-weight: var(--apex-font-bold, 700);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-event-full .apex-ct-event__tile-month,
+.apex-event-card .apex-ct-event__tile-month,
+.apex-event-row .apex-ct-event__tile-month {
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+  text-transform: uppercase;
+  letter-spacing: var(--apex-tracking-wide, 0.025em);
+}
+
+/* Full page: the head. Image 7/12 beside the ticket 5/12 from 60rem. */
+.apex-event-full .apex-ct-event__head {
+  display: grid;
+  gap: var(--apex-space-l, 2rem);
+}
+
+.apex-event-full .apex-ct-event__head .apex-ct__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--apex-radius-lg, 0.5rem);
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-event-full .apex-ct-event__head {
+    grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
+    align-items: stretch;
+  }
+
+  .apex-event-full .apex-ct-event__head--noimage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The ticket. The family fact panel is a sticky tinted block; here the ticket
+   is the first thing after the lede, so it never sticks. */
+.apex-event-full .apex-ct__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-space-m, 1.5rem);
+  min-inline-size: 0;
+  padding: var(--apex-space-l, 2rem);
+  border: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg, 0.5rem);
+  background-color: var(--apex-ct-tint);
+}
+
+.apex-event-full .apex-ct__aside .apex-ct__facts {
+  position: static;
+  padding: 0;
+  background: none;
+}
+
+.apex-event-full .apex-ct-event__ticket-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--apex-space-s, 1rem);
+  align-items: center;
+}
+
+.apex-event-full .apex-ct-event__ticket-top .apex-ct__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-space-s, 1rem);
+  margin: 0;
+}
+
+.apex-event-full .apex-ct__facts dt .apex-icon {
+  position: absolute;
+  inset-block-start: 0.1rem;
+  inset-inline-start: 0;
+  color: var(--r-text);
+}
+
+.apex-event-full .apex-ct__facts dd {
+  overflow-wrap: anywhere;
+}
+
+.apex-event-full .apex-ct-event__tz {
+  display: block;
+  font-size: var(--apex-text-xs, 0.875rem);
+  color: var(--apex-ct-muted);
+}
+
+.apex-event-full .apex-ct__facts address {
+  font-style: normal;
+}
+
+.apex-event-full .apex-ct-event__head--noimage .apex-ct__facts {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.apex-event-full .apex-ct-event__datestatus {
+  margin-block-start: var(--apex-space-3xs, 0.25rem);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+/* Field wrappers inside a fact line are inline, so "149 USD" and the venue
+   address read as lines, not as stacked blocks. */
+.apex-event-full .apex-ct__facts :is(dd, address) .field {
+  display: inline;
+}
+
+/* Status (not "scheduled"): a solid line that leads the ticket. Text plus icon,
+   never colour alone. On a listing it is a word in the meta line. */
+.apex-event-full .apex-ct-event__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem);
+  border-radius: var(--apex-radius-md, 0.25rem);
+  background: var(--r-text);
+  color: var(--r-background);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.apex-event-full .apex-ct-event__status :is(.field, .field__item) {
+  display: contents;
+}
+
+.apex-event-card .apex-ct__meta .apex-ct-event__word,
+.apex-event-row .apex-ct__meta .apex-ct-event__word,
+.apex-event-compact .apex-ct__meta .apex-ct-event__word {
+  font-weight: var(--apex-font-semibold, 600);
+  color: var(--r-text);
+}
+
+/* Actions: the one primary button (apex_theme's .button) and a quiet link. */
+.apex-event-full .apex-ct__actions {
+  display: grid;
+  gap: var(--apex-space-xs, 0.75rem);
+  justify-items: start;
+}
+
+.apex-event-full .apex-ct-event__head .apex-ct__actions .button {
+  inline-size: 100%;
+  justify-content: center;
+}
+
+.apex-event-full .apex-ct-event__online-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: var(--apex-font-medium, 500);
+}
+
+/* Body: rail LEFT | reading column | people RIGHT. DOM order is visual order.
+   Under 60rem one column, the rail a wrapping strip above the body. */
+.apex-event-full .apex-ct__layout {
+  display: grid;
+  gap: var(--apex-space-xl, 3rem);
+  margin-block-start: var(--apex-space-2xl, 4rem);
+  grid-template-areas:
+    "rail"
+    "main"
+    "people";
+}
+
+.apex-event-full .apex-ct__layout--norail {
+  grid-template-areas:
+    "main"
+    "people";
+}
+
+.apex-event-full .apex-ct__layout--nopeople {
+  grid-template-areas:
+    "rail"
+    "main";
+}
+
+.apex-event-full .apex-ct__layout--norail.apex-ct__layout--nopeople {
+  grid-template-areas: "main";
+}
+
+.apex-event-full .apex-ct__rail {
+  grid-area: rail;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-l, 2rem) var(--apex-space-xl, 3rem);
+  align-content: start;
+}
+
+.apex-event-full .apex-ct__main {
+  grid-area: main;
+  min-inline-size: 0;
+}
+
+.apex-event-full .apex-ct-event__people {
+  grid-area: people;
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-event-full .apex-ct__layout {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-areas:
+      "rail main"
+      "rail people";
+    column-gap: var(--apex-space-2xl, 4rem);
+    align-items: start;
+  }
+
+  .apex-event-full .apex-ct__layout--nopeople {
+    grid-template-areas: "rail main";
+  }
+
+  .apex-event-full .apex-ct__layout--norail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "main"
+      "people";
+  }
+
+  .apex-event-full .apex-ct__layout--norail.apex-ct__layout--nopeople {
+    grid-template-areas: "main";
+  }
+
+  .apex-event-full .apex-ct__rail {
+    display: grid;
+    gap: var(--apex-space-m, 1.5rem);
+    position: sticky;
+    inset-block-start: var(--apex-space-l, 2rem);
+  }
+
+  .apex-event-full .apex-ct__rail > * + * {
+    padding-block-start: var(--apex-space-m, 1.5rem);
+    border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  }
+}
+
+@container apex-ct (width >= 72rem) {
+  .apex-event-full .apex-ct__layout {
+    grid-template-columns: 13rem minmax(0, 1fr) 15rem;
+    grid-template-areas: "rail main people";
+  }
+
+  .apex-event-full .apex-ct__layout--nopeople {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-areas: "rail main";
+  }
+
+  .apex-event-full .apex-ct__layout--norail {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-areas: "main people";
+  }
+
+  .apex-event-full .apex-ct__layout--norail.apex-ct__layout--nopeople {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main";
+  }
+}
+
+.apex-event-full .apex-ct__main > h2,
+.apex-event-full .apex-ct-event__speakers > h2 {
+  margin: 0 0 var(--apex-space-s, 1rem);
+  font-size: var(--apex-text-2xl, 1.9531rem);
+  line-height: var(--apex-leading-tight, 1.25);
+  color: var(--r-heading);
+}
+
+.apex-event-full .apex-ct-event__people h2 {
+  margin: 0 0 var(--apex-space-s, 1rem);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+  letter-spacing: var(--apex-tracking-wide, 0.025em);
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+}
+
+/* Body typography: every rich-text output case of the body. */
+.apex-event-full .apex-ct__prose > * {
+  margin-block: 0 1em;
+}
+
+.apex-event-full .apex-ct__prose h2 {
+  margin-block: 1.6em 0.5em;
+  font-size: var(--apex-text-2xl, 1.9531rem);
+  line-height: var(--apex-leading-tight, 1.25);
+  color: var(--r-heading);
+}
+
+.apex-event-full .apex-ct__prose h3 {
+  margin-block: 1.4em 0.4em;
+  font-size: var(--apex-text-xl, 1.5625rem);
+  line-height: var(--apex-leading-snug, 1.375);
+  color: var(--r-heading);
+}
+
+.apex-event-full .apex-ct__prose :is(h2, h3):first-child {
+  margin-block-start: 0;
+}
+
+/* Organizers: the person compact mode, stacked. The compact's own markup is the
+   person type's; only the stack lives here. */
+.apex-event-full .apex-ct__people :is(.field, .field__items) {
+  display: grid;
+  gap: var(--apex-space-s, 1rem);
+}
+
+/* Speakers band: the person card mode, 3 / 2 / 1 columns. */
+.apex-event-full .apex-ct-event__speakers {
+  margin-block-start: var(--apex-space-2xl, 4rem);
+  padding: var(--apex-space-xl, 3rem) var(--apex-space-l, 2rem);
+  border-radius: var(--apex-radius-lg, 0.5rem);
+  background: var(--apex-ct-tint);
+}
+
+.apex-event-full .apex-ct-event__speakers-list :is(.field, .field__items) {
+  display: grid;
+  gap: var(--apex-space-l, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container apex-ct (width < 62rem) {
+  .apex-event-full .apex-ct-event__speakers-list :is(.field, .field__items) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container apex-ct (width < 36rem) {
+  .apex-event-full .apex-ct-event__speakers-list :is(.field, .field__items) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card: the tile over the image corner; with no image it joins the eyebrow. */
+.apex-event-card .apex-ct__media {
+  position: relative;
+  margin: 0;
+}
+
+.apex-event-card .apex-ct__media .apex-ct-event__tile {
+  position: absolute;
+  inset-block-start: var(--apex-space-s, 1rem);
+  inset-inline-start: var(--apex-space-s, 1rem);
+  min-inline-size: 4rem;
+}
+
+.apex-event-card .apex-ct-event__tile-day {
+  font-size: var(--apex-text-xl, 1.5625rem);
+}
+
+.apex-event-card .apex-ct-event__cardhead {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-s, 1rem);
+}
+
+.apex-event-card .apex-ct-event__cardhead .apex-ct-event__tile {
+  min-inline-size: 4rem;
+}
+
+.apex-event-card .apex-ct-event__cardhead .apex-ct__eyebrow {
+  margin: 0;
+}
+
+/* Row: tile | body | meta. The family row is a wrapping flex line; the tile
+   takes the date column. */
+.apex-event-row .apex-ct-event__tile {
+  flex: 0 0 auto;
+  justify-self: start;
+}
+
+.apex-event-row {
+  align-items: flex-start;
+}
+
+/* The meta sits under the summary as ONE wrapping line, like the article
+   byline (owner, 2026-10-21: it was a right-aligned stacked column). */
+.apex-event-row .apex-ct__body > .apex-ct__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-3xs) var(--apex-space-s);
+  margin-block-start: var(--apex-space-2xs);
+}
+
+@media (forced-colors: active) {
+  .apex-event-full .apex-ct-event__status,
+  .apex-event-full .apex-ct-event__tile,
+  .apex-event-card .apex-ct-event__tile,
+  .apex-event-row .apex-ct-event__tile,
+  .apex-event-full .apex-ct__aside {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-event-full,
+  .apex-event-card,
+  .apex-event-row,
+  .apex-event-compact,
+  .apex-event-full *,
+  .apex-event-card *,
+  .apex-event-row *,
+  .apex-event-compact *,
+  .apex-event-full *::before,
+  .apex-event-card *::before,
+  .apex-event-row *::before,
+  .apex-event-compact *::before,
+  .apex-event-full *::after,
+  .apex-event-card *::after,
+  .apex-event-row *::after,
+  .apex-event-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-event-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-event__tz) {
+    color: CanvasText;
+  }
+
+  .apex-event-full .apex-ct__aside {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-event-full .apex-ct__aside {
+    border: 1px solid CanvasText;
+    background: none;
+    break-inside: avoid;
+  }
+
+  .apex-event-full .apex-ct__rail {
+    position: static;
+  }
+
+  .apex-event-full .apex-ct__media img,
+  .apex-event-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

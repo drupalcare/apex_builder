@@ -1,0 +1,7 @@
+# The location's own parts; the shared recipe is in apex_builder/ct-family.
+ct-location:
+  css:
+    theme:
+      css/apex-builder-location.css: {}
+  dependencies:
+    - apex_builder/ct-family

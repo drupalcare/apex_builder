@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_online_url
+    - node.type.apex_event
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_online_url
+field_name: apex_event_online_url
+entity_type: node
+bundle: apex_event
+label: 'Online URL'
+description: 'Where to attend online (Zoom, Meet, livestream). Required for online and hybrid events. Schema.org VirtualLocation.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

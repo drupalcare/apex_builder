@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_xs
+label: 'APEX Logo XS 128x64'
+effects:
+  734b2705-44c6-5e2e-8630-a181881efbd2:
+    uuid: 734b2705-44c6-5e2e-8630-a181881efbd2
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  5bb8c11d-8426-5209-85f5-312356da4bd1:
+    uuid: 5bb8c11d-8426-5209-85f5-312356da4bd1
+    id: image_scale
+    weight: 2
+    data:
+      width: 128
+      height: 64
+      upscale: false

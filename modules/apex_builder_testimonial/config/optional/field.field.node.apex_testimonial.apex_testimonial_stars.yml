@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_testimonial_stars
+    - node.type.apex_testimonial
+  enforced:
+    module:
+      - apex_builder_testimonial
+id: node.apex_testimonial.apex_testimonial_stars
+field_name: apex_testimonial_stars
+entity_type: node
+bundle: apex_testimonial
+label: Stars
+description: 'Star rating from 1 to 5. Maps to Schema.org Review.reviewRating.ratingValue.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: 5
+  prefix: ''
+  suffix: ' / 5'
+field_type: integer

@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_person
+name: Person
+type: apex_person
+description: 'Individual people — team members, speakers, authors, staff. Schema.org Person only. Organizations, bands, and team-of-people pages should use apex_landing_page or future apex_organization type.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

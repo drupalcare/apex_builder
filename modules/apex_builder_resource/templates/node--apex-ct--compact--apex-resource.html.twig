@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Resource compact (F14): short title (the title when empty) + the type.
+ *
+ * The display prints the short title linked; with no short title the template
+ * prints the title as the same single link, so the item never renders empty.
+ * The type keeps the `category` icon in every mode; `description` is the file
+ * format everywhere.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_short_title and not node.apex_short_title.isEmpty) %}
+    {{ content.apex_short_title }}
+  {% else %}
+    <h3 class="apex-listing__heading"><a href="{{ url }}" rel="bookmark">{{ node.label }}</a></h3>
+  {% endif %}
+  {% if (content.apex_resource_type and not node.apex_resource_type.isEmpty) %}
+    <div class="apex-ct__meta">
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}<span class="visually-hidden">{{ content.apex_resource_type['#title'] }} </span>{{ content.apex_resource_type }}</span>
+    </div>
+  {% endif %}
+</article>

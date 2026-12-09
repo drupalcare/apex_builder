@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_location
+    - node.type.apex_event
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_location
+field_name: apex_event_location
+entity_type: node
+bundle: apex_event
+label: Venue
+description: 'Where the event happens. References apex_location content. Required for in-person and hybrid events.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_location: apex_location
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

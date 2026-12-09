@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * Testimonial quote (NEW-T2, D5): the embedded voice that case_study shows.
+ *
+ * Words (the first paragraph, never a heading) and who said it. No title, no
+ * link of any kind: an embed is a citation, not a teaser. No words, no output
+ * (no voice without words), so the host can test for an empty render.
+ *
+ * Variables:
+ * - apex_testimonial_excerpt: set by ApexBuilderTestimonialCtHooks.
+ *
+ * Name, role and company print as plain text (the display decides whether each
+ * shows): a field wrapper div would be invalid inside the paragraph.
+ */
+#}
+{% set has_quote = content.apex_testimonial_quote and not node.apex_testimonial_quote.isEmpty %}
+{% set has_photo = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_name = content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty %}
+{% set has_role = content.apex_testimonial_author_role and not node.apex_testimonial_author_role.isEmpty %}
+{% set has_company = content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty %}
+{% if has_quote %}
+  {%
+    set classes = [
+      'node',
+      'apex-ct',
+      'node--type-' ~ node.bundle|clean_class,
+      'node--view-mode-' ~ view_mode|clean_class,
+      not node.isPublished() ? 'node--unpublished',
+    ]
+  %}
+  <article{{ attributes.addClass(classes) }}>
+    {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+    <figure class="apex-ct-testimonial__figure">
+      <blockquote class="apex-ct-testimonial__quote">
+        {%- if apex_testimonial_excerpt -%}
+          <p>{{ apex_testimonial_excerpt }}</p>
+        {%- else -%}
+          {{ content.apex_testimonial_quote }}
+        {%- endif -%}
+      </blockquote>
+      {% if has_photo or has_name or has_role or has_company %}
+        <figcaption class="apex-ct-testimonial__cite">
+          {% if has_photo %}
+            <div class="apex-ct__avatar">{{ content.apex_featured_image }}</div>
+          {% endif %}
+          {% if has_name %}
+            <p class="apex-ct-testimonial__cite-name">{{ node.apex_testimonial_author_name.value }}</p>
+          {% endif %}
+          {% if has_role or has_company %}
+            <p class="apex-ct-testimonial__cite-org">
+              {%- if has_role %}{{ node.apex_testimonial_author_role.value }}{% endif -%}
+              {%- if has_role and has_company %}, {% endif -%}
+              {%- if has_company %}{{ node.apex_testimonial_company.value }}{% endif -%}
+            </p>
+          {% endif %}
+        </figcaption>
+      {% endif %}
+    </figure>
+  </article>
+{% endif %}

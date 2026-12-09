@@ -1,0 +1,436 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_location.apex_meta_description
+    - field.field.node.apex_location.apex_short_title
+    - field.field.node.apex_location.apex_body
+    - field.field.node.apex_location.apex_category
+    - field.field.node.apex_location.apex_featured_image
+    - field.field.node.apex_location.apex_location_accessibility
+    - field.field.node.apex_location.apex_location_address_city
+    - field.field.node.apex_location.apex_location_address_country
+    - field.field.node.apex_location.apex_location_address_postal
+    - field.field.node.apex_location.apex_location_address_region
+    - field.field.node.apex_location.apex_location_address_street
+    - field.field.node.apex_location.apex_location_email
+    - field.field.node.apex_location.apex_location_fax
+    - field.field.node.apex_location.apex_location_geo_lat
+    - field.field.node.apex_location.apex_location_geo_lon
+    - field.field.node.apex_location.apex_location_hours
+    - field.field.node.apex_location.apex_location_map_url
+    - field.field.node.apex_location.apex_location_parking
+    - field.field.node.apex_location.apex_location_phone
+    - field.field.node.apex_location.apex_location_website
+    - field.field.node.apex_location.apex_sections
+    - field.field.node.apex_location.apex_social_image
+    - field.field.node.apex_location.apex_summary
+    - field.field.node.apex_location.apex_tags
+    - image.style.medium
+    - node.type.apex_location
+  module:
+    - field_group
+    - image
+    - link
+    - paragraphs
+    - path
+    - text
+  enforced:
+    module:
+      - apex_builder_location
+third_party_settings:
+  field_group:
+    group_seo:
+      children:
+        - apex_short_title
+        - apex_meta_description
+      label: 'SEO and sharing'
+      region: content
+      parent_name: ''
+      weight: 8
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: 'How this page appears in search results and when shared. Leave empty and the page title and summary are used.'
+        required_fields: false
+    group_content:
+      children:
+        - apex_summary
+        - apex_body
+        - apex_sections
+      label: Content
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_address:
+      children:
+        - apex_location_address_street
+        - apex_location_address_city
+        - apex_location_address_region
+        - apex_location_address_postal
+        - apex_location_address_country
+      label: Address
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_geo:
+      children:
+        - apex_location_geo_lat
+        - apex_location_geo_lon
+        - apex_location_map_url
+      label: Map
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--3col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_contact:
+      children:
+        - apex_location_phone
+        - apex_location_fax
+        - apex_location_email
+        - apex_location_website
+      label: Contact
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_details:
+      children:
+        - apex_location_hours
+        - apex_location_parking
+        - apex_location_accessibility
+      label: 'Visitor info'
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_media:
+      children:
+        - apex_featured_image
+        - apex_social_image
+      label: Media
+      region: content
+      parent_name: ''
+      weight: 5
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_taxonomy:
+      children:
+        - apex_category
+        - apex_tags
+      label: Taxonomy
+      region: content
+      parent_name: ''
+      weight: 6
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+id: node.apex_location.default
+targetEntityType: node
+bundle: apex_location
+mode: default
+content:
+  apex_meta_description:
+    type: string_textarea
+    weight: 90
+    region: content
+    settings:
+      rows: 3
+      placeholder: 'Search-result sentence, 50-160 characters'
+    third_party_settings: {  }
+  apex_short_title:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Short title for cards and tabs (max 60)'
+    third_party_settings: {  }
+  apex_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  apex_category:
+    type: options_select
+    weight: 59
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_featured_image:
+    type: image_image
+    weight: 50
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_location_accessibility:
+    type: string_textfield
+    weight: 42
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_address_city:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_address_country:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings:
+      size: 4
+      placeholder: US
+    third_party_settings: {  }
+  apex_location_address_postal:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 16
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_address_region:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_address_street:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_email:
+    type: email_default
+    weight: 32
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  apex_location_fax:
+    type: string_textfield
+    weight: 31
+    region: content
+    settings:
+      size: 32
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_geo_lat:
+    type: number
+    weight: 20
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_geo_lon:
+    type: number
+    weight: 21
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_hours:
+    type: text_textarea
+    weight: 40
+    region: content
+    settings:
+      rows: 5
+      placeholder: 'Mon–Fri 9–5, Sat 10–2, Sun closed'
+    third_party_settings: {  }
+  apex_location_map_url:
+    type: link_default
+    weight: 22
+    region: content
+    settings:
+      placeholder_url: 'https://maps.google.com/...'
+      placeholder_title: ''
+    third_party_settings: {  }
+  apex_location_parking:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {  }
+  apex_location_phone:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 32
+      placeholder: '+1 555 123 4567'
+    third_party_settings: {  }
+  apex_location_website:
+    type: link_default
+    weight: 33
+    region: content
+    settings:
+      placeholder_url: 'https://example.com'
+      placeholder_title: ''
+    third_party_settings: {  }
+  apex_sections:
+    type: paragraphs
+    weight: 2
+    region: content
+    settings:
+      title: Section
+      title_plural: Sections
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  apex_social_image:
+    type: image_image
+    weight: 51
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_summary:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 80
+      placeholder: 'Short summary (max 280 chars)'
+    third_party_settings: {  }
+  apex_tags:
+    type: entity_reference_autocomplete_tags
+    weight: 60
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 70
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 75
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 80
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 85
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 82
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 90
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

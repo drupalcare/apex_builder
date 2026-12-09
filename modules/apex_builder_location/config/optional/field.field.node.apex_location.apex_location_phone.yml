@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_phone
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_phone
+field_name: apex_location_phone
+entity_type: node
+bundle: apex_location
+label: Phone
+description: 'Primary phone number. Use international format (e.g. "+1 555 123 4567") for tel: links.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

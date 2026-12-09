@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_event
+name: Event
+type: apex_event
+description: 'A scheduled occurrence — conference, webinar, workshop, performance, meeting, course. Schema.org Event with subtype, status, attendance mode, location reference (apex_location), organizers and speakers (apex_person), and registration link.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

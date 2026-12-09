@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_faq_question
+    - node.type.apex_faq
+  enforced:
+    module:
+      - apex_builder_faq
+id: node.apex_faq.apex_faq_question
+field_name: apex_faq_question
+entity_type: node
+bundle: apex_faq
+label: Question
+description: 'The question, written as the visitor would ask it. Plain text, may be long.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

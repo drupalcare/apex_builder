@@ -1,0 +1,73 @@
+services:
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder\Hook\ApexBuilderAdminFormsHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderAdminFormsHooks
+    arguments:
+      - '@entity_display.repository'
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # No arguments: it alters base field definitions and needs no services.
+  Drupal\apex_builder\Hook\ApexBuilderBaseFieldDisplayHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderBaseFieldDisplayHooks
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # No arguments: it registers a template and adds one theme suggestion.
+  Drupal\apex_builder\Hook\ApexBuilderListingHeadingHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderListingHeadingHooks
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # Loads the `card` view display before serving it in place of `teaser`.
+  Drupal\apex_builder\Hook\ApexBuilderTeaserViewModeHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderTeaserViewModeHooks
+    arguments:
+      - '@entity_type.manager'
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # Reads the shipped icon files through the extension path resolver.
+  Drupal\apex_builder\Hook\ApexBuilderCtHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderCtHooks
+    arguments:
+      - '@extension.path.resolver'
+
+  # Switches apex_share on for the sharing types in the default theme (D7, D8).
+  # Type modules call it from hook_install; the hook class below calls it when
+  # apex_share is installed later.
+  Drupal\apex_builder\Helper\ShareEnabler:
+    class: Drupal\apex_builder\Helper\ShareEnabler
+    arguments:
+      - '@config.factory'
+      - '@Drupal\Core\Extension\ThemeSettingsProvider'
+      - '@module_handler'
+      - '@entity_type.manager'
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder\Hook\ApexBuilderShareHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderShareHooks
+    arguments:
+      - '@Drupal\apex_builder\Helper\ShareEnabler'
+
+  # The one place a referenced person's short title is decided (D14).
+  Drupal\apex_builder\Helper\PersonLabel:
+    class: Drupal\apex_builder\Helper\PersonLabel
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # Prints the author byline and contact of the family by short title.
+  Drupal\apex_builder\Hook\ApexBuilderPersonLabelHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderPersonLabelHooks
+    arguments:
+      - '@Drupal\apex_builder\Helper\PersonLabel'
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # The per-page CSS class field on every content type, printed as a class.
+  Drupal\apex_builder\Hook\ApexBuilderCssClassHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderCssClassHooks
+    arguments:
+      - '@current_route_match'
+
+  # OOP hook class -- FQCN service id so the ClassResolver can autowire it.
+  # Trims a listing's shared-category select to the terms it can show.
+  Drupal\apex_builder\Hook\ApexBuilderCategoryFilterHooks:
+    class: Drupal\apex_builder\Hook\ApexBuilderCategoryFilterHooks
+    arguments:
+      - '@entity_type.manager'

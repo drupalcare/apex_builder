@@ -1,0 +1,146 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_person.apex_body
+    - field.field.node.apex_person.apex_category
+    - field.field.node.apex_person.apex_featured_image
+    - field.field.node.apex_person.apex_meta_description
+    - field.field.node.apex_person.apex_person_email
+    - field.field.node.apex_person.apex_person_expertise
+    - field.field.node.apex_person.apex_person_phone
+    - field.field.node.apex_person.apex_person_pronouns
+    - field.field.node.apex_person.apex_person_role
+    - field.field.node.apex_person.apex_person_social
+    - field.field.node.apex_person.apex_short_title
+    - field.field.node.apex_person.apex_social_image
+    - field.field.node.apex_person.apex_summary
+    - field.field.node.apex_person.apex_tags
+    - field.field.node.apex_person.apex_sections
+    - node.type.apex_person
+    - apex_responsive_image.responsive_image_mode.apex_square
+  module:
+    - entity_reference_revisions
+    - apex_responsive_image
+    - link
+    - text
+    - user
+  enforced:
+    module:
+      - apex_builder_person
+id: node.apex_person.default
+targetEntityType: node
+bundle: apex_person
+mode: default
+content:
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_square
+      image_link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_person_role:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  apex_person_pronouns:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_summary:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_person_expertise:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_person_email:
+    type: email_mailto
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  apex_person_phone:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  apex_person_social:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: noopener
+      target: _blank
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  apex_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  apex_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  apex_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  apex_share:
+    weight: 11
+    region: content
+  apex_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+hidden:
+  apex_meta_description: true
+  apex_short_title: true
+  apex_social_image: true
+  created: true
+  links: true
+  title: true
+  uid: true

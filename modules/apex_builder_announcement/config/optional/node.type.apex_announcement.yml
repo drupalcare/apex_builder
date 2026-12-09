@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_announcement
+name: Announcement
+type: apex_announcement
+description: 'Time-bound organizational news with priority and optional expiration. Use for press releases, product launches, urgent notices, company updates. For evergreen editorial use Article (apex_article).'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

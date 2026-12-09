@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Location card (F7, F8): media, then body { category eyebrow, h3, summary, place }.
+ *
+ * The place is city plus region. With no image it leads the card, larger, so a
+ * grid of text-only branches still scans by city; it is not repeated below.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-location',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_image = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_city = content.apex_location_address_city and not node.apex_location_address_city.isEmpty %}
+{% set has_region = content.apex_location_address_region and not node.apex_location_address_region.isEmpty %}
+{# City and region as plain text (the field wrappers are blocks), joined only between
+   non-empty parts, so no lone comma or blank line is printed (as the full page, F11).
+   The text is the field's own escaped output with its tags stripped, hence raw. #}
+{% set city_text %}{% if has_city %}{{ content.apex_location_address_city }}{% endif %}{% endset %}
+{% set region_text %}{% if has_region %}{{ content.apex_location_address_region }}{% endif %}{% endset %}
+{% set place = [city_text|striptags|trim, region_text|striptags|trim]|filter(v => v is not empty)|join(', ') %}
+{% set has_place = has_city or has_region %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if has_image %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if has_place and not has_image %}
+      <p class="apex-ct-location__cardplace">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ place|raw }}</p>
+    {% endif %}
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if has_place and has_image %}
+      <div class="apex-ct__meta">
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ place|raw }}</span>
+      </div>
+    {% endif %}
+  </div>
+</article>

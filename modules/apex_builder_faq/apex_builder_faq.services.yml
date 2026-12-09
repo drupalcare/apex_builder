@@ -1,0 +1,12 @@
+services:
+
+  # OOP hook class: family template registration, suggestion and library.
+  # FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_faq\Hook\ApexBuilderFaqCtHooks:
+    class: Drupal\apex_builder_faq\Hook\ApexBuilderFaqCtHooks
+    arguments:
+      - '@router.route_provider'
+
+  # OOP hook class: keeps FAQ answer text whole in the FAQPage JSON-LD.
+  Drupal\apex_builder_faq\Hook\ApexBuilderFaqMetatagHooks:
+    class: Drupal\apex_builder_faq\Hook\ApexBuilderFaqMetatagHooks

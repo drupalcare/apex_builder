@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_published_date
+    - node.type.apex_event
+  module:
+    - datetime
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_published_date
+field_name: apex_published_date
+entity_type: node
+bundle: apex_event
+label: 'Published date'
+description: 'When the event listing was published. Distinct from the event start date.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

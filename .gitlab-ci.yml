@@ -1,0 +1,35 @@
+# GitLab CI for drupal.org (git.drupalcode.org).
+# Pulls in the shared Drupal CI template, which provides the composer, phpcs,
+# phpstan, phpunit (incl. FunctionalJavascript/webdriver), eslint, and
+# stylelint jobs. See https://project.pages.drupalcode.org/gitlab_templates/
+# All three template files are needed: include.drupalci.main.yml has no
+# `include:` of its own, and without variables.yml _CONFIG_DOCKERHUB_ROOT and
+# every _AUTORUN_* are undefined, which trips the 'Pipeline set-up failed' .pre
+# job (main.yml:1884-1889).
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # The FunctionalJavascript tests drive a WebDriver session against the PHP
+  # built-in server; a single worker deadlocks on sessionStorage.
+  PHP_CLI_SERVER_WORKERS: '8'
+  # Bind the lint jobs to the pipeline result: upstream lint jobs end
+  # `allow_failure: true`, so a red phpcs or phpstan would still be green.
+  _PHPCS_ALLOW_FAILURE: '0'
+  _PHPSTAN_ALLOW_FAILURE: '0'
+
+  # Test both ends of `core_version_requirement: ^11.3 || ^12`. OPT_IN_TEST_*
+  # creates the job and _AUTORUN_* makes it run; the template defaults to '0'
+  # and 'none', so setting only one gives jobs that never run. See the sibling
+  # modules/apex/.gitlab-ci.yml.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MINOR: 1
+  _AUTORUN_NEXT_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: 'all'

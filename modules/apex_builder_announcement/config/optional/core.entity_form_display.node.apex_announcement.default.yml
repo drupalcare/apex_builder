@@ -1,0 +1,332 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_announcement.apex_meta_description
+    - field.field.node.apex_announcement.apex_short_title
+    - field.field.node.apex_announcement.apex_announcement_attachments
+    - field.field.node.apex_announcement.apex_announcement_expires
+    - field.field.node.apex_announcement.apex_announcement_priority
+    - field.field.node.apex_announcement.apex_announcement_type
+    - field.field.node.apex_announcement.apex_body
+    - field.field.node.apex_announcement.apex_category
+    - field.field.node.apex_announcement.apex_featured_image
+    - field.field.node.apex_announcement.apex_published_date
+    - field.field.node.apex_announcement.apex_sections
+    - field.field.node.apex_announcement.apex_social_image
+    - field.field.node.apex_announcement.apex_summary
+    - field.field.node.apex_announcement.apex_tags
+    - image.style.medium
+    - node.type.apex_announcement
+  module:
+    - datetime
+    - field_group
+    - file
+    - image
+    - paragraphs
+    - path
+    - text
+  enforced:
+    module:
+      - apex_builder_announcement
+third_party_settings:
+  field_group:
+    group_seo:
+      children:
+        - apex_short_title
+        - apex_meta_description
+      label: 'SEO and sharing'
+      region: content
+      parent_name: ''
+      weight: 8
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: 'How this page appears in search results and when shared. Leave empty and the page title and summary are used.'
+        required_fields: false
+    group_content:
+      children:
+        - apex_summary
+        - apex_body
+        - apex_sections
+      label: Content
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_details:
+      children:
+        - apex_announcement_type
+        - apex_announcement_priority
+        - apex_announcement_expires
+      label: Details
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--3col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_related:
+      children:
+        - apex_announcement_contact
+      label: Related
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_attachments:
+      children:
+        - apex_announcement_attachments
+      label: Attachments
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_media:
+      children:
+        - apex_featured_image
+        - apex_social_image
+      label: Media
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_taxonomy:
+      children:
+        - apex_category
+        - apex_tags
+      label: Taxonomy
+      region: content
+      parent_name: ''
+      weight: 5
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_publishing:
+      children:
+        - apex_author
+        - apex_published_date
+      label: Publishing
+      region: content
+      parent_name: ''
+      weight: 6
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+id: node.apex_announcement.default
+targetEntityType: node
+bundle: apex_announcement
+mode: default
+content:
+  apex_meta_description:
+    type: string_textarea
+    weight: 90
+    region: content
+    settings:
+      rows: 3
+      placeholder: 'Search-result sentence, 50-160 characters'
+    third_party_settings: {  }
+  apex_short_title:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Short title for cards and tabs (max 60)'
+    third_party_settings: {  }
+  apex_announcement_attachments:
+    type: file_generic
+    weight: 30
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  apex_announcement_expires:
+    type: datetime_default
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_announcement_priority:
+    type: options_select
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_announcement_type:
+    type: options_select
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 10
+      placeholder: ''
+    third_party_settings: {  }
+  apex_category:
+    type: options_select
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_featured_image:
+    type: image_image
+    weight: 40
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_published_date:
+    type: datetime_default
+    weight: 61
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  apex_sections:
+    type: paragraphs
+    weight: 2
+    region: content
+    settings:
+      title: Section
+      title_plural: Sections
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  apex_social_image:
+    type: image_image
+    weight: 41
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_summary:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 80
+      placeholder: 'Short summary (max 280 chars)'
+    third_party_settings: {  }
+  apex_tags:
+    type: entity_reference_autocomplete_tags
+    weight: 51
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 60
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 70
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 75
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 80
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 78
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 90
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

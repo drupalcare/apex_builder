@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Family row (F13): date | h3 + summary | meta.
+ *
+ * title_prefix/title_suffix carry the contextual edit links and metadata the
+ * node RDF/history markup; every family template prints them once, first.
+ *
+ * @see \Drupal\apex_builder\Hook\ApexBuilderCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not (content.apex_published_date and not node.apex_published_date.isEmpty) ? 'apex-ct--no-date',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ metadata }}
+  {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+    <div class="apex-ct__date">{{ content.apex_published_date }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if (content.apex_category and not node.apex_category.isEmpty) or (content.apex_author and not node.apex_author.isEmpty) %}
+    <div class="apex-ct__meta">
+      {% if (content.apex_category and not node.apex_category.isEmpty) %}
+        <div class="apex-ct__meta-item">{{ content.apex_category }}</div>
+      {% endif %}
+      {% if (content.apex_author and not node.apex_author.isEmpty) %}
+        <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}{{ content.apex_author }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

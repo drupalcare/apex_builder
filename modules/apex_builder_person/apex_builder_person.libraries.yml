@@ -1,0 +1,8 @@
+# Type-only look of apex_person (aside + main layout, avatar crops).
+# Unlayered like the family it builds on; attached by ApexBuilderPersonCtHooks.
+ct:
+  css:
+    theme:
+      css/apex-builder-person.css: {}
+  dependencies:
+    - apex_builder/ct-family

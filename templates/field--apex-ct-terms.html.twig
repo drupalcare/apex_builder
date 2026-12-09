@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * The terms of a styled content type as a real list (chips).
+ *
+ * One template for the family's term fields (apex_category, apex_tags); the
+ * suggestion is added by ApexBuilderListingHeadingHooks::fieldSuggestions().
+ *
+ * Available variables (core's field template contract):
+ * - attributes, items (each: attributes, content), label, label_hidden.
+ *
+ * @see \Drupal\apex_builder\Hook\ApexBuilderListingHeadingHooks
+ */
+#}
+{% if items %}
+  <ul{{ attributes.addClass('apex-ct__terms-list') }}>
+    {% for item in items %}
+      <li{{ item.attributes }}>{{ item.content }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}

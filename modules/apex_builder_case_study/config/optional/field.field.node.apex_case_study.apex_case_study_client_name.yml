@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_client_name
+    - node.type.apex_case_study
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_client_name
+field_name: apex_case_study_client_name
+entity_type: node
+bundle: apex_case_study
+label: 'Client name'
+description: 'Name of the customer or organization. Use a placeholder (e.g. "Confidential client") when the engagement is under NDA.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

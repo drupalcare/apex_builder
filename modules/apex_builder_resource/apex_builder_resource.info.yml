@@ -1,0 +1,11 @@
+name: 'APEX Builder — Resource'
+type: module
+description: 'Resource content type (apex_resource) for APEX Builder. Whitepapers, ebooks, guides, templates, checklists, toolkits, reports, video, podcasts, webinar recordings — any downloadable asset. File or URL, audience segmentation, and length metadata; Schema.org Article markup through Schema Metatag. Ships its own apex_tx_audience taxonomy.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - drupal:file
+  - drupal:link
+  - drupal:taxonomy
+  - paragraphs:paragraphs
+  - apex_builder:apex_builder

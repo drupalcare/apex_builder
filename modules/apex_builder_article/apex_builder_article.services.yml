@@ -1,0 +1,17 @@
+services:
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_article\Hook\ApexBuilderArticleHooks:
+    class: Drupal\apex_builder_article\Hook\ApexBuilderArticleHooks
+    arguments:
+      - '@entity_field.manager'
+
+  # OOP hook class for the article templates and look.
+  Drupal\apex_builder_article\Hook\ApexBuilderArticleCtHooks:
+    class: Drupal\apex_builder_article\Hook\ApexBuilderArticleCtHooks
+    arguments:
+      - '@current_route_match'
+
+  # OOP hook class: the reading time is derived from the body on save.
+  Drupal\apex_builder_article\Hook\ApexBuilderArticleReadingTimeHooks:
+    class: Drupal\apex_builder_article\Hook\ApexBuilderArticleReadingTimeHooks

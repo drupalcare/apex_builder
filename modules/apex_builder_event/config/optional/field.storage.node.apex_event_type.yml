@@ -1,0 +1,53 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event_type
+field_name: apex_event_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: conference
+      label: Conference
+    -
+      value: webinar
+      label: Webinar
+    -
+      value: workshop
+      label: Workshop
+    -
+      value: seminar
+      label: Seminar
+    -
+      value: meeting
+      label: Meeting
+    -
+      value: course
+      label: Course
+    -
+      value: hackathon
+      label: Hackathon
+    -
+      value: performance
+      label: Performance
+    -
+      value: festival
+      label: Festival
+    -
+      value: exhibition
+      label: Exhibition
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

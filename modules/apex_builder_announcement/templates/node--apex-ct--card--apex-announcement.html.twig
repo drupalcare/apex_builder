@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Announcement card: featured picture when set, type eyebrow, headline, summary.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ * The meta line is the published date and, only when high, the priority word.
+ *
+ * @see \Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+    <figure class="apex-ct__media">{{ content.apex_featured_image }}</figure>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_announcement_type and not node.apex_announcement_type.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_announcement_type }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if (content.apex_published_date and not node.apex_published_date.isEmpty) or priority_high %}
+      <div class="apex-ct__meta">
+        {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</span>
+        {% endif %}
+        {% if priority_high %}
+          <span class="apex-ct__meta-item apex-ct-announcement__flag">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}{{ 'High priority'|t }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

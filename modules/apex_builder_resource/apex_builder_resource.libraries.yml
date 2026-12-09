@@ -1,0 +1,8 @@
+# Type-only look of apex_resource (get panel beside the intro, aside, foot).
+# Unlayered like the family it builds on; attached by ApexBuilderResourceCtHooks.
+ct:
+  css:
+    theme:
+      css/apex-builder-resource.css: {}
+  dependencies:
+    - apex_builder/ct-family

@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_file
+    - node.type.apex_resource
+  module:
+    - file
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_file
+field_name: apex_resource_file
+entity_type: node
+bundle: apex_resource
+label: File
+description: 'The downloadable file. Leave empty if the resource is hosted externally — use the URL field instead.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  file_directory: 'apex/resource/file/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'pdf doc docx odt rtf xls xlsx ods ppt pptx odp zip mp3 mp4 m4a m4v mov webm'
+  max_filesize: '200 MB'
+  description_field: false
+  handler: 'default:file'
+  handler_settings: {  }
+field_type: file

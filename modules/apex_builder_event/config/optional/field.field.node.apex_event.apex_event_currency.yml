@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_currency
+    - node.type.apex_event
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_currency
+field_name: apex_event_currency
+entity_type: node
+bundle: apex_event
+label: Currency
+description: 'ISO 4217 alpha currency code (e.g. "USD", "EUR", "GBP"). Used with price for Schema.org Offer.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

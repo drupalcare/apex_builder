@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_service
+  module:
+    - metatag
+    - schema_service
+id: node__apex_service
+label: 'Content: Service'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_service_description: '[node:apex_meta_description]'
+  schema_service_id: '[node:url]#service'
+  schema_service_image: 'a:2:{s:5:"@type";s:11:"ImageObject";s:3:"url";s:35:"[node:apex_social_image:entity:url]";}'
+  schema_service_name: '[node:title]'
+  schema_service_type: Service

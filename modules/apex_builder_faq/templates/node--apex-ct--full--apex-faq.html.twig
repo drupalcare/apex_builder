@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * FAQ full page: question strip, answer beside a left rail, "more fields"
+ * (FAMILY F4, F23, F25; faq-display.md section 2).
+ *
+ * The h1 is the page-title block, so it is not printed here. The question strip
+ * prints only when the question differs from the title. In the DOM the rail
+ * follows the answer (CSS puts it on the left from 52rem), so phones and screen
+ * readers get the answer first. The rail parts are the family partials Share and
+ * Topics plus a fixed "All questions" link; "more" is the family partial, fed
+ * everything this template does not design.
+ *
+ * Variables added by ApexBuilderFaqCtHooks::preprocessNode():
+ * - apex_ct_faq_index: TRUE when the FAQ index route exists (link is printed).
+ *
+ * @see \Drupal\apex_builder_faq\Hook\ApexBuilderFaqCtHooks
+ */
+#}
+{% set question_text = node.apex_faq_question.value|default('')|trim|lower %}
+{% set has_question = content.apex_faq_question and question_text is not empty and question_text != node.label|trim|lower %}
+{% set has_answer = content.apex_faq_answer and not node.apex_faq_answer.isEmpty %}
+{% set rail_share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set rail_topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: null, tags: content.apex_tags}, false) }}{% endset %}
+{% set has_image = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-faq',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if has_question %}
+    <div class="apex-ct-faq__question">
+      <p class="apex-ct__eyebrow">{{ 'Question'|t }}</p>
+      <div class="apex-ct-faq__question-text">{{ content.apex_faq_question }}</div>
+    </div>
+  {% endif %}
+  <div class="apex-ct-faq__body">
+    <section class="apex-ct-faq__answer"{% if has_answer %} aria-labelledby="apex-ct-faq-answer-{{ node.id }}"{% endif %}>
+      {% if has_answer %}
+        <p class="apex-ct__eyebrow" id="apex-ct-faq-answer-{{ node.id }}">{{ 'Answer'|t }}</p>
+        <div class="apex-ct__prose">{{ content.apex_faq_answer }}</div>
+      {% endif %}
+      {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_faq_question', 'apex_faq_answer', 'apex_featured_image', 'apex_tags', 'apex_share', 'links')}, false) }}
+    </section>
+    <aside class="apex-ct-faq__rail" aria-label="{{ 'About this question'|t }}">
+      {% if has_image %}
+        <figure class="apex-ct__media apex-ct-faq__figure">{{ content.apex_featured_image }}</figure>
+      {% endif %}
+      {% if rail_topics|trim is not empty %}
+        <div class="apex-ct-faq__part">{{ rail_topics }}</div>
+      {% endif %}
+      {% if rail_share|trim is not empty %}
+        <div class="apex-ct-faq__part">{{ rail_share }}</div>
+      {% endif %}
+      {% if apex_ct_faq_index %}
+        <div class="apex-ct-faq__part">
+          <a class="apex-ct-faq__all" href="{{ path('view.apex_vl_faq_index.page_index') }}">{{ 'All questions'|t }}{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'arrow_forward', path: apex_ct_icons.arrow_forward}, false) }}</a>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+  {% if apex_ct_comments %}
+    {{ apex_ct_comments }}
+  {% endif %}
+</article>

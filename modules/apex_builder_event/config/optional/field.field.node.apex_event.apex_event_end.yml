@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_end
+    - node.type.apex_event
+  module:
+    - datetime
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_end
+field_name: apex_event_end
+entity_type: node
+bundle: apex_event
+label: 'End date and time'
+description: 'When the event ends. Optional — Schema.org requires only a start date.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

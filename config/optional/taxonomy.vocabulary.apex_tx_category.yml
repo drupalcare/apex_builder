@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: 'APEX Category'
+vid: apex_tx_category
+description: 'Curated, hierarchical category vocabulary. Used for primary content classification across articles, events, resources, case studies, services, products, and job postings. Supports parent/child structure (e.g., Marketing > Email Marketing).'
+weight: 1
+new_revision: false

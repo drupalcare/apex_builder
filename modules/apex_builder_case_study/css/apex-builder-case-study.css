@@ -1,0 +1,434 @@
+/**
+ * @file
+ * apex_case_study only (v2, proof first): opening with client block and facts,
+ * stacked hero, results strip, numbered story with a jump list, client voice,
+ * services as rows, foot.
+ *
+ * Not in a cascade layer; scoped under .node--type-apex-case-study. Builds on
+ * css/apex-ct-family.css (loaded first as a dependency). Container queries use
+ * the family container `apex-ct` (the article itself); they style descendants.
+ * Colors are tokens only: no literals, no fallbacks.
+ */
+
+.apex-case-study-full {
+  display: grid;
+  gap: var(--apex-space-2xl);
+}
+
+/* F20: the stacked hero is 16:9 with a soft corner. */
+.apex-case-study-full .apex-ct__media--hero img {
+  aspect-ratio: var(--apex-ct-ratio-hero);
+  border-radius: var(--apex-radius-lg);
+}
+
+/* A. Opening: lede and byline left, client block and facts right (D3). */
+.apex-case-study-full .apex-ct-case_study__open {
+  display: grid;
+  gap: var(--apex-space-l);
+  align-items: end;
+}
+
+.apex-case-study-full .apex-ct-case_study__intro {
+  display: grid;
+  gap: var(--apex-space-s);
+}
+
+.apex-case-study-full .apex-ct-case_study__aside {
+  display: grid;
+  gap: var(--apex-space-m);
+  align-content: end;
+}
+
+/* The client tile follows the logo's own shape: apex_logo scales, never crops. */
+.apex-case-study-full .apex-ct-case_study__client {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--apex-space-s);
+  align-items: center;
+  /* T-cs1: the same inset, tint and radius as the facts panel below it, so both
+     blocks share one left edge for their content. */
+  padding: var(--apex-space-m);
+  border-radius: var(--apex-radius-lg);
+  background-color: var(--apex-ct-tint);
+}
+
+.apex-case-study-full .apex-ct-case_study__client:not(:has(.apex-ct-case_study__logo)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-case-study-full .apex-ct-case_study__logo {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  block-size: 4rem;
+  min-inline-size: 4rem;
+  max-inline-size: 8rem;
+  margin: 0;
+  padding: var(--apex-space-2xs);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-md);
+  background: var(--r-background);
+}
+
+.apex-case-study-full .apex-ct-case_study__logo img {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+}
+
+.apex-case-study-full .apex-ct-case_study__client-name {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-case-study-full .apex-ct-case_study__client-url {
+  display: inline-flex;
+  align-items: center;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs);
+  gap: 0.35em;
+}
+
+.apex-case-study-full .apex-ct-case_study__client-url a {
+  color: inherit;
+}
+
+/* C. Results strip: a list is the big numbers, a trailing paragraph the footnote.
+   minmax(0, 1fr): an auto track would grow to the list's three-column width and overflow small screens. */
+.apex-case-study-full .apex-ct-case_study__metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-s);
+}
+
+.apex-case-study-full .apex-ct-case_study__metrics ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--apex-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-case-study-full .apex-ct-case_study__metrics li {
+  display: block;
+  padding: var(--apex-space-l);
+  color: var(--apex-ct-muted);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-md);
+  background: var(--r-bg, transparent);
+  box-shadow: none;
+  font-size: var(--apex-text-sm, var(--apex-text-base));
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-case-study-full .apex-ct-case_study__metrics strong {
+  display: block;
+  margin-block-end: var(--apex-space-2xs);
+  letter-spacing: -0.01em;
+  color: var(--apex-scheme-primary, var(--r-heading));
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-4xl);
+  font-weight: var(--apex-font-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-case-study-full .apex-ct-case_study__metrics p {
+  margin: 0;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs);
+  max-inline-size: 68ch;
+}
+
+/* A paragraph alone is a lead line between two rules. */
+.apex-case-study-full .apex-ct-case_study__metrics p:only-child {
+  color: var(--r-heading);
+  font-size: var(--apex-text-xl);
+  line-height: var(--apex-leading-snug);
+  max-inline-size: none;
+  padding-block: var(--apex-space-m);
+  border-block: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+/* D. Story: the jump list on the left, numbered chapters beside it. */
+.apex-case-study-full .apex-ct-case_study__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* no sideways scroll: the implicit auto column grew to its widest content */
+  gap: var(--apex-space-xl);
+}
+
+.apex-case-study-full .apex-ct-case_study__toc {
+  display: none;
+}
+
+.apex-case-study-full .apex-ct-case_study__toc ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-case-study-full .apex-ct-case_study__toc a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  margin-inline-start: calc(-1 * var(--apex-border-thin));
+  padding: var(--apex-space-2xs) 0 var(--apex-space-2xs) var(--apex-space-s);
+  text-decoration: none;
+  border-inline-start: var(--apex-border-thick) solid transparent;
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-case-study-full .apex-ct-case_study__toc a:hover {
+  border-inline-start-color: var(--r-border);
+}
+
+.apex-case-study-full .apex-ct-case_study__toc a span {
+  padding-block-start: 0.15em;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-case-study-full .apex-ct-case_study__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-2xl);
+  min-inline-size: 0;
+}
+
+.apex-case-study-full .apex-ct-case_study__chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
+  gap: var(--apex-space-s);
+  scroll-margin-block-start: var(--apex-space-l);
+}
+
+.apex-case-study-full .apex-ct-case_study__step {
+  align-self: start;
+  margin: 0;
+  padding-block-start: var(--apex-space-3xs);
+  color: var(--apex-ct-muted);
+  border-block-start: var(--apex-border-thick) solid var(--r-border);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+  line-height: var(--apex-leading-tight);
+  inline-size: max-content;
+  min-inline-size: 2.5ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-case-study-full .apex-ct-case_study__notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-s);
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  scroll-margin-block-start: var(--apex-space-l);
+}
+
+/* The client's voice: the testimonial in its `quote` mode, restyled only here. */
+.apex-case-study-full .apex-ct-case_study__voice {
+  display: grid;
+  margin: 0;
+  padding: var(--apex-space-l);
+  border-inline-start: var(--apex-border-thick) solid var(--r-border);
+  background: var(--apex-ct-tint);
+}
+
+/* Prose: the typography of every long-text field in this type. */
+.apex-case-study-full .apex-ct__prose > :first-child {
+  margin-block-start: 0;
+}
+
+.apex-case-study-full .apex-ct__prose > :last-child {
+  margin-block-end: 0;
+}
+
+.apex-case-study-full .apex-ct__prose p {
+  margin: 0 0 1em;
+}
+
+.apex-case-study-full .apex-ct__prose h2 {
+  margin: 0 0 var(--apex-space-s);
+  text-wrap: balance;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+}
+
+.apex-case-study-full .apex-ct__prose h3 {
+  margin: var(--apex-space-l) 0 var(--apex-space-2xs);
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-case-study-full .apex-ct__prose a {
+  text-decoration-thickness: var(--apex-border-thin);
+  text-underline-offset: 0.18em;
+}
+
+.apex-case-study-full .apex-ct__prose a:hover {
+  text-decoration-thickness: var(--apex-border-thick);
+}
+
+.apex-case-study-full .apex-ct__prose strong {
+  color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
+}
+
+/* E. Services delivered: the referenced services in their row mode. */
+.apex-case-study-full .apex-ct-case_study__services {
+  display: grid;
+  gap: var(--apex-space-s);
+}
+
+.apex-case-study-full .apex-ct-case_study__services > h2 {
+  margin: 0;
+  color: var(--r-heading);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+}
+
+.apex-case-study-full .apex-ct-case_study__services .apex-ct-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+/* F. Foot: Topics and Share, each under one eyebrow (D3). */
+.apex-case-study-full .apex-ct-case_study__foot {
+  display: grid;
+  gap: var(--apex-space-m);
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-case-study-full .apex-ct-case_study__foot-part {
+  display: grid;
+  gap: var(--apex-space-2xs);
+  align-content: start;
+}
+
+@container apex-ct (width >= 48rem) {
+  .apex-case-study-full .apex-ct-case_study__chapter {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: var(--apex-space-m);
+  }
+
+  .apex-case-study-full .apex-ct-case_study__chapter > .apex-ct__prose {
+    grid-column: 2;
+  }
+
+  .apex-case-study-full .apex-ct-case_study__notes > *,
+  .apex-case-study-full .apex-ct-case_study__voice {
+    margin-inline-start: calc(4.5rem + var(--apex-space-m));
+  }
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-case-study-full .apex-ct-case_study__open:has(> .apex-ct-case_study__aside) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: var(--apex-space-2xl);
+  }
+
+  .apex-case-study-full .apex-ct-case_study__story--toc {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--apex-space-3xl);
+  }
+
+  /* Below 60rem the chapters follow at once: a jump list adds nothing. */
+  .apex-case-study-full .apex-ct-case_study__toc {
+    position: sticky;
+    display: block;
+    align-self: start;
+    inset-block-start: var(--apex-space-l);
+  }
+
+  .apex-case-study-full .apex-ct-case_study__foot {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--apex-space-3xl);
+  }
+
+  .apex-case-study-full .apex-ct-case_study__foot-part {
+    grid-column: 1;
+  }
+}
+
+/* The four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-case-study-full,
+  .apex-case-study-card,
+  .apex-case-study-row,
+  .apex-case-study-compact,
+  .apex-case-study-full *,
+  .apex-case-study-card *,
+  .apex-case-study-row *,
+  .apex-case-study-compact *,
+  .apex-case-study-full *::before,
+  .apex-case-study-card *::before,
+  .apex-case-study-row *::before,
+  .apex-case-study-compact *::before,
+  .apex-case-study-full *::after,
+  .apex-case-study-card *::after,
+  .apex-case-study-row *::after,
+  .apex-case-study-compact *::after {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-case-study-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-case_study__step, .apex-ct-case_study__metrics p) {
+    color: CanvasText;
+  }
+
+  .apex-case-study-full .apex-ct__facts {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-case-study-full .apex-icon,
+  .apex-case-study-card .apex-icon,
+  .apex-case-study-row .apex-icon,
+  .apex-case-study-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+  .apex-case-study-full :is(.apex-ct__facts, .apex-ct-case_study__logo, .apex-ct-case_study__voice) {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-case-study-full .apex-ct__facts {
+    position: static;
+    border: 1px solid CanvasText;
+    background: none;
+    break-inside: avoid;
+  }
+
+  .apex-case-study-full .apex-ct__media img,
+  .apex-case-study-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+
+  .apex-case-study-full .apex-ct-case_study__toc {
+    display: none;
+  }
+}

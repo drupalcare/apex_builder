@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_sections
+    - node.type.apex_article
+  module:
+    - entity_reference_revisions
+  enforced:
+    module:
+      - apex_builder_article
+id: node.apex_article.apex_sections
+field_name: apex_sections
+entity_type: node
+bundle: apex_article
+label: Sections
+description: 'Compose the page from paragraph bundles. Add hero, feature grid, testimonial, CTA strip, FAQ embed, or any other paragraph bundle installed on the site. Reorder, duplicate, and revision-control individual sections.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles: null
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

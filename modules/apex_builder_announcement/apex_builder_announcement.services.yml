@@ -1,0 +1,7 @@
+services:
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementHooks:
+    class: Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementHooks
+    arguments:
+      - '@entity_field.manager'

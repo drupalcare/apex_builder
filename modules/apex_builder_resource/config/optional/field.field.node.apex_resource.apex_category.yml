@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_category
+    - node.type.apex_resource
+    - taxonomy.vocabulary.apex_tx_category
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_category
+field_name: apex_category
+entity_type: node
+bundle: apex_resource
+label: Category
+description: 'Topical grouping for the resource.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      apex_tx_category: apex_tx_category
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

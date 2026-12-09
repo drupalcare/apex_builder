@@ -1,0 +1,55 @@
+{
+  "name": "drupal/apex_builder",
+  "description": "AI-assisted content and landing-page generation for Drupal, built on the free APEX design system. Ships 12 content types with view modes and listing Views, an AI Compose page builder, and field-level AI Assist (bring your own OpenAI or Claude key).",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/apex_builder",
+  "support": {
+    "source": "https://git.drupalcode.org/project/apex_builder",
+    "issues": "https://www.drupal.org/project/issues/apex_builder"
+  },
+  "authors": [
+    {
+      "name": "Alaa Haddad",
+      "email": "drupaldeveloper@live.com",
+      "homepage": "https://flashwebcenter.com",
+      "role": "Maintainer"
+    }
+  ],
+  "keywords": [
+    "Drupal",
+    "design-system",
+    "apex",
+    "ai",
+    "content-types",
+    "page-builder"
+  ],
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.3 || ^12",
+    "drupal/apex": "^1.0",
+    "drupal/field_group": "^3.6 || ^4.0",
+    "drupal/paragraphs": "^1.18"
+  },
+  "require-dev": {
+    "drupal/ai": "^1.4"
+  },
+  "suggest": {
+    "drupal/apex_theme": "Recommended companion theme supplying the design tokens, regions, and components APEX Builder is designed around.",
+    "drupal/ai": "Routes Compose and Assist through the contrib AI module instead of APEX's own key, via the optional apex_builder_ai_bridge sub-module. Without it, Compose and Assist use the API key configured in apex_ai_gateway and work exactly as before.",
+    "drupal/paragraphs_bundles": "AI Compose assembles landing pages from whatever paragraph bundles are installed.",
+    "drupal/vvja": "VVJ accordion renderer, discovered by AI Compose when installed.",
+    "drupal/vvjc": "VVJ carousel renderer, discovered by AI Compose when installed.",
+    "drupal/vvjs": "VVJ slideshow renderer, discovered by AI Compose when installed.",
+    "drupal/vvjt": "VVJ tabs renderer, discovered by AI Compose when installed.",
+    "drupal/vvjr": "VVJ reveal renderer, discovered by AI Compose when installed.",
+    "drupal/selectify": "Enhanced select widgets for the content-type forms.",
+    "drupal/metatag": "SEO metadata for the generated content types.",
+    "drupal/schema_metatag": "Schema.org structured data for the generated content types.",
+    "drupal/simple_sitemap": "XML sitemap coverage for the generated content.",
+    "drupal/editoria11y": "Editorial accessibility checking for authored content.",
+    "drupal/webform": "Rich forms for the landing-page and contact flows.",
+    "drupal/pathauto": "Automatic URL aliases for the generated content types.",
+    "drupal/redirect": "Redirect management for changed content URLs."
+  }
+}

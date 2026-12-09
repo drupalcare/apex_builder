@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+id: apex_date_only
+label: 'APEX date only'
+locked: false
+pattern: 'j F Y'

@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Person card (v2, F7-F11, F19): square portrait, eyebrow = role, h3, summary.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ * The role is not printed when it equals the title (the demo's role pages).
+ * No portrait: the same square keeps its place with the Material person glyph.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_role = content.apex_person_role and not node.apex_person_role.isEmpty
+  and node.apex_person_role.value|trim|lower != node.label|trim|lower %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__media">
+    {% if content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+      {{ content.apex_featured_image }}
+    {% else %}
+      <div class="apex-ct-person__noimage">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}</div>
+    {% endif %}
+  </div>
+  <div class="apex-ct__body">
+    {% if has_role %}
+      <div class="apex-ct__eyebrow">{{ content.apex_person_role }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Case study card (F7, F8): media, then body { eyebrow client, h3, summary, duration }.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_case_study_client_name and not node.apex_case_study_client_name.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_case_study_client_name }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if (content.apex_case_study_duration and not node.apex_case_study_duration.isEmpty) %}
+      <div class="apex-ct__meta">
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}<span class="visually-hidden">{{ content.apex_case_study_duration['#title'] }} </span>{{ content.apex_case_study_duration }}</span>
+      </div>
+    {% endif %}
+  </div>
+</article>

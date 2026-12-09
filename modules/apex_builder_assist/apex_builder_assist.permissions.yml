@@ -1,0 +1,4 @@
+'use apex builder ai assist':
+  title: 'Use APEX Builder AI Assist'
+  description: 'Generate and improve content-field text with AI on APEX Builder content types.'
+  restrict access: true

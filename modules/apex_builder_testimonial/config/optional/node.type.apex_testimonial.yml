@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_testimonial
+name: Testimonial
+type: apex_testimonial
+description: 'A customer/client quote — social proof, review, endorsement. AI generation is hard-disabled by apex_builder; all fields require human authorship to avoid FTC fabrication risk.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

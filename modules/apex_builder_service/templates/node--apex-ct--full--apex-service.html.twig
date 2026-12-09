@@ -1,0 +1,129 @@
+{#
+/**
+ * @file
+ * Service full page (v2, the offer beside the pitch): no h1, the page-title
+ * block owns it.
+ *
+ * Order (DOM order is visual order): intro (type, lede), offer (price figure,
+ * duration, audience, the one button), hero picture, main (body, deliverables
+ * checklist, providers as person cards, the "more fields" section), foot (Share,
+ * Topics). Every block prints only when its field has a value. The price comes
+ * from ApexBuilderServiceCtHooks (apex_ct_service) and is drawn by
+ * apex-ct-service-price.html.twig.
+ *
+ * Variables:
+ * - apex_ct_service: price (ServicePrice result) and model_label.
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set sv = apex_ct_service %}
+{% set has_type = content.apex_service_type and not node.apex_service_type.isEmpty %}
+{% set has_summary = content.apex_summary and not node.apex_summary.isEmpty %}
+{% set has_price = sv.price is not empty %}
+{% set has_duration = content.apex_service_duration and not node.apex_service_duration.isEmpty %}
+{% set has_audience = content.apex_service_audience and not node.apex_service_audience.isEmpty %}
+{% set cta_label = node.apex_service_cta_label.value|default(node.apex_service_cta_url.title) %}
+{% set has_cta = content.apex_service_cta_url and not node.apex_service_cta_url.isEmpty and cta_label|trim is not empty %}
+{% set has_offer = has_price or has_duration or has_audience or has_cta %}
+{% set has_body = content.apex_body and not node.apex_body.isEmpty %}
+{% set has_deliverables = content.apex_service_deliverables and not node.apex_service_deliverables.isEmpty %}
+{% set has_people = content.apex_service_provider and not node.apex_service_provider.isEmpty %}
+{% set more %}{{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('title', 'apex_service_type', 'apex_summary', 'apex_service_starting_price', 'apex_service_currency', 'apex_service_pricing_model', 'apex_service_duration', 'apex_service_audience', 'apex_service_cta_label', 'apex_service_cta_url', 'apex_featured_image', 'apex_body', 'apex_service_deliverables', 'apex_service_provider', 'apex_category', 'apex_tags', 'apex_share', 'links')}, false) }}{% endset %}
+{% set topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct-service__layout">
+    {% if has_type or has_summary %}
+      <div class="apex-ct-service__intro">
+        {% if has_type %}
+          <div class="apex-ct__eyebrow">{{ content.apex_service_type }}</div>
+        {% endif %}
+        {% if has_summary %}
+          <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if has_offer %}
+      <aside class="apex-ct-service__offer" aria-label="{{ 'Price and booking'|t }}">
+        {% if has_price or has_duration or has_audience %}
+          <dl class="apex-ct__facts">
+            {% if has_price %}
+              {{ include('@apex_builder_service/apex-ct-service-price.html.twig', {price: sv.price, model_label: sv.model_label, field_label: content.apex_service_starting_price['#title'], variant: 'full', icon_path: apex_ct_icons.sell}, false) }}
+            {% endif %}
+            {% if has_duration %}
+              <div>
+                <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_service_duration['#title'] }}</dt>
+                <dd>{{ content.apex_service_duration }}</dd>
+              </div>
+            {% endif %}
+            {% if has_audience %}
+              <div>
+                <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'group', path: apex_ct_icons.group}, false) }}{{ content.apex_service_audience['#title'] }}</dt>
+                <dd>{{ content.apex_service_audience }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        {% endif %}
+        {% if has_cta %}
+          <div class="apex-ct__actions">
+            <a class="button" href="{{ content.apex_service_cta_url[0]['#url'].toString }}">{{ cta_label }}{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'arrow_forward', path: apex_ct_icons.arrow_forward}, false) }}</a>
+          </div>
+        {% endif %}
+      </aside>
+    {% endif %}
+    {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+      <figure class="apex-ct__media apex-ct__media--hero apex-ct-service__media">{{ content.apex_featured_image }}</figure>
+    {% endif %}
+    {% if has_body or has_deliverables or has_people or more|trim is not empty %}
+      <div class="apex-ct-service__main">
+        {% if has_body %}
+          <div class="apex-ct__prose">{{ content.apex_body }}</div>
+        {% endif %}
+        {% if has_deliverables %}
+          <section class="apex-ct-service__deliverables" aria-labelledby="apex-ct-service-deliverables-{{ node.id }}">
+            <h2 id="apex-ct-service-deliverables-{{ node.id }}">{{ content.apex_service_deliverables['#title'] }}</h2>
+            <div class="apex-ct__prose">{{ content.apex_service_deliverables }}</div>
+          </section>
+        {% endif %}
+        {% if has_people %}
+          <section class="apex-ct-service__people" aria-labelledby="apex-ct-service-people-{{ node.id }}">
+            <h2 id="apex-ct-service-people-{{ node.id }}">{{ 'Delivered by'|t }}</h2>
+            <ul>
+              {% for person in content.apex_service_provider|filter((value, key) => not (key starts with '#')) %}
+                <li>{{ person }}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+        {{ more }}
+      </div>
+    {% endif %}
+    {% if topics|trim is not empty or share|trim is not empty %}
+      <footer class="apex-ct-service__foot">
+        {% if share|trim is not empty %}
+          <div class="apex-ct-service__foot-part">{{ share }}</div>
+        {% endif %}
+        {% if topics|trim is not empty %}
+          <div class="apex-ct-service__foot-part">{{ topics }}</div>
+        {% endif %}
+      </footer>
+    {% endif %}
+  </div>
+</article>
+{% endif %}

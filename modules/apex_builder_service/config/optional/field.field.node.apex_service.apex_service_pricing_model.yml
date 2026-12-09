@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_pricing_model
+    - node.type.apex_service
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_pricing_model
+field_name: apex_service_pricing_model
+entity_type: node
+bundle: apex_service
+label: 'Pricing model'
+description: 'How the service is billed — fixed, hourly, monthly, project, custom quote, or free.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,153 @@
+{#
+/**
+ * @file
+ * Announcement full page: a notice, not an article (v2).
+ *
+ * Order: priority notice (High only), expired note, notice strip (Type |
+ * Published | Valid until | From), lede, hero, body beside the press aside
+ * (media contact, attachments), related articles, foot (Topics and Share).
+ * Fields the template does not design print in the family "more" section.
+ * The h1 is the page-title block, so it is not printed here.
+ *
+ * @see \Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementCtHooks
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{% set has_type = content.apex_announcement_type and not node.apex_announcement_type.isEmpty %}
+{% set has_date = content.apex_published_date and not node.apex_published_date.isEmpty %}
+{% set has_expires = content.apex_announcement_expires and not node.apex_announcement_expires.isEmpty %}
+{% set has_author = content.apex_author and not node.apex_author.isEmpty %}
+{% set has_contact = content.apex_announcement_contact and not node.apex_announcement_contact.isEmpty %}
+{% set has_files = content.apex_announcement_attachments and not node.apex_announcement_attachments.isEmpty %}
+{% set has_related = content.apex_announcement_related and not node.apex_announcement_related.isEmpty %}
+{% set contact = ann.contact|default(null) %}
+{% set topics = include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) %}
+{% set share = include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-announcement',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not (has_contact or has_files) ? 'apex-ct--no-aside',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if priority_high and (content.apex_announcement_priority and not node.apex_announcement_priority.isEmpty) %}
+    <div class="apex-ct-announcement__priority" role="note">
+      {{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}
+      {{ content.apex_announcement_priority }}
+    </div>
+  {% endif %}
+  {% if ann.expired|default(false) %}
+    <p class="apex-ct-announcement__expired" role="note">{{ 'This announcement expired on @date. It is kept for the record.'|t({'@date': ann.expires_label}) }}</p>
+  {% endif %}
+  {% if has_type or has_date or has_expires or has_author %}
+    <dl class="apex-ct-announcement__strip">
+      {% if has_type %}
+        <div>
+          <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}{{ 'Type'|t }}</dt>
+          <dd>{{ content.apex_announcement_type }}</dd>
+        </div>
+      {% endif %}
+      {% if has_date %}
+        <div>
+          <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ 'Published'|t }}</dt>
+          <dd>{{ content.apex_published_date }}</dd>
+        </div>
+      {% endif %}
+      {% if has_expires %}
+        <div>
+          <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ ann.expired|default(false) ? 'Expired'|t : 'Valid until'|t }}</dt>
+          <dd>{{ content.apex_announcement_expires }}</dd>
+        </div>
+      {% endif %}
+      {% if has_author %}
+        <div>
+          <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}{{ 'From'|t }}</dt>
+          <dd>{{ content.apex_author }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+  {% endif %}
+  {% if content.apex_summary and not node.apex_summary.isEmpty %}
+    <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+  {% endif %}
+  {% if content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+    <figure class="apex-ct__media apex-ct__hero">{{ content.apex_featured_image }}</figure>
+  {% endif %}
+  <div class="apex-ct-announcement__body">
+    <div class="apex-ct-announcement__main">
+      {% if content.apex_body and not node.apex_body.isEmpty %}
+        <div class="apex-ct__prose">{{ content.apex_body }}</div>
+      {% endif %}
+      {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_announcement_priority', 'apex_announcement_type', 'apex_published_date', 'apex_announcement_expires', 'apex_author', 'apex_summary', 'apex_featured_image', 'apex_body', 'apex_announcement_contact', 'apex_announcement_attachments', 'apex_announcement_related', 'apex_category', 'apex_tags', 'apex_share', 'links')}, false) }}
+    </div>
+    {% if has_contact or has_files %}
+      <aside class="apex-ct-announcement__aside" aria-label="{{ 'Press information'|t }}">
+        {% if has_contact %}
+          <section class="apex-ct__aside" aria-labelledby="ann-contact-{{ node.id }}">
+            <h2 id="ann-contact-{{ node.id }}">{{ content.apex_announcement_contact['#title'] }}</h2>
+            <div{{ create_attribute().addClass('apex-ct-announcement__who', contact.portrait|default(null) ? null : 'apex-ct-announcement__who--noimage') }}>
+              {% if contact.portrait|default(null) %}
+                <div class="apex-ct__avatar apex-ct-announcement__avatar">{{ contact.portrait }}</div>
+              {% endif %}
+              <div class="apex-ct-announcement__name">{{ content.apex_announcement_contact }}</div>
+              {% if contact.role|default('') %}
+                <div class="apex-ct-announcement__role">{{ contact.role }}</div>
+              {% endif %}
+            </div>
+            {% if contact.email|default('') or contact.phone|default('') %}
+              <dl class="apex-ct__facts">
+                {% if contact.email %}
+                  <div>
+                    <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'mail', path: apex_ct_icons.mail}, false) }}<span>{{ 'Email'|t }}</span></dt>
+                    <dd><a href="{{ contact.email_href }}">{{ contact.email }}</a></dd>
+                  </div>
+                {% endif %}
+                {% if contact.phone %}
+                  <div>
+                    <dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'call', path: apex_ct_icons.call}, false) }}<span>{{ 'Phone'|t }}</span></dt>
+                    <dd><a href="{{ contact.phone_href }}">{{ contact.phone }}</a></dd>
+                  </div>
+                {% endif %}
+              </dl>
+            {% endif %}
+          </section>
+        {% endif %}
+        {% if has_files %}
+          <section class="apex-ct__aside" aria-labelledby="ann-files-{{ node.id }}">
+            <h2 id="ann-files-{{ node.id }}">{{ content.apex_announcement_attachments['#title'] }}</h2>
+            <div class="apex-ct-announcement__files">{{ content.apex_announcement_attachments }}</div>
+          </section>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
+  {% if has_related %}
+    <section class="apex-ct-announcement__related" aria-labelledby="ann-related-{{ node.id }}">
+      <h2 id="ann-related-{{ node.id }}">{{ 'Read the full article'|t }}</h2>
+      {{ content.apex_announcement_related }}
+    </section>
+  {% endif %}
+  {% if topics|trim or share|trim %}
+    <footer class="apex-ct__foot">
+      {% if topics|trim %}
+        <div class="apex-ct-announcement__topics">{{ topics }}</div>
+      {% endif %}
+      {% if share|trim %}
+        <div class="apex-ct-announcement__share">{{ share }}</div>
+      {% endif %}
+    </footer>
+  {% endif %}
+</article>
+{% endif %}

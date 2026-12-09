@@ -1,0 +1,11 @@
+services:
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_case_study\Hook\ApexBuilderCaseStudyHooks:
+    class: Drupal\apex_builder_case_study\Hook\ApexBuilderCaseStudyHooks
+    arguments:
+      - '@entity_field.manager'
+
+  # OOP hook class: family template registration, suggestion and library.
+  Drupal\apex_builder_case_study\Hook\ApexBuilderCaseStudyCtHooks:
+    class: Drupal\apex_builder_case_study\Hook\ApexBuilderCaseStudyCtHooks

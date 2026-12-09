@@ -1,0 +1,35 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_case_study
+    - views.view.apex_vl_case_study
+  module:
+    - node
+    - views
+  theme:
+    - apex_theme
+  enforced:
+    module:
+      - apex_builder_case_study
+id: apex_theme_apex_vl_case_study_more
+theme: apex_theme
+region: sidebar_second
+weight: 0
+provider: null
+plugin: 'views_block:apex_vl_case_study-block_more'
+settings:
+  id: 'views_block:apex_vl_case_study-block_more'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  entity_bundle:node:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      apex_case_study: apex_case_study

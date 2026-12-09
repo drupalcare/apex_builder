@@ -1,0 +1,123 @@
+/**
+ * @file
+ * Layout-only styling for the AI Compose panel on node edit forms.
+ *
+ * Sets no colors, backgrounds or typography; the admin theme owns those.
+ * Buttons use Drupal's own button classes. Dividers use the border shorthand
+ * with no color so they inherit the theme's text color.
+ *
+ * Un-layered on purpose: the panel sits on a node edit form under the admin
+ * theme, where the `@layer apex.*` ladder
+ * (docs/architecture/css-cascade-layers.md) is never declared. All selectors
+ * are `.apex-builder-compose__*`.
+ */
+
+/* Hide the preview container until the server fills it. */
+.apex-builder-compose__preview:empty {
+  display: none;
+}
+
+.apex-builder-compose__preview {
+  margin-block: 1rem;
+}
+
+.apex-builder-compose__sections,
+.apex-builder-compose__child-sections,
+.apex-builder-compose__avail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-builder-compose__section {
+  padding-block: 0.6rem;
+}
+
+.apex-builder-compose__section + .apex-builder-compose__section {
+  border-block-start: 1px solid;
+}
+
+.apex-builder-compose__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.apex-builder-compose__section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+/* Hidden submit the per-section Regenerate button triggers. */
+.apex-builder-compose__hidden-trigger {
+  display: none;
+}
+
+.apex-builder-compose__fields {
+  margin: 0;
+  margin-block-start: 0.5rem;
+}
+
+.apex-builder-compose__field {
+  margin-block-end: 0.5rem;
+}
+
+/* Preserve the AI's line breaks in the read-only field preview. */
+.apex-builder-compose__field-value {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.apex-builder-compose__dynamic,
+.apex-builder-compose__empty {
+  margin-block-start: 0.5rem;
+}
+
+/* Nested container children: an indent that inherits the theme's color. */
+.apex-builder-compose__children {
+  margin-block-start: 0.5rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid;
+}
+
+.apex-builder-compose__avail-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-block: 0.3rem;
+}
+
+.apex-builder-compose__avail-status {
+  flex: 0 0 auto;
+  min-width: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-builder-compose__preview {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-builder-compose__children,
+  .apex-builder-compose__section + .apex-builder-compose__section {
+    border-width: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-builder-compose__children,
+  .apex-builder-compose__section + .apex-builder-compose__section {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-builder-compose {
+    display: none;
+  }
+}

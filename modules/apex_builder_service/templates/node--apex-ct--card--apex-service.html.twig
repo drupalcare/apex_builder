@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Service card (F7, F8): media, then body { eyebrow type, h3, summary, price }.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ * The price meta line is drawn by apex-ct-service-price.html.twig from
+ * ApexBuilderServiceCtHooks (apex_ct_service): a number, "Free", "Custom quote"
+ * or the editor's free text, with the model words after a fixed price.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set sv = apex_ct_service %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_service_type and not node.apex_service_type.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_service_type }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if sv.price is not empty %}
+      <div class="apex-ct__meta">
+        {{ include('@apex_builder_service/apex-ct-service-price.html.twig', {price: sv.price, model_label: sv.model_label, field_label: '', variant: 'meta', icon_path: apex_ct_icons.sell}, false) }}
+      </div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,82 @@
+/**
+ * @file
+ * Layout-only styling for the AI Studio panel on node edit forms.
+ *
+ * Sets NO colors, backgrounds, or typography — the admin theme owns those in
+ * light and dark mode. Buttons use Drupal's own button classes so the theme
+ * styles them. This file only lays out the Skip-fields group and the draft
+ * preview; the divider between preview items uses the border shorthand with no
+ * color, so it inherits the theme's text color.
+ *
+ * DELIBERATELY UN-LAYERED, and it follows from the line above. The
+ * `@layer apex.*` ladder is the APEX front-end theme's composition order
+ * (docs/architecture/css-cascade-layers.md); this file renders only on a node
+ * edit form, under the admin theme, where that ladder is never declared — so a
+ * layer would buy no ordering and would misfile the CSS as front-end. All
+ * selectors are `.apex-builder-studio__*`, so there is nothing to collide with.
+ */
+
+.apex-builder-studio__skip-group {
+  margin-block-end: 0.6rem;
+}
+
+.apex-builder-studio__skip-heading {
+  margin-block: 0.3rem;
+}
+
+/* Hide the preview until the server fills it. */
+.apex-builder-studio__preview:empty {
+  display: none;
+}
+
+.apex-builder-studio__preview {
+  margin-block-start: 1rem;
+}
+
+.apex-builder-studio__preview-item {
+  padding-block: 0.6rem;
+}
+
+.apex-builder-studio__preview-item + .apex-builder-studio__preview-item {
+  border-block-start: 1px solid;
+}
+
+.apex-builder-studio__preview-label {
+  margin-block-end: 0.25rem;
+}
+
+/* Preserve the AI's line breaks in the read-only preview. */
+.apex-builder-studio__preview-text {
+  white-space: pre-wrap;
+}
+
+.apex-builder-studio__preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-builder-studio__preview {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-builder-studio__preview-item + .apex-builder-studio__preview-item {
+    border-width: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-builder-studio__preview-item + .apex-builder-studio__preview-item {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .apex-builder-studio {
+    display: none;
+  }
+}

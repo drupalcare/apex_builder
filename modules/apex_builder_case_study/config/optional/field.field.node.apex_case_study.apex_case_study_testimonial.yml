@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_testimonial
+    - node.type.apex_case_study
+    - node.type.apex_testimonial
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_testimonial
+field_name: apex_case_study_testimonial
+entity_type: node
+bundle: apex_case_study
+label: Testimonial
+description: 'Pull quote from the client. References an apex_testimonial content item so the same quote can be reused on the homepage and across the site.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_testimonial: apex_testimonial
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

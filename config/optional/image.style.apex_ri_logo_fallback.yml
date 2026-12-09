@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_fallback
+label: 'APEX Logo Fallback 256x128'
+effects:
+  90464864-33fd-54cc-8de1-b607ed5ee4b6:
+    uuid: 90464864-33fd-54cc-8de1-b607ed5ee4b6
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  22ecf79e-1419-5f22-8eca-38b2d9f9375a:
+    uuid: 22ecf79e-1419-5f22-8eca-38b2d9f9375a
+    id: image_scale
+    weight: 2
+    data:
+      width: 256
+      height: 128
+      upscale: false

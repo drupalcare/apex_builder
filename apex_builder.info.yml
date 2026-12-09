@@ -1,0 +1,41 @@
+name: 'APEX Builder'
+type: module
+description: 'Generates pages and content with AI on top of the APEX design system. Ships 12 content types with 4 view modes (card, row, compact, quote) plus a styled full page, and listing Views, an AI Compose page builder, and field-level AI Assist — using your own AI provider key (OpenAI or Claude).'
+package: 'APEX Builder'
+# Narrower than the rest of the project (`^11.3 || ^12`) on purpose: two hard
+# dependencies exclude Drupal 12 in the form drupal.org ships:
+#
+#   field_group 4.0.0   core_version_requirement: ^10.3 || ^11
+#   paragraphs  8.x-1.x core_version_requirement: ^10.3 || ^11
+#
+# Both are annotation-only plugin providers, and Drupal 12 removed
+# annotation-only plugin discovery (`DefaultPluginManager::__construct()`
+# requires an Attribute class). A package's installability is decided by its
+# transitive dependencies, not its own constraint.
+#
+# Widen to `^11.3 || ^12` when both upstream projects ship a release declaring
+# `^12`.
+core_version_requirement: ^11.3
+
+# paragraphs is a hard dependency: the parent owns
+# field.storage.node.apex_sections, the one sections field the suite shares.
+#
+# Themes cannot appear in module dependencies. apex_theme is the recommended
+# companion (design tokens, regions, components). The family CSS gives every
+# APEX token a fallback, so the view modes render on any theme that implements
+# basic node display; only the look is closest on apex_theme or a sub-theme.
+# apex_responsive_image (and through it apex_layout, apex_width) is a hard
+# dependency: the card and hero modes use its image styles.
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:text
+  - drupal:image
+  - drupal:datetime
+  - drupal:options
+  - drupal:file
+  - drupal:path
+  - paragraphs:paragraphs
+  - apex:apex
+  - apex:apex_responsive_image
+  - field_group:field_group

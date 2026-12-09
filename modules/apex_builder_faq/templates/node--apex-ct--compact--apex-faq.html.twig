@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * FAQ compact (F14): short title (title when empty) + the first tag.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_short_title }}
+  {% if (content.apex_tags and not node.apex_tags.isEmpty) %}
+    <div class="apex-ct__meta">{{ content.apex_tags[0] }}</div>
+  {% endif %}
+</article>

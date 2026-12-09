@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_xl
+label: 'APEX Logo XL 512x256'
+effects:
+  ebdcc620-3083-5d16-8986-16ede5d375b8:
+    uuid: ebdcc620-3083-5d16-8986-16ede5d375b8
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  b3742285-83a3-54a0-a104-423dda7a479d:
+    uuid: b3742285-83a3-54a0-a104-423dda7a479d
+    id: image_scale
+    weight: 2
+    data:
+      width: 512
+      height: 256
+      upscale: false

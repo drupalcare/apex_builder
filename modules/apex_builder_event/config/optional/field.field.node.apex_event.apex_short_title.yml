@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_short_title
+    - node.type.apex_event
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_short_title
+field_name: apex_short_title
+entity_type: node
+bundle: apex_event
+label: 'Short title'
+description: 'Short form of the title for cards, breadcrumbs and browser tabs, where the full title does not fit. Max 60 characters - the point at which search results truncate a title. Leave empty to use the full title.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

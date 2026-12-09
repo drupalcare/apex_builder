@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_thumb_280x180
+label: 'APEX Thumb 280x180'
+effects:
+  7a2c3d8f-4b5e-5f90-8c12-280180d4e5f6:
+    uuid: 7a2c3d8f-4b5e-5f90-8c12-280180d4e5f6
+    id: image_scale
+    weight: 1
+    data:
+      width: 280
+      height: 180
+      upscale: false

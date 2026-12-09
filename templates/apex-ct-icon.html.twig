@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * One Google Material icon, inline, decorative.
+ *
+ * The text beside it is the label. The path data comes from the files in
+ * icons/material (see SOURCE.md); it is printed as an autoescaped attribute.
+ *
+ * Variables:
+ * - name: icon name, a file name in icons/material.
+ * - path: the icon's SVG path data (the caller passes apex_ct_icons[name]).
+ */
+#}
+{% if path %}<svg class="apex-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false" data-icon="{{ name }}"><path d="{{ path }}"/></svg>{% endif %}

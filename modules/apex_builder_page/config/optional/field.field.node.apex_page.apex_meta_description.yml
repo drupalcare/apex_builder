@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_meta_description
+    - node.type.apex_page
+  enforced:
+    module:
+      - apex_builder_page
+id: node.apex_page.apex_meta_description
+field_name: apex_meta_description
+entity_type: node
+bundle: apex_page
+label: 'Meta description'
+description: 'The sentence a search engine shows beneath this page in results. Written for a searcher deciding whether to click, NOT the visitor-facing summary - they are two audiences and two strings. 50-160 characters.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

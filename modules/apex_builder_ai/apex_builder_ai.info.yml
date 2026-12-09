@@ -1,0 +1,12 @@
+name: 'APEX Builder AI'
+type: module
+description: 'Shared AI foundation for APEX Builder: a provider-agnostic gateway over apex_ai_gateway, consumed by AI Assist and AI Compose. Not useful standalone.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+
+# Key module is required at runtime for API keys to resolve (apex_ai_gateway reads
+# keys through it), but like apex_ai_gateway this is a soft, runtime-checked need
+# surfaced via hook_runtime_requirements — not a hard install dependency.
+dependencies:
+  - apex_builder:apex_builder
+  - apex:apex_ai_gateway

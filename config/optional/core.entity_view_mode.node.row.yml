@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - apex_builder
+id: node.row
+label: Row
+description: 'List row - no picture, summary and meta side by side.'
+targetEntityType: node
+cache: true

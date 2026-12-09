@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_case_study
+name: 'APEX Industry'
+vid: apex_tx_industry
+description: 'Industry segments for case studies — e.g., Healthcare, Financial services, Education, Manufacturing, Retail, Nonprofit, Government, SaaS. Curated, flat. Lets visitors filter case studies by client industry.'
+weight: 6
+new_revision: false

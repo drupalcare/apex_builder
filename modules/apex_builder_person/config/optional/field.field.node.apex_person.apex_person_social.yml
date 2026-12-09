@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_person_social
+    - node.type.apex_person
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_person
+id: node.apex_person.apex_person_social
+field_name: apex_person_social
+entity_type: node
+bundle: apex_person
+label: 'Social profiles'
+description: 'Profile links across platforms (LinkedIn, Twitter/X, GitHub, Mastodon, etc.). Formatter derives platform identity from the URL hostname.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 1
+field_type: link

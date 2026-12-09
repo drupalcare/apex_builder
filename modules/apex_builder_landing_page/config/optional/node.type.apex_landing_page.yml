@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_landing_page
+name: 'Landing page'
+type: apex_landing_page
+description: 'Paragraphs-driven page for marketing, campaigns, or any bespoke composition. Editors build the page by stacking paragraph bundles — hero, feature grid, testimonial, CTA strip, FAQ embed, or any other bundle they install. No body field; all content lives in the sections.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

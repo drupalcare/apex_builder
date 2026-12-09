@@ -1,0 +1,215 @@
+/**
+ * @file
+ * The page's parts of the content-type look (FAMILY F1-F25).
+ *
+ * Sits on top of apex_builder/ct-family, scoped to the page bundle. Full page:
+ * a "reference page" with a 68ch main column (lede, prose, more) beside a
+ * 17-22rem aside (picture, topics, share) (page-display.md sections 2-3).
+ *
+ * Unlayered on purpose, like css/apex-ct-family.css: paragraphs_bundles and APEX
+ * integration CSS are unlayered, so a layered rule here would lose to them.
+ * No colour literals: region variables, tokens and the family's mixes only.
+ */
+
+.apex-page-full .apex-ct__eyebrow,
+.apex-page-card .apex-ct__eyebrow,
+.apex-page-row .apex-ct__eyebrow {
+  margin: 0;
+}
+
+/* Full page: lede | picture over main | about, in a grid on the node. */
+.apex-page-full .apex-ct-page__layout {
+  display: grid;
+  gap: var(--apex-space-l, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "lede"
+    "figure"
+    "main"
+    "about";
+}
+
+.apex-page-full .apex-ct-page__lede-wrap {
+  grid-area: lede;
+  padding-block-end: var(--apex-space-l, 2rem);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+.apex-page-full .apex-ct__lede {
+  margin: 0;
+  line-height: var(--apex-leading-snug, 1.35);
+  text-wrap: pretty;
+}
+
+.apex-page-full .apex-ct__lede :is(div, p) {
+  display: contents;
+}
+
+.apex-page-full .apex-ct-page__figure {
+  grid-area: figure;
+  margin: 0;
+}
+
+.apex-page-full .apex-ct-page__figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--apex-radius-lg, 0.5rem);
+}
+
+.apex-page-full .apex-ct-page__main {
+  grid-area: main;
+  min-inline-size: 0;
+}
+
+.apex-page-full .apex-ct-page__about {
+  grid-area: about;
+  display: grid;
+  gap: var(--apex-space-m, 1.5rem);
+  align-content: start;
+}
+
+.apex-page-full .apex-ct-page__topics,
+.apex-page-full .apex-ct-page__share {
+  display: grid;
+  gap: var(--apex-space-2xs, 0.5rem);
+  align-content: start;
+}
+
+@container apex-ct (width >= 56rem) {
+  .apex-page-full .apex-ct-page__layout {
+    grid-template-columns: minmax(0, 68ch) minmax(17rem, 22rem);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "lede figure"
+      "main figure"
+      "main about";
+    column-gap: var(--apex-space-2xl, 4rem);
+    justify-content: space-between;
+  }
+
+  .apex-page-full .apex-ct-page__about {
+    position: sticky;
+    inset-block-start: var(--apex-space-l, 2rem);
+    align-self: start;
+  }
+
+  /* F7: without a picture the aside (topics, share) starts at the lede's row. */
+  .apex-page-full.apex-ct-page--no-figure:not(.apex-ct--no-aside) .apex-ct-page__layout {
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "lede about"
+      "main about";
+  }
+
+  .apex-page-full.apex-ct--no-aside .apex-ct-page__layout {
+    grid-template-columns: minmax(0, 68ch);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "lede"
+      "main";
+  }
+}
+
+/* Body typography (spec section 3), the article v2 rules unchanged. */
+.apex-page-full .apex-ct__prose > * {
+  margin-block: 0;
+}
+
+.apex-page-full .apex-ct__prose > * + * {
+  margin-block-start: var(--apex-space-s, 1rem);
+}
+
+.apex-page-full .apex-ct__prose h2 {
+  margin-block-start: var(--apex-space-xl, 3rem);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl, 2rem);
+  line-height: var(--apex-leading-tight, 1.2);
+  letter-spacing: var(--apex-tracking-tight, -0.01em);
+  color: var(--r-heading);
+  text-wrap: balance;
+}
+
+.apex-page-full .apex-ct__prose h3 {
+  margin-block-start: var(--apex-space-l, 2rem);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl, 1.5625rem);
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: var(--apex-leading-snug, 1.35);
+  color: var(--r-heading);
+}
+
+.apex-page-full .apex-ct__prose :is(h2, h3) + * {
+  margin-block-start: var(--apex-space-xs, 0.75rem);
+}
+
+.apex-page-full .apex-ct__prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.apex-page-full .apex-ct__prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.apex-page-full .apex-ct__prose strong {
+  font-weight: var(--apex-font-bold, 700);
+}
+
+/* Row: eyebrow, headline and summary stack in the middle column. */
+.apex-page-row .apex-ct__body {
+  display: grid;
+  gap: var(--apex-space-3xs, 0.25rem);
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-page-full,
+  .apex-page-card,
+  .apex-page-row,
+  .apex-page-compact,
+  .apex-page-full *,
+  .apex-page-card *,
+  .apex-page-row *,
+  .apex-page-compact *,
+  .apex-page-full *::before,
+  .apex-page-card *::before,
+  .apex-page-row *::before,
+  .apex-page-compact *::before,
+  .apex-page-full *::after,
+  .apex-page-card *::after,
+  .apex-page-row *::after,
+  .apex-page-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-page-card :is(.apex-ct__meta, .apex-ct__eyebrow) {
+    color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-page-card .apex-icon,
+  .apex-page-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+}
+
+@media print {
+  .apex-page-full .apex-ct-page__about {
+    position: static;
+  }
+
+  .apex-page-full .apex-ct__media img,
+  .apex-page-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,9 @@
+# The announcement's own parts of the content-type look. Unlayered like the
+# family library it builds on (unlayered PB CSS would beat any @layer rule),
+# scoped under .node--type-apex-announcement so it never reaches PB or VVJ.
+announcement:
+  css:
+    theme:
+      css/apex-builder-announcement.css: {}
+  dependencies:
+    - apex_builder/ct-family

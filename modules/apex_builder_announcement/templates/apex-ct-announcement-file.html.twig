@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * One announcement attachment: download icon, the description as link text,
+ * then the type and size as text. The machine file name is never printed.
+ *
+ * Variables:
+ * - url: the file URL.
+ * - label: the description, or the file name without extension.
+ * - type: the upper-case extension.
+ * - size: the formatted size.
+ * - icon: the download icon path data (set by the node preprocess).
+ *
+ * @see \Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementCtHooks::preprocessFile()
+ */
+#}
+{% if url %}
+  <span class="file">
+    <a href="{{ url }}" download>
+      {{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'download', path: icon}, false) }}
+      <span class="apex-ct-announcement__fname">{{ label }}</span>
+      <span class="apex-ct-announcement__fsize">{{ type }}{% if type and size %}, {% endif %}{{ size }}</span>
+    </a>
+  </span>
+{% endif %}

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_person_expertise
+    - node.type.apex_person
+  enforced:
+    module:
+      - apex_builder_person
+id: node.apex_person.apex_person_expertise
+field_name: apex_person_expertise
+entity_type: node
+bundle: apex_person
+label: Expertise
+description: 'Skills, specialties, or areas of focus. Add one per item.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

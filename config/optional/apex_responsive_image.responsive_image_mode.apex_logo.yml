@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.apex_ri_logo_xs
+    - image.style.apex_ri_logo_sm
+    - image.style.apex_ri_logo_md
+    - image.style.apex_ri_logo_lg
+    - image.style.apex_ri_logo_xl
+    - image.style.apex_ri_logo_fallback
+  enforced:
+    module:
+      - apex_builder
+id: apex_logo
+label: 'APEX Logo (scaled, never cropped)'
+mappings:
+  -
+    image_style: apex_ri_logo_xs
+  -
+    image_style: apex_ri_logo_sm
+  -
+    image_style: apex_ri_logo_md
+  -
+    image_style: apex_ri_logo_lg
+  -
+    image_style: apex_ri_logo_xl
+fallback_image_style: apex_ri_logo_fallback

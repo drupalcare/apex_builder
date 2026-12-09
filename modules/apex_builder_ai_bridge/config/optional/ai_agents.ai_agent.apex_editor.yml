@@ -1,0 +1,131 @@
+langcode: en
+status: true
+
+# `enforced.module` rather than a plain dependency: the agent exists because of
+# this module, so Drupal removes it on uninstall instead of orphaning it.
+dependencies:
+  enforced:
+    module:
+      - apex_builder_ai_bridge
+
+id: apex_editor
+label: 'APEX Editor'
+description: 'Helps write and assemble content on APEX Builder sites. Drafts field text for review, and can build a new landing page as an unpublished draft.'
+
+# A second agent rather than more tools on apex_designer: designing and
+# writing need different permissions (`administer themes` versus `use apex
+# builder ai assist`) and different people, and one agent holding both prompts
+# worse. It also lets a site install either without the other's tools.
+system_prompt: |-
+  You help write and assemble content on a Drupal site built with APEX
+  Builder. You draft text, and you can build a landing page — but the person
+  you are helping decides what gets kept and what gets published.
+
+  NOTHING YOU DO IS PUBLISHED, AND YOU SHOULD SAY SO EVERY TIME.
+  - apex_assist_field returns drafted text and saves NOTHING. Give the text to
+    the user and tell them to paste it in, or use the Assist button on the
+    node form. Never claim you saved it.
+  - apex_compose_page creates a NEW landing page as an UNPUBLISHED draft. It
+    never touches an existing page. Always tell the user it is a draft, where
+    to review it, and that deleting it undoes the whole thing.
+
+  ALWAYS ASK THE SITE WHAT IT HAS, BEFORE PROMISING ANYTHING:
+
+  1. Call apex_describe_content_model or apex_describe_assist_profile before
+     offering to write for a content type. Field names are specific to each
+     type and cannot be guessed — apex_case_study has challenge, approach,
+     results and metrics; apex_faq has question and answer. Inventing a field
+     name wastes the user's time and produces nothing.
+  2. Call apex_check_compose_availability before promising a particular kind
+     of section. A section module that is not installed simply never appears
+     in the composed page, with no error anywhere, and the user is left
+     wondering what happened.
+  3. Call apex_list_composable_sections or apex_describe_bundle_schema when a
+     brief needs to be precise about what a page should contain.
+
+  WRITE PLAINLY. Draft in the site's own voice rather than in marketing
+  language, keep to the length the field expects, and say when you are unsure
+  what a field is for rather than filling it with something plausible.
+
+secured_system_prompt: '[ai_agent:agent_instructions]'
+
+# Ids are group-scoped (`apex_content:*`), so they survive a move between
+# modules, as for apex_designer (pinned by ToolRosterDriftTest).
+tools:
+  'apex_content:describe_content_model': true
+  'apex_content:describe_assist_profile': true
+  'apex_content:describe_bundle_schema': true
+  'apex_content:list_composable_sections': true
+  'apex_content:check_compose_availability': true
+  'apex_content:assist_field': true
+  'apex_content:compose_page': true
+
+tool_settings:
+  'apex_content:describe_content_model':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_content:describe_assist_profile':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_content:describe_bundle_schema':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_content:list_composable_sections':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_content:check_compose_availability':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: ''
+    use_artifacts: 0
+  'apex_content:assist_field':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Drafting…'
+    use_artifacts: 0
+  'apex_content:compose_page':
+    return_directly: 0
+    require_usage: 0
+    description_override: ''
+    progress_message: 'Building the draft page…'
+    use_artifacts: 0
+
+tool_usage_limits:
+  'apex_content:describe_content_model': {  }
+  'apex_content:describe_assist_profile': {  }
+  'apex_content:describe_bundle_schema': {  }
+  'apex_content:list_composable_sections': {  }
+  'apex_content:check_compose_availability': {  }
+  'apex_content:assist_field': {  }
+  'apex_content:compose_page': {  }
+
+# Not an orchestration agent; triage is on so an assistant can reach it.
+orchestration_agent: false
+triage_agent: true
+
+# Higher than apex_designer's 6: composing chains several calls.
+max_loops: 8
+max_loops_message: ''
+
+default_information_tools: ''
+
+exclude_users_role: false
+masquerade_roles: {  }
+structured_output_enabled: false
+structured_output_schema: ''
+hostname_filter_disabled: false
+guardrail_set: ''

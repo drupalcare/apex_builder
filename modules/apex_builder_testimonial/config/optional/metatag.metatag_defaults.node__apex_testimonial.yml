@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_testimonial
+  module:
+    - metatag
+    - schema_web_page
+id: node__apex_testimonial
+label: 'Content: Testimonial'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_web_page_description: '[node:apex_meta_description]'
+  schema_web_page_id: '[node:url]#webpage'
+  schema_web_page_in_language: '[node:langcode]'
+  schema_web_page_is_accessible_for_free: 'True'
+  schema_web_page_publisher: 'a:3:{s:5:"@type";s:12:"Organization";s:4:"name";s:11:"[site:name]";s:3:"url";s:10:"[site:url]";}'
+  schema_web_page_type: WebPage

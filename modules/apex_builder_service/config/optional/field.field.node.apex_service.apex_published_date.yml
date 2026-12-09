@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_published_date
+    - node.type.apex_service
+  module:
+    - datetime
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_published_date
+field_name: apex_published_date
+entity_type: node
+bundle: apex_service
+label: 'Published date'
+description: 'When the service listing was published. Distinct from the content creation date.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

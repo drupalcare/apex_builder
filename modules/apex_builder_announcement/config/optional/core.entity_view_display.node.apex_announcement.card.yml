@@ -1,0 +1,112 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - apex_responsive_image.responsive_image_mode.apex_card
+    - core.date_format.apex_date_only
+    - core.entity_view_mode.node.card
+    - field.field.node.apex_announcement.apex_announcement_attachments
+    - field.field.node.apex_announcement.apex_announcement_expires
+    - field.field.node.apex_announcement.apex_announcement_priority
+    - field.field.node.apex_announcement.apex_announcement_type
+    - field.field.node.apex_announcement.apex_body
+    - field.field.node.apex_announcement.apex_category
+    - field.field.node.apex_announcement.apex_featured_image
+    - field.field.node.apex_announcement.apex_meta_description
+    - field.field.node.apex_announcement.apex_published_date
+    - field.field.node.apex_announcement.apex_short_title
+    - field.field.node.apex_announcement.apex_social_image
+    - field.field.node.apex_announcement.apex_summary
+    - field.field.node.apex_announcement.apex_tags
+    - node.type.apex_announcement
+  module:
+    - apex_responsive_image
+    - datetime
+    - options
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.card
+targetEntityType: node
+bundle: apex_announcement
+mode: card
+content:
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_card
+      image_link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_announcement_type:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_summary:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_published_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: apex_date_only
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_announcement_priority:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden:
+  apex_sections: true
+  apex_share: true
+  apex_announcement_attachments: true
+  apex_announcement_expires: true
+  apex_body: true
+  apex_category: true
+  apex_meta_description: true
+  apex_short_title: true
+  apex_social_image: true
+  apex_tags: true
+  changed: true
+  created: true
+  default_langcode: true
+  langcode: true
+  links: true
+  menu_link: true
+  nid: true
+  path: true
+  promote: true
+  revision_default: true
+  revision_log: true
+  revision_timestamp: true
+  revision_translation_affected: true
+  revision_uid: true
+  status: true
+  sticky: true
+  type: true
+  uid: true
+  uuid: true
+  vid: true

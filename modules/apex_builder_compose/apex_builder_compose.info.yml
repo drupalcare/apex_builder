@@ -1,0 +1,16 @@
+name: 'APEX Builder AI Compose'
+type: module
+description: 'AI page composition for APEX Builder: describe a landing page and assemble it from the installed paragraphs_bundles library.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+
+# The paragraph-bundle modules Compose can build are discovered at runtime from
+# whatever is installed; they are not hard dependencies. Compose only requires
+# the gateway, paragraphs, node, and filter (composed rich text is stored in a
+# format the editor may use).
+dependencies:
+  - apex_builder:apex_builder
+  - apex_builder:apex_builder_ai
+  - paragraphs:paragraphs
+  - drupal:filter
+  - drupal:node

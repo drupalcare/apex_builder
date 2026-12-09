@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Family compact (F14): the short title (title when empty) and one meta line.
+ *
+ * title_prefix/title_suffix carry the contextual edit links and metadata the
+ * node RDF/history markup; every family template prints them once, first.
+ *
+ * @see \Drupal\apex_builder\Hook\ApexBuilderCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ metadata }}
+  {{ content.apex_short_title }}
+  {{ label }}
+  {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+    <div class="apex-ct__meta">
+      <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</div>
+    </div>
+  {% endif %}
+</article>

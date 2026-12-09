@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location_geo_lat
+field_name: apex_location_geo_lat
+entity_type: node
+type: decimal
+settings:
+  precision: 9
+  scale: 6
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

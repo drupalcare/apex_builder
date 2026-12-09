@@ -1,0 +1,5 @@
+services:
+
+  # OOP hook class, FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_testimonial\Hook\ApexBuilderTestimonialCtHooks:
+    class: Drupal\apex_builder_testimonial\Hook\ApexBuilderTestimonialCtHooks

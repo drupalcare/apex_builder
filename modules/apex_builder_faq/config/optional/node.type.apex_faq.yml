@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_faq
+name: 'FAQ item'
+type: apex_faq
+description: 'A single question-and-answer pair. Group FAQ items by category. The FAQ listing view emits Schema.org FAQPage; per-item Schema.org type is constrained to Question.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

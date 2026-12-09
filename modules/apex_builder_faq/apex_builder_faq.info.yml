@@ -1,0 +1,7 @@
+name: 'APEX Builder — FAQ'
+type: module
+description: 'Adds the FAQ item content type (apex_faq) for APEX Builder. One question and answer pair per content item. Schema.org FAQPage markup through Schema Metatag.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - apex_builder:apex_builder

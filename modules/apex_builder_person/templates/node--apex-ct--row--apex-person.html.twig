@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Person row (v2, F13, F19): avatar | h3 + summary | role.
+ *
+ * The role is not printed when it equals the title. No portrait: the avatar
+ * circle keeps its place with the Material person glyph.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_role = content.apex_person_role and not node.apex_person_role.isEmpty
+  and node.apex_person_role.value|trim|lower != node.label|trim|lower %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__avatar">
+    {% if content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+      {{ content.apex_featured_image }}
+    {% else %}
+      <div class="apex-ct-person__noimage">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}</div>
+    {% endif %}
+  </div>
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if has_role %}
+    <div class="apex-ct__meta"><span class="apex-ct__meta-item">{{ content.apex_person_role }}</span></div>
+  {% endif %}
+</article>

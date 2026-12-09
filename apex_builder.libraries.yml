@@ -1,0 +1,12 @@
+admin_forms:
+  css:
+    component:
+      css/apex-builder-admin-forms.css: {}
+
+# Shared look of the 10 styled content types (card, row, compact, full).
+# Unlayered on purpose: unlayered PB CSS beats any @layer rule. Scoped under
+# .apex-ct / .node--view-mode-* so it never reaches PB or VVJ markup.
+ct-family:
+  css:
+    theme:
+      css/apex-ct-family.css: {}

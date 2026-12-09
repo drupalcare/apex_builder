@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_page
+name: Page
+type: apex_page
+description: 'Static content — Privacy Policy, Terms, About copy, and other long-form static pages. Intentionally does not support paragraph composition; for marketing pages with hero + sections + CTA use Landing Page (apex_landing_page).'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Page row: eyebrow, headline and summary, no date and no end meta (FAMILY F13).
+ *
+ * @see \Drupal\apex_builder_page\Hook\ApexBuilderPageCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    'apex-ct--no-date',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+</article>

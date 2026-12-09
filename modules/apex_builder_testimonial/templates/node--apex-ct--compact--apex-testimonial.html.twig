@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Testimonial compact (F14, F19): 2.5rem avatar, short title (title when empty), author name.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__avatar">{{ content.apex_featured_image }}</div>
+  {% else %}
+    <div class="apex-ct__avatar"><div class="apex-ct-testimonial__noimage">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}</div></div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {{ content.apex_short_title }}
+    {% if (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) or (content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty) %}
+      <div class="apex-ct__meta">
+        {% if (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ content.apex_testimonial_author_name }}</span>
+        {% endif %}
+        {% if (content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ content.apex_testimonial_company }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

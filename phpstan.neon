@@ -1,0 +1,40 @@
+# PHPStan config for the APEX Builder module on drupal.org CI.
+# phpstan-drupal is auto-registered by the GitLabCI template's
+# extension-installer, so it does not need an explicit include here.
+parameters:
+  level: 6
+  paths:
+    - .
+  excludePaths:
+    # Dev-only generator scripts; export-ignored from the release tarball and
+    # not part of the shipped module (also excluded from phpcs.xml).
+    - scripts/*
+    # Test code is validated by PHPUnit, not static analysis.
+    - '*/tests/*'
+    - vendor/*
+  ignoreErrors:
+    # The Drupal 11 OOP-hook attribute; phpstan-drupal support can lag.
+    -
+      identifier: attribute.notFound
+      message: '#Drupal\\Core\\Hook\\Attribute\\Hook#'
+
+    # ContextDefinition's $description is UNTYPED in the signature -- core
+    # declares `$description = NULL` with no type (ContextDefinition.php:108)
+    # and the `string|null` PHPStan enforces comes from the docblock only.
+    # Passing a TranslatableMarkup is standard Drupal practice and correct at
+    # runtime: it is stored and stringified at render. Casting `t()` to string
+    # here to satisfy the docblock would resolve the translation EARLY, which
+    # is a real regression traded for a cosmetic one. Ignored deliberately,
+    # not baselined.
+    -
+      identifier: argument.type
+      message: '#Parameter \$description of class Drupal\\Core\\Plugin\\Context\\ContextDefinition#'
+
+    # ProviderProxy is a MAGIC proxy: it defines __call() (contrib ai,
+    # src/Plugin/ProviderProxy.php:140) and dispatches chat() and its siblings
+    # dynamically, so no static analyzer can see the method. Verified by
+    # reading that file rather than assumed from the error text.
+    -
+      identifier: method.notFound
+      message: '#Drupal\\ai\\Plugin\\ProviderProxy#'
+  reportUnmatchedIgnoredErrors: false

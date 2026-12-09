@@ -1,0 +1,78 @@
+{#
+/**
+ * @file
+ * Page full page: lede, picture, prose and "more" beside an aside (picture,
+ * topics, share) (FAMILY F4, F20, F23, F25; page-display.md section 2).
+ *
+ * The h1 is the page-title block, so it is not printed here. Every group prints
+ * only when one of its fields has a value. Topics and Share are the family
+ * partials; "more" is the family partial, fed everything this template does not
+ * design, so a field a site builder adds always shows.
+ *
+ * Variables added by ApexBuilderPageCtHooks::preprocessNode():
+ * - apex_ct_comments: comment-type fields, printed after "more".
+ *
+ * @see \Drupal\apex_builder_page\Hook\ApexBuilderPageCtHooks
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{% set has_lede = content.apex_summary and not node.apex_summary.isEmpty %}
+{% set has_figure = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_body = content.apex_body and not node.apex_body.isEmpty %}
+{% set about_topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set about_share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set has_about = about_topics|trim is not empty or about_share|trim is not empty %}
+{% set more %}{{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_summary', 'apex_featured_image', 'apex_body', 'apex_category', 'apex_tags', 'apex_share', 'links')}, false) }}{% endset %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-page',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not has_figure and not has_about ? 'apex-ct--no-aside',
+    not has_figure ? 'apex-ct-page--no-figure',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct-page__layout">
+    {% if has_lede %}
+      <div class="apex-ct-page__lede-wrap">
+        <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+      </div>
+    {% endif %}
+    {% if has_figure %}
+      <figure class="apex-ct__media apex-ct-page__figure">{{ content.apex_featured_image }}</figure>
+    {% endif %}
+    {% if has_body or more|trim is not empty or apex_ct_comments %}
+      <div class="apex-ct-page__main">
+        {% if has_body %}
+          <div class="apex-ct__prose">{{ content.apex_body }}</div>
+        {% endif %}
+        {{ more }}
+        {% if apex_ct_comments %}
+          {{ apex_ct_comments }}
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if has_about %}
+      <aside class="apex-ct-page__about" aria-label="{{ 'Topics and share'|t }}">
+        {% if about_topics|trim is not empty %}
+          <div class="apex-ct-page__topics">{{ about_topics }}</div>
+        {% endif %}
+        {% if about_share|trim is not empty %}
+          <div class="apex-ct-page__share">{{ about_share }}</div>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
+</article>
+{% endif %}

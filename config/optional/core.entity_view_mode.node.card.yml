@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - apex_builder
+id: node.card
+label: Card
+description: 'Grid tile - picture first, one line of meta.'
+targetEntityType: node
+cache: true

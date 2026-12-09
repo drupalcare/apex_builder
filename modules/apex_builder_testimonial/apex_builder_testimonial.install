@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for apex_builder_testimonial.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_builder\Helper\BundleReferenceCleanup;
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Apex_case_study has an entity_reference field targeting apex_testimonial.
+ * Clean it up here before Drupal's cascade fires.
+ */
+function apex_builder_testimonial_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  BundleReferenceCleanup::removeReferencesTo('node', 'apex_testimonial');
+}

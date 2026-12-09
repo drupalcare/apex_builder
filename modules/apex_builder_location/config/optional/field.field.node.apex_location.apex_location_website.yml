@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_website
+    - node.type.apex_location
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_website
+field_name: apex_location_website
+entity_type: node
+bundle: apex_location
+label: Website
+description: 'External website for this location (if it has its own).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

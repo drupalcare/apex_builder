@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_attendance_mode
+    - node.type.apex_event
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_attendance_mode
+field_name: apex_event_attendance_mode
+entity_type: node
+bundle: apex_event
+label: 'Attendance mode'
+description: 'In-person, online, or hybrid. Drives which fields are required (location for in-person/hybrid; online_url for online/hybrid).'
+required: true
+translatable: false
+default_value:
+  -
+    value: offline
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Star rating of a testimonial: n filled stars and (5 - n) outline stars.
+ *
+ * The icons are decorative. By default the value is visually hidden text; the
+ * full page passes show_value to print "N out of 5" instead (one text, not two).
+ * Variables: n (1 to 5), icons (the family icon path map: star, star_fill),
+ * show_value (optional, default false).
+ */
+#}
+{% set n = max(0, min(5, n|default(0)|round)) %}
+<span class="apex-ct__rating">
+  <span class="apex-ct__rating-stars" aria-hidden="true">
+    {%- for i in 1..5 -%}
+      {{ include('@apex_builder/apex-ct-icon.html.twig', {name: i <= n ? 'star_fill' : 'star', path: i <= n ? icons.star_fill : icons.star}, false) }}
+    {%- endfor -%}
+  </span>
+  {%- if show_value|default(false) -%}
+    <span class="apex-ct__rating-value">{{ '@n out of 5'|t({'@n': n}) }}</span>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'Rated @n out of 5'|t({'@n': n}) }}</span>
+  {%- endif -%}
+</span>

@@ -1,0 +1,8 @@
+# The event's own parts; the shared card, row and fact recipe is in
+# apex_builder/ct-family. Unlayered, like the family (see that library).
+ct-event:
+  css:
+    theme:
+      css/apex-builder-event.css: {}
+  dependencies:
+    - apex_builder/ct-family

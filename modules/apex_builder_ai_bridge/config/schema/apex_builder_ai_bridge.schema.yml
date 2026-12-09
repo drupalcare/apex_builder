@@ -1,0 +1,8 @@
+# Deliberately empty of keys: this module stores nothing. It exposes
+# apex_builder's content model as tools and routes calls; every value it acts
+# on is owned elsewhere (provider, model and key: ai.settings; bundles and
+# fields: apex_builder's own config).
+#
+# The file exists because the README generator distinguishes "declares no
+# settings" from "the schema could not be parsed"; apex_ai_bridge carries the
+# same file.

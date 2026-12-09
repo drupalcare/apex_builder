@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_client_url
+    - node.type.apex_case_study
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_client_url
+field_name: apex_case_study_client_url
+entity_type: node
+bundle: apex_case_study
+label: 'Client website'
+description: 'Link to the client website (when permission has been granted to publicly attribute the engagement).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

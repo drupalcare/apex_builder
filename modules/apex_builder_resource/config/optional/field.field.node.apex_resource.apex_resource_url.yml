@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_url
+    - node.type.apex_resource
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_url
+field_name: apex_resource_url
+entity_type: node
+bundle: apex_resource
+label: 'External URL'
+description: 'External URL for the resource (YouTube, Vimeo, SlideShare, third-party host). Use this OR the file field, not both.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

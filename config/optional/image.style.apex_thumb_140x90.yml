@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_thumb_140x90
+label: 'APEX Thumb 140x90'
+effects:
+  6f1b2c7e-3a4d-5e8f-9b01-140090a1b2c3:
+    uuid: 6f1b2c7e-3a4d-5e8f-9b01-140090a1b2c3
+    id: image_scale
+    weight: 1
+    data:
+      width: 140
+      height: 90
+      upscale: false

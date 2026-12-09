@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_duration
+    - node.type.apex_case_study
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_duration
+field_name: apex_case_study_duration
+entity_type: node
+bundle: apex_case_study
+label: 'Engagement duration'
+description: 'How long the engagement ran (e.g. "6 weeks", "Q2 2025", "January–March 2025").'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_md
+label: 'APEX Square MD 960x960'
+effects:
+  355543bb-6e31-5c33-8ec1-02f47710bd42:
+    uuid: 355543bb-6e31-5c33-8ec1-02f47710bd42
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  30df43df-ce33-5fff-a0dc-e69d729c627d:
+    uuid: 30df43df-ce33-5fff-a0dc-e69d729c627d
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 960
+      height: 960
+      anchor: center-center

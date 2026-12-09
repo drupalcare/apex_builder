@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Event compact (F14): h3 (short title, else title) and one meta line: the
+ * status word first when the event is not simply scheduled, then the date.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-event',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_start = content.apex_event_start and not node.apex_event_start.isEmpty %}
+{% set has_status = apex_ct_event.exceptional and content.apex_event_status and not node.apex_event_status.isEmpty %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_short_title }}
+  {% if has_start or has_status %}
+    <div class="apex-ct__meta">
+      {% if has_status %}
+        <span class="apex-ct__meta-item apex-ct-event__word">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}{{ content.apex_event_status }}</span>
+      {% endif %}
+      {% if has_start %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_event_start }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

@@ -1,0 +1,801 @@
+/**
+ * @file
+ * The shared look of the ten styled content types: card, row, compact, full.
+ *
+ * Recipe F1-F23 of docs/mockups/content-types/FAMILY-content-types-2026-10-21.md.
+ * Not layered on purpose (PB CSS outside a layer would otherwise beat any @layer rule)
+ * and scoped under .apex-ct, so it never reaches PB or VVJ markup. Colors come
+ * from region variables, so a node follows the region and scheme around it.
+ * Every APEX token carries a fallback (apex_theme defaults, system colors for
+ * the region colors), so the family also renders on a theme without them.
+ */
+
+/* F3: variables are scoped to the element, never :root. */
+.apex-ct {
+  --apex-ct-muted: color-mix(in sRGB, var(--r-text, CanvasText) 72%, var(--r-background, Canvas));
+  --apex-ct-rule: color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+  --apex-ct-tint: color-mix(in sRGB, var(--r-text, CanvasText) 4%, var(--r-background, Canvas));
+  --apex-ct-ratio-hero: 16 / 9;
+
+  color: var(--r-text, CanvasText);
+  background-color: var(--r-background, Canvas);
+  container-type: inline-size;
+  container-name: apex-ct;
+}
+
+/* Inline-size containment means a card adds nothing to its parent's intrinsic
+   width. A VVJB carousel item is content-sized (`flex: 0 0 auto`; its
+   item_width only sets max-width), so a card inside it drew at 0px (measured
+   2026-12-04, hx-publication.test #pb-views-44). The card gets its own width
+   here: 20rem, capped at its nearest container (the region) on narrow screens.
+   VVJB counts how many items fit, so three show on a wide region. */
+.vvjb-item > .apex-ct {
+  inline-size: min(20rem, 100cqi);
+}
+
+/* F16: one inline icon size, one panel icon size. */
+.apex-ct .apex-icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: currentColor;
+}
+
+/* Icons that belong to another module keep that module's own size: the share
+   buttons size their icon to the button (apex_share `.apex-share__icon svg`,
+   100%), and the rule above drew them at 17.5px inside a 32px box (measured
+   2026-10-24 on /writing/copy-the-reason). */
+.apex-ct .apex-share__icon .apex-icon {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* apex_share's "Logo only" artwork sizes its logo to 55% of the button. */
+.apex-ct .apex-share--icons-glyph .apex-share__icon .apex-icon {
+  inline-size: 55%;
+  block-size: 55%;
+}
+
+.apex-ct__facts .apex-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+/* F15: meta line. */
+.apex-ct__meta {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  gap: var(--apex-space-3xs, 0.25rem) var(--apex-space-s, 1rem);
+}
+
+.apex-ct__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.apex-ct__eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.apex-ct__summary {
+  color: var(--r-text, CanvasText);
+}
+
+/* F5: headline of a listing item. The h3 comes from field--apex-listing-heading. */
+.apex-ct.node--view-mode-card .apex-listing__heading,
+.apex-ct.node--view-mode-row .apex-listing__heading {
+  margin: 0;
+  color: var(--r-heading, CanvasText);
+  font-size: var(--apex-text-lg, 1.25rem);
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: var(--apex-leading-tight, 1.2);
+}
+
+.apex-ct.node--view-mode-compact .apex-listing__heading {
+  margin: 0;
+  color: var(--r-heading, CanvasText);
+  font-size: var(--apex-text-base, 1rem);
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: var(--apex-leading-snug, 1.35);
+}
+
+/* F7-F10: card. */
+.apex-ct.node--view-mode-card {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  flex-direction: column;
+  border: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg, 0.5rem);
+  block-size: 100%;
+}
+
+.apex-ct.node--view-mode-card:hover {
+  border-color: var(--r-border, CanvasText);
+}
+
+.apex-ct.node--view-mode-card .apex-ct__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--apex-ratio-photo, 3 / 2);
+  object-fit: cover;
+}
+
+.apex-ct.node--view-mode-card .apex-ct__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--apex-space-2xs, 0.5rem);
+  padding: var(--apex-space-m, 1.5rem);
+}
+
+.apex-ct.node--view-mode-card .apex-ct__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.apex-ct.node--view-mode-card .apex-ct__meta {
+  margin-block-start: auto;
+}
+
+/* P1 F9: a card without a picture has room for a longer summary. */
+.apex-ct.node--view-mode-card:not(:has(.apex-ct__media)) .apex-ct__summary {
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+/* The clamped text element owns the clamp (no fixed-height wrapper). Field
+   wrappers and paragraphs inside it must not add block boxes or margins, or the
+   clamp box ends between two lines and shows half of one. */
+.apex-ct__summary :is(div, p) {
+  display: contents;
+}
+
+/* F8: the title link is the whole-card target. */
+.apex-ct.node--view-mode-card .apex-listing__heading a::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+
+.apex-ct.node--view-mode-card:hover .apex-listing__heading a {
+  text-decoration: underline;
+}
+
+/* F8: title links carry no underline at rest in card, row and compact; the
+   hover underline above (and the focus ring below / the browser default
+   outline on row and compact) stays. */
+.apex-ct.node--view-mode-card .apex-listing__heading a,
+.apex-ct.node--view-mode-row .apex-listing__heading a,
+.apex-ct.node--view-mode-compact .apex-listing__heading a {
+  text-decoration: none;
+}
+
+.apex-ct.node--view-mode-card:hover .apex-listing__heading a,
+.apex-ct.node--view-mode-row .apex-listing__heading a:hover,
+.apex-ct.node--view-mode-compact .apex-listing__heading a:hover {
+  text-decoration: underline;
+}
+
+/* F11: focus ring on the card, link outline removed only here. */
+.apex-ct.node--view-mode-card:has(.apex-listing__heading a:focus-visible) {
+  border-color: var(--r-border, CanvasText);
+  outline: var(--apex-focus-ring-width, 2px) solid var(--apex-focus-ring-color, currentcolor);
+  outline-offset: var(--apex-focus-ring-offset, 2px);
+}
+
+.apex-ct.node--view-mode-card .apex-listing__heading a:focus-visible {
+  outline: none;
+}
+
+/* F13: row. A flex line that wraps, not a grid inside a container query: an
+   element cannot query its own container, so the old `@container apex-ct`
+   rule on the row itself never fired. Here the body's basis forces the
+   stack below roughly 48rem, with no query at all, one rule for all types.
+   A row without a date (.apex-ct--no-date) just has no first item; the body
+   and meta fill the line the same way. */
+.apex-ct.node--view-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem);
+  align-items: center;
+  padding-block: var(--apex-space-s, 1rem);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+.apex-ct.node--view-mode-row .apex-ct__date {
+  flex: 0 0 9rem;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+}
+
+.apex-ct.node--view-mode-row .apex-ct__body {
+  flex: 1 1 22rem;
+  min-inline-size: 0;
+}
+
+.apex-ct.node--view-mode-row .apex-ct__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  max-inline-size: 68ch;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.apex-ct.node--view-mode-row .apex-ct__meta {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+/* F14: compact. */
+.apex-ct.node--view-mode-compact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs, 0.25rem);
+  padding-block: var(--apex-space-2xs, 0.5rem);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+/* Full page (F5, F20, F23). The h1 is the page-title block, not printed here. */
+.apex-ct.node--view-mode-full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-m, 1.5rem);
+}
+
+.apex-ct.node--view-mode-full .apex-ct__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--apex-ct-ratio-hero);
+  object-fit: cover;
+}
+
+.apex-ct__media {
+  margin: 0;
+}
+
+.apex-ct__lede {
+  max-inline-size: 40ch;
+  font-size: var(--apex-text-xl, 1.5625rem);
+}
+
+.apex-ct__prose {
+  max-inline-size: 68ch;
+  font-size: var(--apex-text-lg, 1.25rem);
+  line-height: var(--apex-leading-relaxed, 1.6);
+}
+
+/* P1 F4: one list and one quote style for every type's prose. Restyled on purpose
+   (kept over apex_theme's .apex-page lists/blockquote): the indent and quote scale with
+   the prose size (em), the quote is a heading-font pull quote, not italic. */
+.apex-ct .apex-ct__prose :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.apex-ct .apex-ct__prose li + li {
+  margin-block-start: var(--apex-space-2xs, 0.5rem);
+}
+
+.apex-ct .apex-ct__prose ul > li::marker {
+  color: var(--apex-ct-muted);
+}
+
+.apex-ct .apex-ct__prose ol > li::marker {
+  font-weight: var(--apex-font-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-ct .apex-ct__prose blockquote {
+  padding-inline-start: var(--apex-space-m, 1.5rem);
+  text-wrap: pretty;
+  border-inline-start: var(--apex-border-thick, 4px) solid currentColor;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl, 1.5625rem);
+  font-style: normal;
+  line-height: var(--apex-leading-snug, 1.35);
+  margin-block: var(--apex-space-xl, 3rem);
+}
+
+.apex-ct .apex-ct__prose blockquote p {
+  margin: 0;
+}
+
+/* P1 F10: one table style, restyled on purpose over apex_theme's .apex-page table (width,
+   collapse, th weight and alignment come from the theme and are not repeated here). One stripe rule for every cell (the first column is
+   not a different color), a caption that reads as a label, a heavy header
+   rule. Narrow nodes scroll the table sideways instead of breaking cells. */
+.apex-ct .apex-ct__prose table {
+  font-size: var(--apex-text-base, 1rem);
+  line-height: var(--apex-leading-normal, 1.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.apex-ct .apex-ct__prose caption {
+  padding-block-end: var(--apex-space-2xs, 0.5rem);
+  caption-side: top;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.apex-ct .apex-ct__prose :is(th, td) {
+  padding: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem) var(--apex-space-2xs, 0.5rem) var(--apex-space-2xs, 0.5rem);
+  vertical-align: top;
+  border-block-end: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  background-color: transparent;
+}
+
+.apex-ct .apex-ct__prose tbody tr:nth-child(even) > :is(th, td) {
+  background-color: var(--apex-ct-tint);
+}
+
+.apex-ct .apex-ct__prose thead th {
+  border-block-end: var(--apex-border-thick, 4px) solid currentColor;
+  font-size: var(--apex-text-xs, 0.875rem);
+}
+
+@container apex-ct (width < 36rem) {
+  .apex-ct .apex-ct__prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .apex-ct .apex-ct__prose :is(th, td) {
+    white-space: nowrap;
+  }
+}
+
+/* P1 F2: the share bar is one size and one line everywhere. The bar's own CSS
+   is in a lower layer, so these win; the values override the size the block
+   writes inline on the nav, for the list and everything inside it. A narrow
+   rail wraps the icons as rows, left aligned. */
+.apex-ct .apex-share {
+  max-inline-size: 100%;
+  margin-block: 0;
+}
+
+.apex-ct .apex-share__list {
+  --apex-share-icon-size: 2.5rem;
+  --apex-share-gap: var(--apex-space-xs, 0.75rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  /* The bar's own inline padding pushed the first icon off the eyebrow's left
+     edge; every place a type shows the bar it starts flush with "Share". */
+  padding-inline: 0;
+}
+
+.apex-ct .apex-share__item {
+  flex: none;
+}
+
+/* Beside the prose the rail is 12rem: 2.5rem x 5 cannot fit, so the icons
+   step down to 2rem (still the 2rem tap target); in every rail the
+   links' own padding is the only gap, so all five sit on one line. Stacked above or below the text the bar keeps its full size. */
+@container apex-ct (width >= 46rem) {
+  .apex-ct .apex-ct-article__rail .apex-share__list {
+    --apex-share-icon-size: var(--apex-space-l, 2rem);
+    --apex-share-gap: 0;
+
+    padding: 0;
+  }
+}
+
+@container apex-ct (width >= 52rem) {
+  .apex-ct .apex-ct-faq__rail .apex-share__list {
+    --apex-share-icon-size: var(--apex-space-l, 2rem);
+    --apex-share-gap: 0;
+
+    padding: 0;
+  }
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-ct .apex-ct__rail .apex-share__list {
+    --apex-share-icon-size: var(--apex-space-l, 2rem);
+    --apex-share-gap: 0;
+
+    padding: 0;
+  }
+}
+
+/* Terms (D3 "Topics"). The family partial apex-ct-topics prints a real
+   ul.apex-ct__terms; older type templates still wrap the field template's list
+   in a div with the same class, so the reset below serves both. */
+.apex-ct__terms {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--apex-text-xs, 0.875rem);
+  gap: var(--apex-space-2xs, 0.5rem);
+}
+
+/* The eyebrow that heads a Topics or Share block is a p; the card's eyebrow is
+   a div inside a flex column and keeps its own spacing. */
+.apex-ct p.apex-ct__eyebrow {
+  margin: 0 0 var(--apex-space-2xs, 0.5rem);
+}
+
+.apex-ct__terms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-2xs, 0.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apex-ct__terms li {
+  margin: 0;
+  padding: 0;
+}
+
+.apex-ct .apex-ct__terms a {
+  display: inline-block;
+  padding: var(--apex-space-3xs, 0.25rem) var(--apex-space-xs, 0.75rem);
+  text-decoration: none;
+  color: inherit;
+  border: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-full, 9999px);
+  font-size: var(--apex-text-xs, 0.875rem);
+  line-height: var(--apex-leading-snug, 1.35);
+}
+
+.apex-ct .apex-ct__terms a:hover {
+  border-color: var(--r-border, CanvasText);
+}
+
+.apex-ct .apex-ct__terms .apex-ct__term--category a {
+  border-color: var(--r-border, CanvasText);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+/* F25 (D2): the "more fields" section. No heading; every field keeps the label
+   setting the site builder chose (inline = an 8rem label column, above =
+   stacked, hidden = none). One column under 36rem of the node's own width. */
+.apex-ct__more {
+  margin-block-start: var(--apex-space-xl, 3rem);
+  border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+.apex-ct__more .field {
+  padding-block: var(--apex-space-2xs, 0.5rem);
+  border-block-end: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+.apex-ct__more .field--label-inline {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--apex-space-3xs, 0.25rem) var(--apex-space-m, 1.5rem);
+  align-items: baseline;
+}
+
+@container apex-ct (width < 36rem) {
+  .apex-ct__more .field--label-inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.apex-ct__more .field--label-above .field__label {
+  margin-block-end: var(--apex-space-3xs, 0.25rem);
+}
+
+.apex-ct__more .field__label {
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+.apex-ct__more .field__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-3xs, 0.25rem) var(--apex-space-s, 1rem);
+}
+
+/* Field wrappers add a block box; inside a flex line the items must be the
+   flex children, so the wrappers do not take part in the layout. */
+.apex-ct :is(.apex-ct__eyebrow, .apex-ct__date, .apex-ct__meta-item, .apex-ct__label) :is(.field, .field__items, .apex-field, .apex-field__items) {
+  display: contents;
+}
+
+.apex-ct__meta a {
+  color: inherit;
+}
+
+.apex-ct__label {
+  margin: 0 0 var(--apex-space-2xs, 0.5rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
+}
+
+/* Byline (P1 F1): author left, meta right, one ruled bar. Only a byline that
+   holds the family author group is a bar (the testimonial card's byline and the
+   generic fallback's meta line are their own). The group is ONE line: avatar,
+   "By Name", role. The field wrapper inside .apex-ct__by is a block div, so it
+   is made inline and "By" can never sit alone on a line. */
+.apex-ct__byline:has(> .apex-ct__author) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--apex-space-2xs, 0.5rem) var(--apex-space-m, 1.5rem);
+  padding-block: var(--apex-space-s, 1rem);
+  border-block: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  font-size: var(--apex-text-xs, 0.875rem);
+}
+
+.apex-ct__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-3xs, 0.25rem) var(--apex-space-xs, 0.75rem);
+  font-size: inherit;
+}
+
+.apex-ct__author .apex-ct__avatar {
+  inline-size: 3rem;
+}
+
+.apex-ct__by {
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: var(--apex-leading-snug, 1.35);
+}
+
+.apex-ct__by :is(.field, .field__item, .apex-field, .apex-field__item, .field__items) {
+  display: inline;
+}
+
+.apex-ct__by a {
+  text-decoration: none;
+}
+
+.apex-ct__by a:hover {
+  text-decoration: underline;
+}
+
+.apex-ct__role {
+  color: var(--apex-ct-muted);
+  font-size: inherit;
+  line-height: var(--apex-leading-snug, 1.35);
+}
+
+.apex-ct__byline > ul.apex-ct__meta {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: inherit;
+}
+
+/* Closing block of a full page (below the prose). */
+.apex-ct__foot {
+  display: grid;
+  gap: var(--apex-space-s, 1rem);
+  max-inline-size: 68ch;
+  padding-block-start: var(--apex-space-l, 2rem);
+  border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+/* F19: the avatar, a circle with a 1:1 crop (testimonial and person). Size is
+   set per type and view mode. Field wrappers inside it do not take part. */
+.apex-ct__avatar {
+  overflow: hidden;
+  flex: none;
+  border-radius: var(--apex-radius-full, 9999px);
+  aspect-ratio: var(--apex-ratio-square, 1 / 1);
+}
+
+.apex-ct__avatar :is(div, .apex-field, .field) {
+  display: contents;
+}
+
+.apex-ct__avatar img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: var(--apex-ratio-square, 1 / 1);
+  object-fit: cover;
+}
+
+/* F21: the one fact panel. dt/dd margins are reset on purpose (the theme's dd indent
+   and spacing do not fit a panel). */
+.apex-ct__facts {
+  margin: 0;
+  padding: var(--apex-space-m, 1.5rem);
+  border-radius: var(--apex-radius-lg, 0.5rem);
+  background-color: var(--apex-ct-tint);
+}
+
+.apex-ct__facts dt {
+  color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+}
+
+.apex-ct__facts dd {
+  margin: 0;
+}
+
+/* One fact panel, icon in the first column (a row per fact). One column on purpose:
+   apex_theme's content dl rule sets two columns (max-content 1fr), which made each fact
+   as wide as its longest line and pushed the panel off the page. */
+.apex-ct__facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-s, 1rem);
+}
+
+.apex-ct__facts > div {
+  position: relative;
+  padding-inline-start: calc(1.5rem + var(--apex-space-xs, 0.75rem));
+}
+
+.apex-ct__facts dt .apex-icon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-ct__facts {
+    position: sticky;
+    inset-block-start: var(--apex-space-l, 2rem);
+  }
+}
+
+/* F22: actions wrapper. The button itself is apex_theme's .button. */
+.apex-ct__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-s, 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-ct,
+  .apex-ct * {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-ct.node--view-mode-card {
+    border-color: CanvasText;
+  }
+
+  .apex-ct__role {
+    color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-ct.node--view-mode-card {
+    border-color: CanvasText;
+  }
+
+  .apex-ct .apex-ct__prose blockquote {
+    border-inline-start-color: CanvasText;
+  }
+
+  .apex-ct__terms a {
+    border-color: CanvasText;
+  }
+
+  .apex-ct .apex-icon {
+    fill: CanvasText;
+  }
+}
+
+@media print {
+  .apex-ct.node--view-mode-card {
+    border: none;
+  }
+}
+
+/* ==========================================================================
+   P2 polish (F5, F8): listing exposed filter row and the "More" card band.
+   Appended section; the apex_vl_* views carry the markup, this file the look.
+   ========================================================================== */
+
+/* F5: the block_more band of article, case study and resource. The grid
+   itself (3 / 2 / 1 columns by container width) is apex_theme's
+   .views-view-grid; this only styles the band around it. */
+.block-views-blockapex-vl-article-block-more,
+.block-views-blockapex-vl-case-study-block-more,
+.block-views-blockapex-vl-resource-block-more {
+  margin-block-start: var(--apex-space-3xl);
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+}
+
+.block-views-blockapex-vl-article-block-more .apex-block-title,
+.block-views-blockapex-vl-case-study-block-more .apex-block-title,
+.block-views-blockapex-vl-resource-block-more .apex-block-title {
+  margin-block-end: var(--apex-space-l);
+  font-size: var(--apex-text-xl);
+}
+
+.block-views-blockapex-vl-article-block-more .views-view-grid,
+.block-views-blockapex-vl-case-study-block-more .views-view-grid,
+.block-views-blockapex-vl-resource-block-more .views-view-grid {
+  gap: var(--apex-space-l);
+}
+
+.block-views-blockapex-vl-article-block-more .views-view-grid .views-row,
+.block-views-blockapex-vl-case-study-block-more .views-view-grid .views-row,
+.block-views-blockapex-vl-resource-block-more .views-view-grid .views-row {
+  gap: var(--apex-space-l);
+}
+
+/* F8: the listing filter is one compact row above the grid: Search, Category,
+   Apply, bottoms aligned. Fields stack and Apply fills the row when narrow. */
+.apex-view[class*="view-apex-vl-"] .views-exposed-form > .exposed-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--apex-space-s);
+  margin-block-end: var(--apex-space-l);
+  padding-block-end: var(--apex-space-m);
+  border-block-end: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+}
+
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item,
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-actions {
+  margin: 0;
+}
+
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item-search {
+  flex: 1 1 16rem;
+}
+
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item-search .form-text {
+  inline-size: 100%;
+}
+
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item:not(.form-item-search) {
+  flex: 0 1 14rem;
+}
+
+.apex-view[class*="view-apex-vl-"] .views-exposed-form .form-actions {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 36rem) {
+  .apex-view[class*="view-apex-vl-"] .views-exposed-form > .exposed-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* :not(.form-item-search) matches the desktop rule's weight (0,5,0), so this
+     later reset wins; without it a 14rem flex-basis became a 14rem height. */
+  .apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item,
+  .apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item:not(.form-item-search),
+  .apex-view[class*="view-apex-vl-"] .views-exposed-form .form-actions {
+    flex: 0 0 auto;
+  }
+
+  .apex-view[class*="view-apex-vl-"] .views-exposed-form .form-actions .button {
+    inline-size: 100%;
+  }
+}

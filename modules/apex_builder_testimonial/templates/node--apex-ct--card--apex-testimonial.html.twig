@@ -1,0 +1,54 @@
+{#
+/**
+ * @file
+ * Testimonial card (F7, F8, F19): no top image. Body: eyebrow subject, h3, quote,
+ * then the byline (avatar, name, role and company) pinned to the bottom.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {% if (content.apex_testimonial_subject and not node.apex_testimonial_subject.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_testimonial_subject }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_testimonial_quote and not node.apex_testimonial_quote.isEmpty) %}
+      {% if apex_testimonial_excerpt %}
+        <blockquote class="apex-ct-testimonial__excerpt"><p>{{ apex_testimonial_excerpt }}</p></blockquote>
+      {% else %}
+        <blockquote class="apex-ct-testimonial__quote apex-ct__summary">{{ content.apex_testimonial_quote }}</blockquote>
+      {% endif %}
+    {% endif %}
+    {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) or (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) %}
+      <div class="apex-ct__byline">
+        {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+          <div class="apex-ct__avatar">{{ content.apex_featured_image }}</div>
+        {% else %}
+          <div class="apex-ct__avatar"><div class="apex-ct-testimonial__noimage">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}</div></div>
+        {% endif %}
+        <div class="apex-ct-testimonial__who">
+          {% if (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) %}
+            <div class="apex-ct-testimonial__name">{{ content.apex_testimonial_author_name }}</div>
+          {% endif %}
+          {% if (content.apex_testimonial_author_role and not node.apex_testimonial_author_role.isEmpty) or (content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty) %}
+            <div class="apex-ct-testimonial__org">
+          {% if (content.apex_testimonial_author_role and not node.apex_testimonial_author_role.isEmpty) %}{{ content.apex_testimonial_author_role }}{% endif %}
+          {% if (content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty) %}{{ content.apex_testimonial_company }}{% endif %}
+        </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</article>

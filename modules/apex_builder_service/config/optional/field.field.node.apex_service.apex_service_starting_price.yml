@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_starting_price
+    - node.type.apex_service
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_starting_price
+field_name: apex_service_starting_price
+entity_type: node
+bundle: apex_service
+label: 'Starting price'
+description: 'Free-form price (e.g. "From 500", "Contact for quote", "Free"). Pair with currency for Schema.org Offer.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

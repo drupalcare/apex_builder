@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Full page of a node built from page sections: the sections, nothing twice.
+ *
+ * The sections already hold the summary, picture and facts as designed, so the
+ * type's own layout is not printed around them. The classes leave out "apex-ct",
+ * so the family's column widths never squeeze a full-width section, and the
+ * type's own layout class ("apex-case-study-full", a grid) is taken off too.
+ *
+ * Included, with the context of the node template, by every
+ * node--apex-ct--full--*.html.twig whose type has page sections.
+ */
+#}
+{%
+  set section_classes = [
+    'node',
+    'apex-ct-sections',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(section_classes).removeClass(node.bundle|clean_class ~ '-full') }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_sections }}
+  {{ apex_ct_comments|default('') }}
+</article>

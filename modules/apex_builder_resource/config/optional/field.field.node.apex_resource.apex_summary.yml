@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_summary
+    - node.type.apex_resource
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_summary
+field_name: apex_summary
+entity_type: node
+bundle: apex_resource
+label: Summary
+description: 'Short summary used in resource library cards, search results, and SEO meta description.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

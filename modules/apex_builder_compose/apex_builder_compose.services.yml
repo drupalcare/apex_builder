@@ -1,0 +1,148 @@
+services:
+
+  # Classifies paragraph fields into composition roles (text / image / …).
+  apex_builder_compose.field_classifier:
+    class: Drupal\apex_builder_compose\Service\Registry\FieldClassifier
+
+  # Reads editor bundle guidance from data/bundle-guidance.yml.
+  apex_builder_compose.guidance_provider:
+    class: Drupal\apex_builder_compose\Service\Registry\GuidanceProvider
+    arguments:
+      - '@extension.path.resolver'
+
+  # Auto-derives each installed bundle's schema from live field definitions.
+  apex_builder_compose.bundle_schema_registry:
+    class: Drupal\apex_builder_compose\Service\Registry\BundleSchemaRegistry
+    arguments:
+      - '@entity_field.manager'
+      - '@entity_type.bundle.info'
+      - '@apex_builder_compose.field_classifier'
+      - '@apex_builder_compose.guidance_provider'
+
+  # The trust boundary: raw AI JSON -> safe page spec against the registry.
+  apex_builder_compose.spec_validator:
+    class: Drupal\apex_builder_compose\Service\Compose\SpecValidator
+    arguments:
+      - '@apex_builder_compose.bundle_schema_registry'
+      - '@apex_builder_compose.view_spec_validator'
+
+  # Creates and reuses placeholder media for the image slots the AI leaves empty.
+  apex_builder_compose.placeholder_media_provider:
+    class: Drupal\apex_builder_compose\Service\Media\PlaceholderMediaProvider
+    arguments:
+      - '@entity_type.manager'
+      - '@file.repository'
+      - '@file_system'
+      - '@extension.path.resolver'
+
+  # Builds the paragraph tree for a validated spec onto a landing page.
+  apex_builder_compose.compose_engine:
+    class: Drupal\apex_builder_compose\Service\Compose\ComposeEngine
+    arguments:
+      - '@entity_type.manager'
+      - '@apex_builder_compose.field_classifier'
+      - '@apex_builder_compose.placeholder_media_provider'
+      - '@apex_builder_compose.view_block_factory'
+      - '@entity_field.manager'
+      - '@current_user'
+
+  # Renders the exposed bundle schemas as the AI prompt's section catalog.
+  apex_builder_compose.catalog_builder:
+    class: Drupal\apex_builder_compose\Service\Generate\ComposeCatalogBuilder
+    arguments:
+      - '@apex_builder_compose.bundle_schema_registry'
+
+  # Turns a brief into a raw page spec via the AI gateway (JSON mode).
+  apex_builder_compose.spec_generator:
+    class: Drupal\apex_builder_compose\Service\Generate\SpecGenerator
+    arguments:
+      - '@apex_builder_ai.gateway'
+      - '@apex_builder_compose.catalog_builder'
+      - '@apex_builder_compose.vvj_pattern_provider'
+      - '@entity_type.bundle.info'
+
+  # Single entry point: brief -> generate -> validate -> safe page spec.
+  apex_builder_compose.compose_planner:
+    class: Drupal\apex_builder_compose\Service\Generate\ComposePlanner
+    arguments:
+      - '@apex_builder_compose.spec_generator'
+      - '@apex_builder_compose.spec_validator'
+
+  # Rewrites one section's copy for the preview's per-section Regenerate.
+  apex_builder_compose.section_regenerator:
+    class: Drupal\apex_builder_compose\Service\Generate\SectionRegenerator
+    arguments:
+      - '@apex_builder_ai.gateway'
+      - '@apex_builder_compose.bundle_schema_registry'
+      - '@apex_builder_compose.spec_validator'
+
+  # Encodes a spec into the validator's shape for the hidden preview field.
+  apex_builder_compose.page_spec_encoder:
+    class: Drupal\apex_builder_compose\Service\Generate\PageSpecEncoder
+
+  # Renders a validated spec as the read-only review preview.
+  apex_builder_compose.preview_builder:
+    class: Drupal\apex_builder_compose\Service\Preview\PageSpecPreviewBuilder
+    arguments:
+      - '@apex_builder_compose.bundle_schema_registry'
+      - '@entity_type.bundle.info'
+      - '@string_translation'
+
+  # Discovers paragraph-bundle modules + checks curated VVJ patterns (no deps).
+  apex_builder_compose.availability_provider:
+    class: Drupal\apex_builder_compose\Service\Availability\AvailabilityProvider
+    arguments:
+      - '@extension.list.module'
+      - '@module_handler'
+      - '@extension.path.resolver'
+
+  # Renders the collapsed "what you can build" panel.
+  apex_builder_compose.availability_panel_builder:
+    class: Drupal\apex_builder_compose\Service\Availability\AvailabilityPanelBuilder
+    arguments:
+      - '@apex_builder_compose.availability_provider'
+      - '@string_translation'
+
+  # The curated VVJ patterns + which are installed (Views optional).
+  apex_builder_compose.vvj_pattern_provider:
+    class: Drupal\apex_builder_compose\Service\Vvj\VvjPatternProvider
+    arguments:
+      - '@extension.path.resolver'
+      - '@?plugin.manager.views.style'
+
+  # Trust boundary for a dynamic section's {pattern, source, count}.
+  apex_builder_compose.view_spec_validator:
+    class: Drupal\apex_builder_compose\Service\Vvj\ViewSpecValidator
+    arguments:
+      - '@apex_builder_compose.vvj_pattern_provider'
+      - '@entity_type.bundle.info'
+
+  # Builds a Views block that renders a content type with a VVJ style.
+  apex_builder_compose.view_block_factory:
+    class: Drupal\apex_builder_compose\Service\Vvj\ViewBlockFactory
+    arguments:
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+
+  Drupal\apex_builder_compose\Service\Registry\FieldClassifierInterface: '@apex_builder_compose.field_classifier'
+  Drupal\apex_builder_compose\Service\Registry\GuidanceProviderInterface: '@apex_builder_compose.guidance_provider'
+  Drupal\apex_builder_compose\Service\Registry\BundleSchemaRegistryInterface: '@apex_builder_compose.bundle_schema_registry'
+  Drupal\apex_builder_compose\Service\Compose\SpecValidatorInterface: '@apex_builder_compose.spec_validator'
+  Drupal\apex_builder_compose\Service\Compose\ComposeEngineInterface: '@apex_builder_compose.compose_engine'
+  Drupal\apex_builder_compose\Service\Media\PlaceholderMediaProviderInterface: '@apex_builder_compose.placeholder_media_provider'
+  Drupal\apex_builder_compose\Service\Generate\ComposeCatalogBuilderInterface: '@apex_builder_compose.catalog_builder'
+  Drupal\apex_builder_compose\Service\Generate\SpecGeneratorInterface: '@apex_builder_compose.spec_generator'
+  Drupal\apex_builder_compose\Service\Generate\ComposePlannerInterface: '@apex_builder_compose.compose_planner'
+  Drupal\apex_builder_compose\Service\Generate\SectionRegeneratorInterface: '@apex_builder_compose.section_regenerator'
+  Drupal\apex_builder_compose\Service\Generate\PageSpecEncoderInterface: '@apex_builder_compose.page_spec_encoder'
+  Drupal\apex_builder_compose\Service\Preview\PageSpecPreviewBuilderInterface: '@apex_builder_compose.preview_builder'
+  Drupal\apex_builder_compose\Service\Availability\AvailabilityProviderInterface: '@apex_builder_compose.availability_provider'
+  Drupal\apex_builder_compose\Service\Availability\AvailabilityPanelBuilderInterface: '@apex_builder_compose.availability_panel_builder'
+  Drupal\apex_builder_compose\Service\Vvj\VvjPatternProviderInterface: '@apex_builder_compose.vvj_pattern_provider'
+  Drupal\apex_builder_compose\Service\Vvj\ViewSpecValidatorInterface: '@apex_builder_compose.view_spec_validator'
+  Drupal\apex_builder_compose\Service\Vvj\ViewBlockFactoryInterface: '@apex_builder_compose.view_block_factory'
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_compose\Hook\ApexBuilderComposeHooks:
+    class: Drupal\apex_builder_compose\Hook\ApexBuilderComposeHooks
+    autowire: true

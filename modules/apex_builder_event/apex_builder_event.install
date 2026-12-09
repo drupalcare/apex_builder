@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Install functions for apex_builder_event.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_builder\Helper\ShareEnabler;
+
+/**
+ * Implements hook_install().
+ *
+ * Switches apex_share on for apex_event in the default theme (D7). It adds the
+ * bundle to the theme's share list and never removes a site's own choice; it
+ * does nothing while apex_share is absent (apex_builder enables it when
+ * apex_share arrives later).
+ */
+function apex_builder_event_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  \Drupal::service(ShareEnabler::class)->enableFor(['apex_event']);
+}

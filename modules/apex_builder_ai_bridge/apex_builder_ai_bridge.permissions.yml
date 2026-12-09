@@ -1,0 +1,22 @@
+# Who may read this site's content model through an AI tool. Declared beside
+# the five tools that check it, so the key and the checks install and
+# uninstall together.
+#
+# Contrib's `FunctionCallBase` has no access method and the `FunctionCall`
+# attribute has no permission property, so a tool is gated only if it says so
+# itself. The tools expose structure, never content, including section modules
+# present on disk but not enabled
+# (AvailabilityProvider::paragraphBundleModules() walks the extension list).
+#
+# A new view permission, because the two existing ones (`use apex builder ai
+# assist`, `use apex builder ai compose`) are `restrict access: true` and about
+# spending the AI budget. The tools accept this key or either of those two:
+# permissions do not nest, and `EditorSurface::isAvailable()` gates the chat on
+# the assist permission alone while the `apex_editor` agent calls all five.
+#
+# `restrict access` is absent, as with the sibling's `view apex theme
+# information`: it grants no write; every write tool checks its own spend
+# permission plus node access.
+'view apex builder content model':
+  title: 'View APEX Builder content model'
+  description: 'Read this site''s APEX Builder structure through the AI tools — the paragraph section bundles and their fields, the installed content types, and which section modules are available. Grants no ability to generate or change anything.'

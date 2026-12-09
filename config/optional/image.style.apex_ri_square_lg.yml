@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_lg
+label: 'APEX Square LG 1200x1200'
+effects:
+  66ee9a40-fa81-58ca-be67-bd91b89f80b4:
+    uuid: 66ee9a40-fa81-58ca-be67-bd91b89f80b4
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  77cbc449-05b9-5ae6-90a7-dc4151a1b3f2:
+    uuid: 77cbc449-05b9-5ae6-90a7-dc4151a1b3f2
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1200
+      height: 1200
+      anchor: center-center

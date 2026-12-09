@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event_status
+field_name: apex_event_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: scheduled
+      label: Scheduled
+    -
+      value: rescheduled
+      label: Rescheduled
+    -
+      value: postponed
+      label: Postponed
+    -
+      value: canceled
+      label: Canceled
+    -
+      value: moved_online
+      label: 'Moved online'
+    -
+      value: completed
+      label: Completed
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

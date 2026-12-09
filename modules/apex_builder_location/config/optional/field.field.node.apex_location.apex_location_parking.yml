@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_parking
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_parking
+field_name: apex_location_parking
+entity_type: node
+bundle: apex_location
+label: Parking
+description: 'Parking information (e.g. "Free street parking", "Paid lot on 5th Ave").'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

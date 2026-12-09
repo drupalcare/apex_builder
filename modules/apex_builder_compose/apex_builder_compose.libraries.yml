@@ -1,0 +1,10 @@
+compose:
+  css:
+    component:
+      css/apex-builder-compose.css: {}
+  js:
+    js/apex-builder-compose.js: {}
+  dependencies:
+    - core/once
+    - core/drupal.ajax
+    - core/drupal.announce

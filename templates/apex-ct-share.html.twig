@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * The family share block (D3): the eyebrow "Share" and apex_share's own bar.
+ *
+ * The one source for every type that shares; a type template includes it with
+ * `include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false)`.
+ * The bar itself (look, platforms) is apex_share's and the theme's settings; this
+ * only drops the eyebrow when the bar renders nothing (type not enabled, or no
+ * platform enabled).
+ *
+ * Variables:
+ * - share: the apex_share extra field render array.
+ */
+#}
+{% set bar = share|render %}
+{% if bar|trim is not empty %}
+  <p class="apex-ct__eyebrow" aria-hidden="true">{{ 'Share'|t }}</p>
+  {{ bar }}
+{% endif %}

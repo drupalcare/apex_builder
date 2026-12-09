@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Service row (F13, no date column): eyebrow + h3 + summary | price first, duration.
+ *
+ * The price comes from ApexBuilderServiceCtHooks (apex_ct_service) and is drawn
+ * by apex-ct-service-price.html.twig; the meta is not printed when price and
+ * duration are both empty.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set sv = apex_ct_service %}
+{% set has_duration = content.apex_service_duration and not node.apex_service_duration.isEmpty %}
+<article{{ attributes.addClass(classes).addClass('apex-ct--no-date') }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {% if (content.apex_service_type and not node.apex_service_type.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_service_type }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if has_duration or sv.price is not empty %}
+    <div class="apex-ct__meta">
+      {% if sv.price is not empty %}
+        {{ include('@apex_builder_service/apex-ct-service-price.html.twig', {price: sv.price, model_label: sv.model_label, field_label: '', variant: 'meta', icon_path: apex_ct_icons.sell}, false) }}
+      {% endif %}
+      {% if has_duration %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}<span class="visually-hidden">{{ content.apex_service_duration['#title'] }} </span>{{ content.apex_service_duration }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

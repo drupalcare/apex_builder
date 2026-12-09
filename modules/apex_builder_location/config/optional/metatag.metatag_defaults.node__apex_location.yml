@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_location
+  module:
+    - metatag
+    - schema_place
+id: node__apex_location
+label: 'Content: Location'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_place_address: 'a:6:{s:5:"@type";s:13:"PostalAddress";s:13:"streetAddress";s:35:"[node:apex_location_address_street]";s:15:"addressLocality";s:33:"[node:apex_location_address_city]";s:13:"addressRegion";s:35:"[node:apex_location_address_region]";s:10:"postalCode";s:35:"[node:apex_location_address_postal]";s:14:"addressCountry";s:36:"[node:apex_location_address_country]";}'
+  schema_place_description: '[node:apex_meta_description]'
+  schema_place_geo: 'a:3:{s:5:"@type";s:14:"GeoCoordinates";s:8:"latitude";s:28:"[node:apex_location_geo_lat]";s:9:"longitude";s:28:"[node:apex_location_geo_lon]";}'
+  schema_place_image: 'a:2:{s:5:"@type";s:11:"ImageObject";s:3:"url";s:35:"[node:apex_social_image:entity:url]";}'
+  schema_place_name: '[node:title]'
+  schema_place_telephone: '[node:apex_location_phone]'
+  schema_place_type: Place
+  schema_place_url: '[node:url]'

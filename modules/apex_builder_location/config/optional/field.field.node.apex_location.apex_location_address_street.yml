@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_address_street
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_address_street
+field_name: apex_location_address_street
+entity_type: node
+bundle: apex_location
+label: 'Street address'
+description: 'Number and street (e.g. "123 Main St, Suite 400").'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

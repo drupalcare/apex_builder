@@ -1,0 +1,15 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_faq
+  module:
+    - metatag
+    - schema_qa_page
+id: node__apex_faq
+label: 'Content: FAQ'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_qa_page_id: '[node:url]#faqpage'
+  schema_qa_page_main_entity: 'a:3:{s:5:"@type";s:8:"Question";s:4:"name";s:24:"[node:apex_faq_question]";s:14:"acceptedAnswer";a:2:{s:5:"@type";s:6:"Answer";s:4:"text";s:22:"[node:apex_faq_answer]";}}'
+  schema_qa_page_type: FAQPage

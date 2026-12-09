@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_resource
+name: Resource
+type: apex_resource
+description: 'Downloadable assets — whitepapers, ebooks, guides, templates, checklists, toolkits, reports, video, podcasts, webinar recordings. Schema.org CreativeWork with file or URL, audience segmentation, and length metadata.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

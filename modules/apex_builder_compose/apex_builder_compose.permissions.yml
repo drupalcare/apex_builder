@@ -1,0 +1,4 @@
+'use apex builder ai compose':
+  title: 'Use APEX Builder AI Compose'
+  description: 'Describe a landing page and assemble it from paragraph sections with AI.'
+  restrict access: true

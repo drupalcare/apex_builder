@@ -1,0 +1,141 @@
+# APEX Builder project dictionary for the drupal.org cspell job.
+#
+# WHY THIS FILE EXISTS. cspell runs by default in the drupalci GitLab template
+# and this project shipped no dictionary. Measured 2026-08-31 by reproducing
+# the job locally with `bash ../apex/scripts/cspell-local.sh <core>
+# modules/apex_builder` -- its FIRST EVER run for this project, and it was RED:
+# exit 1, 398 issues in 105 files, 99 distinct words, against 607 files.
+#
+# TO REGENERATE after adding code:
+#   bash modules/apex/scripts/cspell-local.sh <core> modules/apex_builder
+# which reproduces the d.o. job exactly and prints the new list in this file's
+# own format. Do not hand-add a word without checking it first. Lowercased and
+# LC_ALL=C sorted, matching what the job's own artifact produces.
+#
+# HOW EACH WORD WAS CHECKED, because a dictionary that hides a real typo is
+# worse than no dictionary at all. Every entry was traced to a file:line with
+# its context before being added. The six that did not look like vocabulary
+# were each resolved rather than waved through: those words existed nowhere in
+# this project -- they were fragments of log lines split at a column offset,
+# because the runner used to `tee` its own log INTO the directory cspell scans,
+# so cspell read its own output as source text and its SUGGESTIONS became
+# "words in the project" too. Plus one that was purely a spelling SUGGESTION.
+# Fixed in cspell-local.sh the same day; the numbers here are post-fix, which
+# is why they are lower than the uncorrected run's 451 issues / 105 words.
+#
+# AMERICAN ENGLISH, by the owner's rule of 2026-10-12: "I want also the english
+# set to be american english, not british". It supersedes the 2026-09-23 ruling,
+# "we must follow anything american we are in Austin tx", which had already
+# REVERSED the earlier decision that British spellings were the house style.
+# The 20 British
+# entries this file used to allow -- behaviour, colour(s), defence,
+# generalises, materialised, neighbour(ing), normalised, optimises,
+# reorganised, sanitise(d)(ing), serialisable, summarise, tokenise(r),
+# uncategorised, unrecognised, unsanitised -- were removed the same day and
+# their occurrences corrected in the source. They had been MASKING the sweep.
+#
+# TWO EXCEPTIONS, both deliberate:
+#   `licence`     -- kept only because the PHP class name BundledFontLicenceDriftTest
+#                    (tests/src/Unit/RequiredMediaQueryPresenceTest.php) splits into
+#                    it, and a class name is not renamed for a spelling rule. In
+#                    prose it is "license" (2026-10-12 rule). The 2026-09-23 ruling
+#                    ("Leave all 'licence' alone.") was about upstream titles.
+#   `categorised` -- the stored config machine name `apex_vl_categorised`
+#                    (config/optional/views.view.apex_vl_categorised.yml),
+#                    referenced by block placements across the sites. Renaming
+#                    stored config is not a spelling change, so the word stays
+#                    allowed here and the id keeps its spelling.
+#
+# THE ARABIC WORDS are demo content in scripts/generate-demo-content.php --
+# a coffee-roastery fixture. They are real words, not encoding damage.
+#
+# OTHER ENTRIES WORTH A NOTE:
+#   cdel / cget / cset / updb / sqlq -- drush command aliases
+#   ents  -- $ents, an entity-array variable in scripts/generate-demo-content.php
+#   keepends / splitlines / onlydir / rtype -- Python and PHPDoc identifiers
+#   quer  -- the "%d media quer(ies)" pluralization construct
+#   thre  -- a DELIBERATE truncation, asserted absent by SentenceTrimmerTest
+acquia
+affordances
+alaa
+alaahaddad
+amun
+amunet
+anhur
+assistability
+assistable
+augmentor
+autocollapse
+browsable
+categorised
+cdel
+cget
+cortado
+cset
+dedup
+drupalcode
+echoai
+editoria
+emberoak
+ents
+eventbrite
+fintech
+generatable
+hackathon
+haddad
+halden
+hassan
+heredocs
+inlines
+keepends
+licence
+noor
+nullsafe
+okafor
+okonkwo
+onlydir
+preprompt
+quer
+regen
+rescan
+roastery
+rtype
+selectify
+sqlq
+tagless
+thre
+unassistable
+unchoose
+unclickable
+unconfigurable
+unconfigured
+ungated
+unparseable
+unreviewable
+unshippable
+unvalidated
+updb
+utilikit
+varbase
+viewsreference
+vvja
+vvjb
+vvjc
+vvjf
+vvjh
+vvjl
+vvjnone
+vvjp
+vvjr
+vvjs
+vvjt
+vvjz
+webform
+worktree
+إمبر
+الخشب
+الشتاء
+المدخّن
+قهوة
+نكهة
+وأوك

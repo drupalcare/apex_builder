@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * The price of a service, drawn from ServicePrice's result (v2 price figure).
+ *
+ * The one place that turns a price into markup: the full page draws the figure
+ * group of the offer panel, the listing modes draw one meta item. It never
+ * tests the stored price for truthiness (the v1 defect: '0' printed nothing).
+ *
+ * Variables:
+ * - price: the ServicePrice result (kind, label, from, number, raw, currency,
+ *   unit, text). The caller prints nothing when it is empty.
+ * - model_label: the pricing model's label (the dt for the "model" label).
+ * - field_label: the starting price field label (the dt for the "field" label).
+ * - variant: 'full' (the figure group), 'meta' (a listing item with the model
+ *   words) or 'compact' (a listing item, the figure only).
+ * - icon_path: the Material sell icon path data.
+ */
+#}
+{% set units = {hour: '/ hour'|t, month: '/ month'|t, year: '/ year'|t} %}
+{% set unit_text = price.unit ? units[price.unit] : '' %}
+{% set currency_unit = price.currency|trim ~ (price.currency and unit_text ? ' ' : '') ~ unit_text %}
+{% if variant == 'full' %}
+  {% set dt = price.label == 'model' ? model_label : (price.label == 'price' ? 'Price'|t : field_label) %}
+  <div class="apex-ct-service__price">
+    <dt>{{ dt }}</dt>
+    <dd{{ create_attribute().addClass('apex-ct-service__figure', price.kind in ['quote', 'text'] ? 'apex-ct-service__figure--text' : null) }}>
+      {%- if price.kind == 'number' -%}
+        {%- if price.from %}<span class="apex-ct-service__from">{{ 'From'|t }}</span>{% endif -%}
+        <data value="{{ price.raw }}">{{ price.number }}</data>
+        {%- if currency_unit|trim %}<span class="apex-ct-service__unit">{{ currency_unit }}</span>{% endif -%}
+      {%- elseif price.kind == 'free' -%}
+        {{ 'Free'|t }}
+      {%- elseif price.kind == 'quote' -%}
+        {{ 'Custom quote'|t }}
+        {%- if price.number %}<span class="apex-ct-service__note">{{ 'From @price'|t({'@price': (price.currency ? price.number ~ ' ' ~ price.currency : price.number)}) }}</span>{% endif -%}
+      {%- else -%}
+        {{ price.text }}
+      {%- endif -%}
+    </dd>
+  </div>
+{% else %}
+  <span class="apex-ct__meta-item apex-ct-service__tag">
+    {{- include('@apex_builder/apex-ct-icon.html.twig', {name: 'sell', path: icon_path}, false) -}}
+    <span class="visually-hidden">{{ 'Price'|t }}: </span>
+    {%- if price.kind == 'number' -%}
+      {%- if price.from %}{{ 'From'|t }} {% endif -%}
+      <b>{{ price.currency ? price.number ~ ' ' ~ price.currency : price.number }}</b>
+      {%- if unit_text %} {{ unit_text }}{% endif -%}
+      {%- if variant == 'meta' and not price.from and model_label %} {{ model_label }}{% endif -%}
+    {%- elseif price.kind == 'free' -%}
+      <b>{{ 'Free'|t }}</b>
+    {%- elseif price.kind == 'quote' -%}
+      <b>{{ 'Custom quote'|t }}</b>
+    {%- else -%}
+      <b>{{ price.text }}</b>
+    {%- endif -%}
+  </span>
+{% endif %}

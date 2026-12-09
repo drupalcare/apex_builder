@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_testimonial_author_name
+    - node.type.apex_testimonial
+  enforced:
+    module:
+      - apex_builder_testimonial
+id: node.apex_testimonial.apex_testimonial_author_name
+field_name: apex_testimonial_author_name
+entity_type: node
+bundle: apex_testimonial
+label: 'Author name'
+description: 'Who said it. Required. Human-only.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

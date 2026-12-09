@@ -1,0 +1,31 @@
+# Keep development and CI artifacts out of the packaged release tarball.
+# (These stay in the git repo for development; export-ignore only affects the
+# tarball drupal.org builds from a tag — tests/ are intentionally NOT ignored,
+# because drupal.org ships and runs them.)
+/.gitattributes   export-ignore
+/AGENTS.md        export-ignore
+/scripts          export-ignore
+/.DS_Store        export-ignore
+
+# NOT export-ignored, and this is a decision rather than an oversight.
+#
+#   phpcs.xml, phpstan.neon, .gitlab-ci.yml
+#
+# They used to be. `modules/apex/.gitattributes:32-35` records the measurement
+# that settled it for the sibling project: 3 of 3 comparables (commerce 3.0.x,
+# webform 6.3.x, search_api 8.x-1.x, fetched from the drupalcode GitLab API
+# 2026-08-25) ship their lint and CI config at the project root, and 0 of 3
+# ship a `phpcs.xml.dist`. A contributor who unpacks the released tarball and
+# runs the project's own check should get the PROJECT'S check -- not phpcs's
+# defaults, silently, with a green result that means nothing.
+#
+# `phpcs.xml.dist` was renamed to `phpcs.xml` in the same commit for the same
+# reason: the `.dist` suffix means "a template the user copies and edits",
+# which is the opposite of a ruleset that IS the standard.
+#
+# tests/ are likewise NOT ignored, because drupal.org ships and runs them.
+
+# Development-only files (lint config, spelling word list, ignore file).
+/.gitignore                export-ignore
+/.eslintrc.json            export-ignore
+/.cspell-project-words.txt export-ignore

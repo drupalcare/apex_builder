@@ -1,0 +1,68 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.compact
+    - field.field.node.apex_page.apex_body
+    - field.field.node.apex_page.apex_category
+    - field.field.node.apex_page.apex_featured_image
+    - field.field.node.apex_page.apex_meta_description
+    - field.field.node.apex_page.apex_short_title
+    - field.field.node.apex_page.apex_social_image
+    - field.field.node.apex_page.apex_summary
+    - field.field.node.apex_page.apex_tags
+    - node.type.apex_page
+  enforced:
+    module:
+      - apex_builder_page
+id: node.apex_page.compact
+targetEntityType: node
+bundle: apex_page
+mode: compact
+content:
+  apex_short_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  apex_sections: true
+  apex_body: true
+  apex_featured_image: true
+  apex_meta_description: true
+  apex_share: true
+  apex_social_image: true
+  apex_summary: true
+  apex_tags: true
+  changed: true
+  created: true
+  default_langcode: true
+  langcode: true
+  links: true
+  menu_link: true
+  nid: true
+  path: true
+  promote: true
+  revision_default: true
+  revision_log: true
+  revision_timestamp: true
+  revision_translation_affected: true
+  revision_uid: true
+  status: true
+  sticky: true
+  type: true
+  uid: true
+  uuid: true
+  vid: true
+  title: true

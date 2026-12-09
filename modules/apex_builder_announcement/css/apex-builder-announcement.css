@@ -1,0 +1,459 @@
+/**
+ * @file
+ * The announcement's parts of the content-type look (FAMILY F1-F23).
+ *
+ * Sits on top of apex_builder/ct-family, scoped to the announcement bundle.
+ *
+ * Unlayered on purpose, like css/apex-ct-family.css: paragraphs_bundles and APEX
+ * integration CSS are unlayered, so a layered rule here would lose to them.
+ */
+
+.apex-announcement-full .apex-ct__eyebrow,
+.apex-announcement-card .apex-ct__eyebrow {
+  margin: 0;
+}
+
+/* Row: headline and summary stack in the middle column. */
+.apex-announcement-row .apex-ct__body {
+  display: grid;
+  gap: var(--apex-space-3xs);
+}
+
+.apex-announcement-row .apex-ct__meta {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Full page: a notice, not an article (v2). */
+.apex-announcement-full {
+  gap: 0;
+}
+
+/* Priority notice (High only): words, icon and shape, never colour alone. */
+.apex-announcement-full .apex-ct-announcement__priority {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 0 var(--apex-space-m);
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  /* T-ann1: a status line on the family tint, not an outlined box. The shape
+     (start edge) and the icon and words carry it, never colour alone. */
+  border-inline-start: var(--apex-border-thick) solid currentColor;
+  border-radius: var(--apex-radius-md);
+  background-color: var(--apex-ct-tint);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-announcement-full .apex-ct-announcement__priority .apex-icon {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.apex-announcement-full .apex-ct-announcement__priority .field--label-inline {
+  display: flex;
+  gap: 0.35em;
+}
+
+.apex-announcement-full .apex-ct-announcement__priority .field__label {
+  font-weight: var(--apex-font-normal);
+  color: var(--apex-ct-muted);
+}
+
+.apex-announcement-full .apex-ct-announcement__priority :is(.field, .field__label, .field__item) {
+  font-size: inherit;
+}
+
+.apex-announcement-full .apex-ct-announcement__priority .field__label::after {
+  content: ":";
+}
+
+/* Expired note (NEW 2). */
+.apex-announcement-full .apex-ct-announcement__expired {
+  margin: 0 0 var(--apex-space-m);
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  border-inline-start: var(--apex-border-thick) solid var(--apex-ct-muted);
+  background: var(--apex-ct-tint);
+  font-size: var(--apex-text-base);
+}
+
+/* Notice strip: one ruled list, 2 x 2 on a narrow node, one row from 40rem. */
+.apex-announcement-full .apex-ct-announcement__strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-announcement-full .apex-ct-announcement__strip > div {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-space-3xs);
+  padding: var(--apex-space-s) var(--apex-space-s) var(--apex-space-s) 0;
+}
+
+.apex-announcement-full .apex-ct-announcement__strip > div:nth-child(n+3) {
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-announcement-full .apex-ct-announcement__strip > div:nth-child(even) {
+  padding-inline-start: var(--apex-space-s);
+  border-inline-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-announcement-full .apex-ct-announcement__strip dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: var(--apex-tracking-wide);
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+}
+
+.apex-announcement-full .apex-ct-announcement__strip dd {
+  margin: 0;
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.apex-announcement-full .apex-ct-announcement__strip dd a {
+  text-underline-offset: 0.2em;
+}
+
+.apex-announcement-full .apex-ct-announcement__strip dd a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Lede and hero. */
+.apex-announcement-full .apex-ct__lede {
+  margin: var(--apex-space-l) 0 0;
+  line-height: var(--apex-leading-snug);
+  text-wrap: pretty;
+}
+
+.apex-announcement-full .apex-ct__hero {
+  margin: var(--apex-space-l) 0 0;
+}
+
+.apex-announcement-full .apex-ct__hero img {
+  border-radius: var(--apex-radius-lg);
+}
+
+/* Body grid: prose | press aside. */
+.apex-announcement-full .apex-ct-announcement__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-xl);
+  margin-block-start: var(--apex-space-xl);
+}
+
+.apex-announcement-full .apex-ct-announcement__main {
+  min-inline-size: 0;
+}
+
+/* T-ann2: the press aside never shrinks to its content; file names wrap inside it. */
+.apex-announcement-full .apex-ct-announcement__aside {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.apex-announcement-full .apex-ct__prose > :first-child {
+  margin-block-start: 0;
+}
+
+.apex-announcement-full .apex-ct-announcement__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-space-m);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.apex-announcement-full .apex-ct__aside {
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: var(--apex-space-s);
+  padding: var(--apex-space-m);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg);
+  background: var(--apex-ct-tint);
+}
+
+.apex-announcement-full .apex-ct__aside h2 {
+  margin: 0;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-lg);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+}
+
+/* The contact card: portrait, name, role, then the email and phone facts. */
+.apex-announcement-full .apex-ct-announcement__who {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: var(--apex-space-xs);
+  align-items: center;
+}
+
+.apex-announcement-full .apex-ct-announcement__who--noimage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-announcement-full .apex-ct-announcement__avatar {
+  grid-row: span 2;
+  inline-size: 3.5rem;
+}
+
+.apex-announcement-full .apex-ct-announcement__name {
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-announcement-full .apex-ct-announcement__name a {
+  text-decoration: none;
+}
+
+.apex-announcement-full .apex-ct-announcement__name a:hover {
+  text-decoration: underline;
+}
+
+.apex-announcement-full .apex-ct-announcement__role {
+  font-size: var(--apex-text-xs);
+  line-height: var(--apex-leading-snug);
+  color: var(--apex-ct-muted);
+}
+
+.apex-announcement-full .apex-ct__aside .apex-ct__facts {
+  position: static;
+  padding: 0;
+  background: none;
+}
+
+.apex-announcement-full .apex-ct__facts dd a {
+  overflow-wrap: anywhere;
+}
+
+/* Attachments: the field's items become a ruled list of links. */
+.apex-announcement-full .apex-ct-announcement__files :is(.field__items, .apex-field__items) {
+  display: grid;
+}
+
+.apex-announcement-full .apex-ct-announcement__files :is(.field__item, .apex-field__item) + :is(.field__item, .apex-field__item) {
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-announcement-full .apex-ct-announcement__files a {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: var(--apex-space-xs);
+  padding-block: var(--apex-space-xs);
+  color: var(--r-link);
+  text-decoration: none;
+}
+
+.apex-announcement-full .apex-ct-announcement__files a .apex-icon {
+  grid-row: span 2;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+/* With apex_display's file icons on, the file type icon replaces the download icon. */
+.apex-announcement-full .apex-ct-announcement__files .apex-display-file {
+  display: block;
+}
+
+.apex-announcement-full .apex-ct-announcement__files .apex-display-file a {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-announcement-full .apex-ct-announcement__files .apex-display-file a .apex-icon {
+  display: none;
+}
+
+.apex-announcement-full .apex-ct-announcement__fname,
+.apex-announcement-card .apex-ct-announcement__fname,
+.apex-announcement-row .apex-ct-announcement__fname,
+.apex-announcement-compact .apex-ct-announcement__fname {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.apex-announcement-full .apex-ct-announcement__files a:hover .apex-ct-announcement__fname {
+  text-decoration-thickness: 2px;
+}
+
+.apex-announcement-full .apex-ct-announcement__fsize,
+.apex-announcement-card .apex-ct-announcement__fsize,
+.apex-announcement-row .apex-ct-announcement__fsize,
+.apex-announcement-compact .apex-ct-announcement__fsize {
+  font-size: var(--apex-text-xs);
+  color: var(--apex-ct-muted);
+}
+
+/* Related articles: article compact mode, three columns from 56rem. */
+.apex-announcement-full .apex-ct-announcement__related {
+  margin-block-start: var(--apex-space-2xl);
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-medium) solid currentColor;
+}
+
+.apex-announcement-full .apex-ct-announcement__related > h2 {
+  margin: 0 0 var(--apex-space-s);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl);
+  line-height: var(--apex-leading-tight);
+  color: var(--r-heading);
+}
+
+.apex-announcement-full .apex-ct-announcement__related :is(.field__items, .apex-field__items) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--apex-space-l);
+}
+
+/* Foot: Topics and Share side by side. */
+.apex-announcement-full .apex-ct__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--apex-space-m) var(--apex-space-xl);
+  max-inline-size: none;
+  margin-block-start: var(--apex-space-xl);
+  padding-block-start: var(--apex-space-m);
+}
+
+.apex-announcement-full .apex-ct-announcement__topics,
+.apex-announcement-full .apex-ct-announcement__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-2xs) var(--apex-space-s);
+}
+
+/* High priority card: a start edge, shape not colour. */
+.apex-announcement-card.apex-ct-announcement--priority-high {
+  border-inline-start: var(--apex-border-thick) solid currentColor;
+}
+
+/* High priority flag on card and row: icon plus words. */
+.apex-announcement-card .apex-ct-announcement__flag,
+.apex-announcement-row .apex-ct-announcement__flag {
+  color: var(--r-text);
+  font-weight: var(--apex-font-semibold);
+}
+
+@container apex-ct (width >= 40rem) {
+  .apex-announcement-full .apex-ct-announcement__strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .apex-announcement-full .apex-ct-announcement__strip > div:nth-child(n) {
+    padding-inline: var(--apex-space-m);
+    border-block-start: 0;
+  }
+
+  .apex-announcement-full .apex-ct-announcement__strip > div:first-child {
+    padding-inline-start: 0;
+  }
+
+  .apex-announcement-full .apex-ct-announcement__strip > div + div {
+    border-inline-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  }
+}
+
+@container apex-ct (width >= 56rem) {
+  .apex-announcement-full .apex-ct-announcement__body {
+    grid-template-columns: minmax(0, 68ch) minmax(18rem, 20rem);
+    justify-content: space-between;
+  }
+
+  .apex-announcement-full.apex-ct--no-aside .apex-ct-announcement__body {
+    grid-template-columns: minmax(0, 68ch);
+  }
+
+  .apex-announcement-full .apex-ct-announcement__aside {
+    position: sticky;
+    inset-block-start: var(--apex-space-l);
+    align-self: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .apex-announcement-full .apex-ct-announcement__related :is(.field__items, .apex-field__items) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-announcement-full,
+  .apex-announcement-card,
+  .apex-announcement-row,
+  .apex-announcement-compact,
+  .apex-announcement-full *,
+  .apex-announcement-card *,
+  .apex-announcement-row *,
+  .apex-announcement-compact *,
+  .apex-announcement-full *::before,
+  .apex-announcement-card *::before,
+  .apex-announcement-row *::before,
+  .apex-announcement-compact *::before,
+  .apex-announcement-full *::after,
+  .apex-announcement-card *::after,
+  .apex-announcement-row *::after,
+  .apex-announcement-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-announcement-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-announcement__strip dt),
+  .apex-announcement-card :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-announcement__strip dt),
+  .apex-announcement-row :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-announcement__strip dt),
+  .apex-announcement-compact :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-announcement__strip dt) {
+    color: CanvasText;
+  }
+
+  .apex-announcement-full .apex-ct__aside {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-announcement-full .apex-icon,
+  .apex-announcement-card .apex-icon,
+  .apex-announcement-row .apex-icon,
+  .apex-announcement-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+  .apex-announcement-full .apex-ct__aside {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-announcement-full .apex-ct-announcement__aside {
+    position: static;
+  }
+
+  .apex-announcement-full .apex-ct__aside {
+    border: 1px solid CanvasText;
+    background: none;
+    break-inside: avoid;
+  }
+
+  .apex-announcement-full .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

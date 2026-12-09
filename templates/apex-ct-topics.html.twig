@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * The family "Topics" block (D3, D9): an eyebrow and one list of term chips.
+ *
+ * The one source for every type; a type template includes it with
+ * `include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false)`.
+ * Prints nothing when the node has no category and no tags. The category links
+ * come first and carry apex-ct__term--category.
+ *
+ * Variables:
+ * - category: the rendered apex_category field (or empty).
+ * - tags: the rendered apex_tags field (or empty).
+ */
+#}
+{% set category_items = category ? category|filter((item, key) => not (key starts with '#')) : [] %}
+{% set tag_items = tags ? tags|filter((item, key) => not (key starts with '#')) : [] %}
+{% if category_items or tag_items %}
+  <p class="apex-ct__eyebrow" aria-hidden="true">{{ 'Topics'|t }}</p>
+  <ul class="apex-ct__terms" aria-label="{{ 'Topics'|t }}">
+    {% for item in category_items %}
+      <li class="apex-ct__term--category">{{ item }}</li>
+    {% endfor %}
+    {% for item in tag_items %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}

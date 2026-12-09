@@ -1,0 +1,7 @@
+name: 'APEX Builder AI Test'
+type: module
+description: 'Test support: replaces the AI gateway with deterministic stub responses so interactive tests run without a provider.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - apex_builder:apex_builder_ai

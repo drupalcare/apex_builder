@@ -1,0 +1,38 @@
+services:
+
+  # Dedicated logger channel for AI gateway diagnostics.
+  logger.channel.apex_builder_ai:
+    parent: logger.channel_base
+    arguments: ['apex_builder_ai']
+
+  # Picks the configured, available apex_ai_gateway provider (Claude / OpenAI).
+  apex_builder_ai.provider_selector:
+    class: Drupal\apex_builder_ai\Service\Gateway\ProviderSelector
+    arguments:
+      - '@apex_ai_gateway.provider.claude'
+      - '@apex_ai_gateway.provider.openai'
+      - '@config.factory'
+
+  # Pure helper: extracts a JSON object from a noisy model response.
+  apex_builder_ai.json_response_parser:
+    class: Drupal\apex_builder_ai\Service\Gateway\JsonResponseParser
+
+  # The public seam every APEX Builder AI feature calls through.
+  apex_builder_ai.gateway:
+    class: Drupal\apex_builder_ai\Service\Gateway\AiGateway
+    arguments:
+      - '@apex_builder_ai.provider_selector'
+      - '@apex_builder_ai.json_response_parser'
+      - '@logger.channel.apex_builder_ai'
+      - '@flood'
+      - '@current_user'
+
+  # Interface aliases for autowiring in sub-modules and OOP hooks.
+  Drupal\apex_builder_ai\Service\Gateway\AiGatewayInterface: '@apex_builder_ai.gateway'
+  Drupal\apex_builder_ai\Service\Gateway\ProviderSelectorInterface: '@apex_builder_ai.provider_selector'
+  Drupal\apex_builder_ai\Service\Gateway\JsonResponseParserInterface: '@apex_builder_ai.json_response_parser'
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_ai\Hook\ApexBuilderAiHooks:
+    class: Drupal\apex_builder_ai\Hook\ApexBuilderAiHooks
+    autowire: true

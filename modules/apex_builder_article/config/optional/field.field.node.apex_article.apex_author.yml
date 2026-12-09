@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_author
+    - node.type.apex_article
+    - node.type.apex_person
+  enforced:
+    module:
+      - apex_builder_article
+id: node.apex_article.apex_author
+field_name: apex_author
+entity_type: node
+bundle: apex_article
+label: Author
+description: 'Person who wrote this article. References apex_person content.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_person: apex_person
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

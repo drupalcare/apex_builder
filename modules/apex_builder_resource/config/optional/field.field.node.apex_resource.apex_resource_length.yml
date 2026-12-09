@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_length
+    - node.type.apex_resource
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_length
+field_name: apex_resource_length
+entity_type: node
+bundle: apex_resource
+label: Length
+description: 'Free-form length (e.g. "20 pages", "10 min read", "45 min", "8 chapters").'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

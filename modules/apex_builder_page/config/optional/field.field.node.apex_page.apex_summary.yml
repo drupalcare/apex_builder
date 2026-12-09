@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_summary
+    - node.type.apex_page
+  enforced:
+    module:
+      - apex_builder_page
+id: node.apex_page.apex_summary
+field_name: apex_summary
+entity_type: node
+bundle: apex_page
+label: Summary
+description: 'Short summary used in listings, search results, and as fallback for SEO meta description. Plain text, max 280 characters.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

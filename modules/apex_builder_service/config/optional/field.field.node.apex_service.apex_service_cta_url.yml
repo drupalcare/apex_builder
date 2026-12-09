@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_cta_url
+    - node.type.apex_service
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_cta_url
+field_name: apex_service_cta_url
+entity_type: node
+bundle: apex_service
+label: 'Call-to-action URL'
+description: 'Where the CTA button leads (contact form, scheduling page, checkout).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

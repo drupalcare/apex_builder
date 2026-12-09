@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_resource
+  module:
+    - metatag
+    - schema_article
+id: node__apex_resource
+label: 'Content: Resource'
+tags:
+  description: '[node:apex_meta_description]'
+  schema_article_author: 'a:3:{s:5:"@type";s:12:"Organization";s:4:"name";s:11:"[site:name]";s:3:"url";s:10:"[site:url]";}'
+  schema_article_date_modified: '[node:changed:custom:Y-m-d\TH:i:sP]'
+  schema_article_date_published: '[node:created:custom:Y-m-d\TH:i:sP]'
+  schema_article_description: '[node:apex_meta_description]'
+  schema_article_headline: '[node:title]'
+  schema_article_id: '[node:url]#article'
+  schema_article_image: 'a:2:{s:5:"@type";s:11:"ImageObject";s:3:"url";s:35:"[node:apex_social_image:entity:url]";}'
+  schema_article_is_accessible_for_free: 'True'
+  schema_article_main_entity_of_page: '[node:url]'
+  schema_article_name: '[node:title]'
+  schema_article_publisher: 'a:3:{s:5:"@type";s:12:"Organization";s:4:"name";s:11:"[site:name]";s:3:"url";s:10:"[site:url]";}'
+  schema_article_type: Article

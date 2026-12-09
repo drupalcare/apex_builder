@@ -1,0 +1,9 @@
+name: 'APEX Builder — Event'
+type: module
+description: 'Event content type (apex_event) for APEX Builder. Conferences, webinars, workshops, performances, meetings — any scheduled occurrence. Schema.org Event markup through Schema Metatag.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - drupal:link
+  - paragraphs:paragraphs
+  - apex_builder:apex_builder

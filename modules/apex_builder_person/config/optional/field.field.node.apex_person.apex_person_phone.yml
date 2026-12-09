@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_person_phone
+    - node.type.apex_person
+  enforced:
+    module:
+      - apex_builder_person
+id: node.apex_person.apex_person_phone
+field_name: apex_person_phone
+entity_type: node
+bundle: apex_person
+label: Phone
+description: 'Public contact phone number. Optional.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

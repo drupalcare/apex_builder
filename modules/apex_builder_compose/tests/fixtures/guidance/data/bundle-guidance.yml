@@ -1,0 +1,21 @@
+# Fixture blueprint for GuidanceProviderTest. Not shipped.
+
+alpha_bundle:
+  description: 'Alpha block.'
+  category: content
+  hint: 'Use sparingly.'
+
+beta_section_bundle:
+  description: 'Beta child.'
+  placement: child
+
+gamma_bundle:
+  category: layout
+  placement: bogus
+  children:
+    - one_bundle
+    - 123
+    - two_bundle
+
+delta_bundle:
+  expose: false

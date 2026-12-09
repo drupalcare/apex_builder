@@ -1,0 +1,53 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service_type
+field_name: apex_service_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: consulting
+      label: Consulting
+    -
+      value: training
+      label: Training
+    -
+      value: hosting
+      label: Hosting
+    -
+      value: design
+      label: Design
+    -
+      value: development
+      label: Development
+    -
+      value: support
+      label: Support
+    -
+      value: audit
+      label: Audit
+    -
+      value: subscription
+      label: Subscription
+    -
+      value: other
+      label: Other
+    -
+      value: platform_capability
+      label: 'Platform capability'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

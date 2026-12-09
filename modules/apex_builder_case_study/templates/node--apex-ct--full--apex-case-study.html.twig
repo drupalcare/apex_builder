@@ -1,0 +1,170 @@
+{#
+/**
+ * @file
+ * Case study full page (v2, proof first): no h1, the page-title block owns it.
+ *
+ * Order: A opening (lede + byline | client block + facts), B hero, C results
+ * strip, D story (jump list | numbered chapters, client voice, notes), the
+ * "more fields" section, E services delivered (rows), F foot (Topics, Share).
+ * Every block prints only when its field has a value. DOM order is visual
+ * order. The story chapters, the jump list and the notes id come from
+ * ApexBuilderCaseStudyCtHooks (apex_ct_case_study).
+ *
+ * Variables:
+ * - apex_ct_case_study: chapters (step, id, own_heading, label by field),
+ *   notes (id, text) and toc (step, id, text).
+ *
+ * cspell:ignore clientblock
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set cs = apex_ct_case_study %}
+{% set has_date = content.apex_published_date and not node.apex_published_date.isEmpty %}
+{% set has_author = content.apex_author and not node.apex_author.isEmpty %}
+{% set has_logo = content.apex_case_study_client_logo and not node.apex_case_study_client_logo.isEmpty %}
+{% set has_client = content.apex_case_study_client_name and not node.apex_case_study_client_name.isEmpty %}
+{% set has_url = content.apex_case_study_client_url and not node.apex_case_study_client_url.isEmpty %}
+{% set has_industry = content.apex_case_study_industry and not node.apex_case_study_industry.isEmpty %}
+{% set has_duration = content.apex_case_study_duration and not node.apex_case_study_duration.isEmpty %}
+{% set has_intro = (content.apex_summary and not node.apex_summary.isEmpty) or has_date or has_author %}
+{% set has_clientblock = has_logo or has_client or has_url %}
+{% set has_facts = has_industry or has_duration %}
+{% set has_aside = has_clientblock or has_facts %}
+{% set has_voice = content.apex_case_study_testimonial and not node.apex_case_study_testimonial.isEmpty %}
+{% set has_services = content.apex_case_study_services and not node.apex_case_study_services.isEmpty %}
+{% set topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set story_classes = ['apex-ct-case_study__story', cs.toc ? 'apex-ct-case_study__story--toc'] %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if has_intro or has_aside %}
+    <div class="apex-ct-case_study__open">
+      {% if has_intro %}
+        <div class="apex-ct-case_study__intro">
+          {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+            <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+          {% endif %}
+          {% if has_date or has_author %}
+            <div class="apex-ct__meta">
+              {% if has_date %}
+                <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}<span class="visually-hidden">{{ 'Published'|t }} </span>{{ content.apex_published_date }}</span>
+              {% endif %}
+              {% if has_author %}
+                <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}<span class="visually-hidden">{{ content.apex_author['#title'] }} </span>{{ content.apex_author }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if has_aside %}
+        <aside class="apex-ct-case_study__aside" aria-label="{{ 'Client and project facts'|t }}">
+          {% if has_clientblock %}
+            <div class="apex-ct-case_study__client">
+              {% if has_logo %}
+                <figure class="apex-ct-case_study__logo">{{ content.apex_case_study_client_logo }}</figure>
+              {% endif %}
+              {% if has_client or has_url %}
+                <div>
+                  {% if has_client %}
+                    <div class="apex-ct-case_study__client-name"><span class="visually-hidden">{{ 'Client'|t }}: </span>{{ content.apex_case_study_client_name }}</div>
+                  {% endif %}
+                  {% if has_url %}
+                    <div class="apex-ct-case_study__client-url">{{ content.apex_case_study_client_url }}{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'open_in_new', path: apex_ct_icons.open_in_new}, false) }}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span></div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if has_facts %}
+            <dl class="apex-ct__facts">
+              {% if has_industry %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}{{ content.apex_case_study_industry['#title'] }}</dt><dd>{{ content.apex_case_study_industry }}</dd></div>
+              {% endif %}
+              {% if has_duration %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_case_study_duration['#title'] }}</dt><dd>{{ content.apex_case_study_duration }}</dd></div>
+              {% endif %}
+            </dl>
+          {% endif %}
+        </aside>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <figure class="apex-ct__media apex-ct__media--hero">{{ content.apex_featured_image }}</figure>
+  {% endif %}
+  {% if (content.apex_case_study_metrics and not node.apex_case_study_metrics.isEmpty) %}
+    <section class="apex-ct-case_study__metrics" aria-labelledby="apex-ct-cs-metrics-{{ node.id }}">
+      <h2 id="apex-ct-cs-metrics-{{ node.id }}" class="visually-hidden">{{ content.apex_case_study_metrics['#title'] }}</h2>
+      <div>{{ content.apex_case_study_metrics }}</div>
+    </section>
+  {% endif %}
+  {% if cs.toc %}
+    <div{{ create_attribute().addClass(story_classes) }}>
+      <nav class="apex-ct-case_study__toc" aria-label="{{ 'In this case study'|t }}">
+        <ol>
+          {% for entry in cs.toc %}
+            <li><a href="#{{ entry.id }}"><span aria-hidden="true">{{ entry.step }}</span>{{ entry.text }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+      <div class="apex-ct-case_study__main">
+        {% for field, chapter in cs.chapters %}
+          <section class="apex-ct-case_study__chapter" id="{{ chapter.id }}">
+            <p class="apex-ct-case_study__step" aria-hidden="true">{{ chapter.step }}</p>
+            <div class="apex-ct__prose">
+              {% if not chapter.own_heading %}<h2>{{ chapter.label }}</h2>{% endif %}
+              {{ content[field] }}
+            </div>
+          </section>
+        {% endfor %}
+        {% if has_voice %}
+          <div class="apex-ct-case_study__voice">{{ content.apex_case_study_testimonial }}</div>
+        {% endif %}
+        {% if cs.notes %}
+          <section class="apex-ct-case_study__notes" id="{{ cs.notes.id }}">
+            <div class="apex-ct__prose">{{ content.apex_body }}</div>
+          </section>
+        {% endif %}
+      </div>
+    </div>
+  {% elseif has_voice %}
+    <div class="apex-ct-case_study__voice">{{ content.apex_case_study_testimonial }}</div>
+  {% endif %}
+  {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('title', 'apex_summary', 'apex_published_date', 'apex_author', 'apex_case_study_client_logo', 'apex_case_study_client_name', 'apex_case_study_client_url', 'apex_featured_image', 'apex_case_study_metrics', 'apex_case_study_industry', 'apex_case_study_duration', 'apex_case_study_challenge', 'apex_case_study_approach', 'apex_case_study_results', 'apex_case_study_testimonial', 'apex_body', 'apex_case_study_services', 'apex_category', 'apex_tags', 'apex_share', 'links')}, false) }}
+  {% if has_services %}
+    <section class="apex-ct-case_study__services" aria-labelledby="apex-ct-cs-services-{{ node.id }}">
+      <h2 id="apex-ct-cs-services-{{ node.id }}">{{ content.apex_case_study_services['#title'] }}</h2>
+      <ul class="apex-ct-list">
+        {% for item in content.apex_case_study_services|filter((value, key) => not (key starts with '#')) %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if topics|trim is not empty or share|trim is not empty %}
+    <footer class="apex-ct-case_study__foot">
+      {% if topics|trim is not empty %}
+        <div class="apex-ct-case_study__foot-part">{{ topics }}</div>
+      {% endif %}
+      {% if share|trim is not empty %}
+        <div class="apex-ct-case_study__foot-part">{{ share }}</div>
+      {% endif %}
+    </footer>
+  {% endif %}
+</article>
+{% endif %}

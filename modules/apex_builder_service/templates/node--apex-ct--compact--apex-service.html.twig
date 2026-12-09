@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Service compact (F14): short title (title when empty) + the price figure; the
+ * service type only when no price prints.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set sv = apex_ct_service %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_short_title }}
+  {% if sv.price is not empty %}
+    <div class="apex-ct__meta">
+      {{ include('@apex_builder_service/apex-ct-service-price.html.twig', {price: sv.price, model_label: sv.model_label, field_label: '', variant: 'compact', icon_path: apex_ct_icons.sell}, false) }}
+    </div>
+  {% elseif (content.apex_service_type and not node.apex_service_type.isEmpty) %}
+    <div class="apex-ct__meta">{{ content.apex_service_type }}</div>
+  {% endif %}
+</article>

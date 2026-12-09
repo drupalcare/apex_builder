@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for apex_builder_article.
+ */
+
+declare(strict_types=1);
+
+use Drupal\apex_builder\Helper\BundleReferenceCleanup;
+use Drupal\apex_builder\Helper\ShareEnabler;
+
+/**
+ * Implements hook_install().
+ *
+ * Switches the share bar on for articles in the default theme (D7, D8), so the
+ * full page rail shows "Share" on a fresh install. Additive only; does nothing
+ * while apex_share is absent (apex_builder does the same when it arrives).
+ */
+function apex_builder_article_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  \Drupal::service(ShareEnabler::class)->enableFor(['apex_article']);
+}
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Apex_announcement and apex_article both have entity_reference fields
+ * targeting apex_article (article_related is a self-reference). Clean them
+ * up here before Drupal's cascade fires.
+ */
+function apex_builder_article_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  BundleReferenceCleanup::removeReferencesTo('node', 'apex_article');
+}

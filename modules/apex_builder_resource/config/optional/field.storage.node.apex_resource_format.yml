@@ -1,0 +1,47 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource_format
+field_name: apex_resource_format
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: pdf
+      label: PDF
+    -
+      value: docx
+      label: 'Word document'
+    -
+      value: xlsx
+      label: 'Excel spreadsheet'
+    -
+      value: pptx
+      label: 'PowerPoint slides'
+    -
+      value: zip
+      label: 'ZIP archive'
+    -
+      value: video
+      label: Video
+    -
+      value: audio
+      label: Audio
+    -
+      value: web
+      label: 'Web page'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

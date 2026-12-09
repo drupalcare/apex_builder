@@ -1,0 +1,65 @@
+/**
+ * @file
+ * Layout-only styling for APEX Builder content-type node forms.
+ *
+ * Positions and sizes fields inside field_group sections so each content type's
+ * add/edit form is compact and logically arranged. This file sets NO colors or
+ * backgrounds — the admin theme owns all color, including dark mode. It only
+ * lays out fields (grid columns, gaps, widths) and attaches on the node
+ * add/edit forms of APEX Builder content types.
+ *
+ * Un-layered: the `@layer apex.*` ladder is the front-end theme's composition
+ * order (docs/architecture/css-cascade-layers.md) and is never declared under
+ * the admin theme. Selectors are scoped to `.apex-admin-group--*`.
+ */
+
+/* Multi-column groups: their fields flow into a grid. */
+.apex-admin-group--2col > .details-wrapper,
+.apex-admin-group--3col > .details-wrapper {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .apex-admin-group--2col > .details-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apex-admin-group--3col > .details-wrapper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Grid children must be able to shrink so long inputs never overflow. */
+.apex-admin-group > .details-wrapper > .js-form-wrapper,
+.apex-admin-group > .details-wrapper > .js-form-item,
+.apex-admin-group > .details-wrapper > .form-item {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-admin-group > summary {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-admin-group--2col > .details-wrapper,
+  .apex-admin-group--3col > .details-wrapper {
+    column-gap: 2rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-admin-group--2col > .details-wrapper,
+  .apex-admin-group--3col > .details-wrapper {
+    column-gap: 2rem;
+  }
+}
+
+@media print {
+  .apex-admin-group > .details-wrapper {
+    display: block;
+  }
+}

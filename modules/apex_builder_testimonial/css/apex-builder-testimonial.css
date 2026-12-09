@@ -1,0 +1,621 @@
+/**
+ * @file
+ * apex_testimonial only: quote, rating, avatar and byline.
+ *
+ * Unlayered and scoped under .node--type-apex-testimonial. Builds on
+ * css/apex-ct-family.css (loaded first as a dependency).
+ */
+
+/* F19 avatar: 1:1 crop (apex_square), a circle. Sized per view mode below. */
+.apex-testimonial-full .apex-ct__avatar,
+.apex-testimonial-card .apex-ct__avatar,
+.apex-testimonial-row .apex-ct__avatar,
+.apex-testimonial-compact .apex-ct__avatar,
+.apex-testimonial-quote .apex-ct__avatar {
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--apex-radius-full);
+  aspect-ratio: var(--apex-ratio-square);
+}
+
+.apex-testimonial-full .apex-ct__avatar > div,
+.apex-testimonial-card .apex-ct__avatar > div,
+.apex-testimonial-row .apex-ct__avatar > div,
+.apex-testimonial-compact .apex-ct__avatar > div,
+.apex-testimonial-quote .apex-ct__avatar > div,
+.apex-testimonial-full .apex-ct__eyebrow > div,
+.apex-testimonial-card .apex-ct__eyebrow > div,
+.apex-testimonial-full .apex-ct-testimonial__name > div,
+.apex-testimonial-card .apex-ct-testimonial__name > div,
+.apex-testimonial-row .apex-ct-testimonial__name > div,
+.apex-testimonial-row .apex-ct__meta-item > div,
+.apex-testimonial-compact .apex-ct__meta-item > div {
+  display: contents;
+}
+
+.apex-testimonial-full .apex-ct__avatar img,
+.apex-testimonial-card .apex-ct__avatar img,
+.apex-testimonial-row .apex-ct__avatar img,
+.apex-testimonial-compact .apex-ct__avatar img,
+.apex-testimonial-quote .apex-ct__avatar img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: var(--apex-ratio-square);
+  object-fit: cover;
+}
+
+/* No photo: the same circle keeps its place with the Material person glyph
+   (the person type does the same with .apex-ct-person__noimage). */
+.apex-testimonial-card .apex-ct__avatar > .apex-ct-testimonial__noimage,
+.apex-testimonial-row .apex-ct__avatar > .apex-ct-testimonial__noimage,
+.apex-testimonial-compact .apex-ct__avatar > .apex-ct-testimonial__noimage {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: var(--apex-ratio-square);
+  background-color: var(--apex-ct-tint);
+  font-size: var(--apex-text-xl);
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-compact .apex-ct__avatar > .apex-ct-testimonial__noimage {
+  font-size: var(--apex-text-base);
+}
+
+/* Quote: a blockquote that resets the browser indent and the theme's
+   .apex-page blockquote look (italic, a bar, padding): the voice is set in type,
+   not boxed. Nested quotes in the editor's text are upright too. */
+.apex-testimonial-full .apex-ct-testimonial__quote,
+.apex-testimonial-card .apex-ct-testimonial__quote,
+.apex-testimonial-row .apex-ct-testimonial__quote,
+.apex-testimonial-quote .apex-ct-testimonial__quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  quotes: "\201C" "\201D";
+}
+
+.apex-testimonial-full blockquote,
+.apex-testimonial-card blockquote,
+.apex-testimonial-row blockquote,
+.apex-testimonial-compact blockquote,
+.apex-testimonial-quote blockquote {
+  font-style: normal;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote p,
+.apex-testimonial-card .apex-ct-testimonial__quote p,
+.apex-testimonial-row .apex-ct-testimonial__quote p,
+.apex-testimonial-quote .apex-ct-testimonial__quote p {
+  margin: 0 0 var(--apex-space-s);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote p:last-child,
+.apex-testimonial-card .apex-ct-testimonial__quote p:last-child,
+.apex-testimonial-row .apex-ct-testimonial__quote p:last-child,
+.apex-testimonial-quote .apex-ct-testimonial__quote p:last-child {
+  margin-block-end: 0;
+}
+
+/* Role and company on one line, comma between. */
+.apex-testimonial-full .apex-ct-testimonial__org,
+.apex-testimonial-card .apex-ct-testimonial__org,
+.apex-testimonial-row .apex-ct-testimonial__org {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__org > * + *::before,
+.apex-testimonial-card .apex-ct-testimonial__org > * + *::before,
+.apex-testimonial-row .apex-ct-testimonial__org > * + *::before {
+  content: ", ";
+  white-space: pre;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__name,
+.apex-testimonial-card .apex-ct-testimonial__name,
+.apex-testimonial-row .apex-ct-testimonial__name {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+}
+
+.apex-testimonial-card .apex-ct-testimonial__who {
+  min-inline-size: 0;
+}
+
+.apex-testimonial-full .apex-ct__rating,
+.apex-testimonial-row .apex-ct__rating {
+  display: inline-flex;
+  align-items: center;
+}
+
+.apex-testimonial-full .apex-ct__rating-stars,
+.apex-testimonial-row .apex-ct__rating-stars {
+  display: inline-flex;
+  gap: 0.1em;
+}
+
+/* Full: a quote spread (v2). The verdict line, then one figure: the words in a
+   wide column, the voice in a 17rem sticky rail from 60rem. The figcaption comes
+   first in the source so a phone reader meets the voice before the words. */
+.apex-testimonial-full .apex-ct-testimonial {
+  display: grid;
+  gap: var(--apex-space-xl);
+}
+
+.apex-testimonial-full .apex-ct-testimonial > .apex-ct__meta {
+  margin: 0;
+  padding: 0 0 var(--apex-space-l);
+  list-style: none;
+  border-block-end: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-testimonial-full .apex-ct__meta > li,
+.apex-testimonial-row .apex-ct__meta > li,
+.apex-testimonial-compact .apex-ct__meta > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.apex-testimonial-full .apex-ct__rating,
+.apex-testimonial-row .apex-ct__rating {
+  gap: 0.35em;
+}
+
+.apex-testimonial-full .apex-ct__rating-stars,
+.apex-testimonial-row .apex-ct__rating-stars {
+  color: var(--r-text);
+}
+
+/* Stars at the family standalone icon size (1.5rem), not the 1.25em of the meta line. */
+.apex-testimonial-full .apex-ct__rating-stars .apex-icon,
+.apex-testimonial-row .apex-ct__rating-stars .apex-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.apex-testimonial-full .apex-ct__rating-value,
+.apex-testimonial-row .apex-ct__rating-value {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "quote" "cap";
+  gap: var(--apex-space-l);
+  margin: 0 auto;
+  max-inline-size: 760px;
+  text-align: center;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure > figcaption {
+  grid-area: cap;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure > blockquote {
+  grid-area: quote;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure:not(:has(> figcaption)),
+.apex-testimonial-full .apex-ct-testimonial__figure:not(:has(> blockquote)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure:not(:has(> figcaption)) {
+  grid-template-areas: "quote";
+}
+
+.apex-testimonial-full .apex-ct-testimonial__figure:not(:has(> blockquote)) {
+  grid-template-areas: "cap";
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--apex-space-3xs) var(--apex-space-s);
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by > .apex-ct__avatar {
+  grid-row: auto;
+  margin: 0;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by:not(:has(> .apex-ct__avatar)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+.apex-testimonial-full .apex-ct__avatar {
+  inline-size: 4rem;
+}
+
+/* FX5: the byline is always a centred stack under the quote; the avatar disc
+   is drawn only when the field really rendered an <img>. */
+.apex-testimonial-full .apex-ct-testimonial__by {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--apex-space-3xs);
+  text-align: center;
+}
+
+.apex-testimonial-full .apex-ct__avatar:not(:has(img)) {
+  display: none;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__name {
+  margin: 0;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__role,
+.apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__org {
+  display: block;
+  margin: 0;
+  line-height: var(--apex-leading-snug);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__role {
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__org a {
+  text-decoration-thickness: max(1px, 0.06em);
+  text-underline-offset: 0.2em;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__org a .apex-icon {
+  margin-inline-start: 0.2em;
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote {
+  min-inline-size: 0;
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote::before {
+  content: open-quote / "";
+  display: block;
+  block-size: 0.5em;
+  margin-block-end: var(--apex-space-s);
+  font-family: var(--apex-font-heading, inherit);
+  font-size: calc(var(--apex-text-4xl) * 1.75);
+  font-weight: var(--apex-font-bold);
+  font-style: normal;
+  line-height: 1;
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote > p:first-of-type,
+.apex-testimonial-full .apex-ct-testimonial__quote > .field__item > p:first-of-type {
+  max-inline-size: 40ch;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-medium);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote > h2:first-child,
+.apex-testimonial-full .apex-ct-testimonial__quote > .field__item > h2:first-child {
+  margin-block-start: 0;
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-semibold);
+}
+
+/* Prose inside the quote: the family scale. */
+.apex-testimonial-full .apex-ct-testimonial__quote h2 {
+  margin-block: var(--apex-space-l) var(--apex-space-xs);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-bold);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote h3 {
+  margin-block: var(--apex-space-m) var(--apex-space-2xs);
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote :is(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote li::marker {
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote ol li::marker {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote a {
+  text-underline-offset: 0.2em;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote strong {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote blockquote {
+  padding-inline-start: var(--apex-space-m);
+  border-inline-start: calc(var(--apex-border-thin) * 3) solid currentcolor;
+  font-size: var(--apex-text-xl);
+  font-weight: var(--apex-font-medium);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote table {
+  display: block;
+  overflow-x: auto;
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote :is(th, td) {
+  padding: var(--apex-space-2xs) var(--apex-space-xs);
+  border-block-end: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__quote th {
+  font-size: var(--apex-text-xs);
+  color: var(--apex-ct-muted);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__end {
+  display: grid;
+  gap: var(--apex-space-xl);
+}
+
+.apex-testimonial-full .apex-ct-testimonial__end > .apex-ct__more {
+  margin-block-start: 0;
+}
+
+.apex-testimonial-full .apex-ct__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-m) var(--apex-space-xl);
+}
+
+.apex-testimonial-full .apex-ct__foot-part {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-space-2xs);
+}
+
+/* Quote (NEW-T2): the embedded voice. Only what is inside the figure; the host
+   (case_study) owns the panel around it. Private __cite classes, because
+   .apex-ct__byline is defined differently in other types. */
+.apex-testimonial-quote .apex-ct-testimonial__figure {
+  display: grid;
+  gap: var(--apex-space-m);
+  margin: 0;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__quote {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__quote p {
+  max-inline-size: 34ch;
+  margin: 0;
+  font-family: var(--apex-font-heading, inherit);
+  font-size: var(--apex-text-2xl);
+  font-weight: var(--apex-font-medium);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+  text-wrap: pretty;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__quote p::before {
+  content: open-quote;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__quote p::after {
+  content: close-quote;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__cite {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 var(--apex-space-s);
+  align-items: center;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__cite > .apex-ct__avatar {
+  grid-row: 1 / span 2;
+  inline-size: 3rem;
+  margin: 0;
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__cite:not(:has(> .apex-ct__avatar)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__cite-name {
+  margin: 0;
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+}
+
+.apex-testimonial-quote .apex-ct-testimonial__cite-org {
+  margin: 0;
+  font-size: var(--apex-text-xs);
+  line-height: var(--apex-leading-snug);
+  color: var(--apex-ct-muted);
+}
+
+/* Excerpt (NEW-T1): the first paragraph on card and row, clamped. */
+.apex-testimonial-card .apex-ct-testimonial__excerpt,
+.apex-testimonial-row .apex-ct-testimonial__excerpt {
+  margin: 0;
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.apex-testimonial-card .apex-ct-testimonial__excerpt p,
+.apex-testimonial-row .apex-ct-testimonial__excerpt p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.apex-testimonial-card .apex-ct-testimonial__excerpt p::before,
+.apex-testimonial-row .apex-ct-testimonial__excerpt p::before {
+  content: open-quote;
+}
+
+.apex-testimonial-card .apex-ct-testimonial__excerpt p::after,
+.apex-testimonial-row .apex-ct-testimonial__excerpt p::after {
+  content: close-quote;
+}
+
+.apex-testimonial-card .apex-ct-testimonial__excerpt {
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-leading-relaxed);
+}
+
+.apex-testimonial-row .apex-ct-testimonial__excerpt {
+  max-inline-size: 68ch;
+}
+
+.apex-testimonial-row .apex-ct-testimonial__excerpt p {
+  -webkit-line-clamp: 2;
+}
+
+/* Card: the quote leads, the byline sits at the bottom. */
+.apex-testimonial-card .apex-ct__byline {
+  display: flex;
+  align-items: center;
+  gap: var(--apex-space-xs);
+  margin-block-start: auto;
+  padding-block-start: var(--apex-space-2xs);
+  font-size: var(--apex-text-xs);
+}
+
+.apex-testimonial-card .apex-ct__avatar {
+  inline-size: 3rem;
+}
+
+/* Row: avatar | body | meta. */
+.apex-testimonial-row {
+  align-items: center;
+}
+
+.apex-testimonial-row .apex-ct__avatar {
+  flex: 0 0 4rem;
+  inline-size: 4rem;
+}
+
+.apex-testimonial-row .apex-ct__meta-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25em;
+}
+
+/* Compact: 2.5rem avatar beside a stacked title and name. */
+.apex-testimonial-compact {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--apex-space-xs);
+}
+
+.apex-testimonial-compact .apex-ct__avatar {
+  inline-size: 2.5rem;
+}
+
+.apex-testimonial-compact .apex-ct__body {
+  min-inline-size: 0;
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-testimonial-full,
+  .apex-testimonial-card,
+  .apex-testimonial-row,
+  .apex-testimonial-compact,
+  .apex-testimonial-quote,
+  .apex-testimonial-full *,
+  .apex-testimonial-card *,
+  .apex-testimonial-row *,
+  .apex-testimonial-compact *,
+  .apex-testimonial-quote *,
+  .apex-testimonial-full *::before,
+  .apex-testimonial-card *::before,
+  .apex-testimonial-row *::before,
+  .apex-testimonial-compact *::before,
+  .apex-testimonial-quote *::before,
+  .apex-testimonial-full *::after,
+  .apex-testimonial-card *::after,
+  .apex-testimonial-row *::after,
+  .apex-testimonial-compact *::after,
+  .apex-testimonial-quote *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-testimonial-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt) {
+    color: CanvasText;
+  }
+
+  .apex-testimonial-full .apex-ct__facts,
+  .apex-testimonial-card .apex-ct__facts,
+  .apex-testimonial-row .apex-ct__facts,
+  .apex-testimonial-compact .apex-ct__facts,
+  .apex-testimonial-quote .apex-ct__facts {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-testimonial-full .apex-icon,
+  .apex-testimonial-card .apex-icon,
+  .apex-testimonial-row .apex-icon,
+  .apex-testimonial-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+  .apex-testimonial-full .apex-ct__facts,
+  .apex-testimonial-card .apex-ct__facts,
+  .apex-testimonial-row .apex-ct__facts,
+  .apex-testimonial-compact .apex-ct__facts,
+  .apex-testimonial-quote .apex-ct__facts {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-testimonial-full .apex-ct__facts,
+  .apex-testimonial-card .apex-ct__facts,
+  .apex-testimonial-row .apex-ct__facts,
+  .apex-testimonial-compact .apex-ct__facts,
+  .apex-testimonial-quote .apex-ct__facts {
+    position: static;
+    border: 1px solid CanvasText;
+    background: none;
+    break-inside: avoid;
+  }
+
+  .apex-testimonial-full .apex-ct__media img,
+  .apex-testimonial-card .apex-ct__media img,
+  .apex-testimonial-row .apex-ct__media img,
+  .apex-testimonial-compact .apex-ct__media img,
+  .apex-testimonial-quote .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

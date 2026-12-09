@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Resource card (F7, F8): media, then body { eyebrow type, h3, summary, format, length }.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_resource_type and not node.apex_resource_type.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_resource_type }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if (content.apex_resource_format and not node.apex_resource_format.isEmpty) or (content.apex_resource_length and not node.apex_resource_length.isEmpty) %}
+      <div class="apex-ct__meta">
+        {% if (content.apex_resource_format and not node.apex_resource_format.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'description', path: apex_ct_icons.description}, false) }}<span class="visually-hidden">{{ content.apex_resource_format['#title'] }} </span>{{ content.apex_resource_format }}</span>
+        {% endif %}
+        {% if (content.apex_resource_length and not node.apex_resource_length.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}<span class="visually-hidden">{{ content.apex_resource_length['#title'] }} </span>{{ content.apex_resource_length }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

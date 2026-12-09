@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="APEX Builder">
+  <description>PHPCS configuration for the APEX Builder module (drupal.org standard).</description>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- APEX retains @author in file headers; the core standard discourages it. -->
+  <rule ref="Drupal.Commenting.DocComment.AuthorTag">
+    <severity>0</severity>
+  </rule>
+  <rule ref="DrupalPractice.Commenting.AuthorTag">
+    <severity>0</severity>
+  </rule>
+
+  <!-- Markdown and long-form docs: 80 cols is noise for prose. -->
+  <rule ref="Drupal.Files.LineLength.TooLong">
+    <exclude-pattern>*.md</exclude-pattern>
+  </rule>
+
+  <!--
+    Rule 22: user-facing strings go through t(). Coder checks the two form
+    keys where a bare literal is most often a user string, #description and
+    #options, but only as WARNINGS, which the commit hook's phpcs -n discards.
+    Promoted to error on 2026-09-26 after a census of 747 shipped files found
+    none of either, with both sniffs proved to fire on a planted literal.
+    Coder's OptionsT only fires when #type precedes #options and the value is
+    followed by a comma, so it is a partial check, not a proof.
+  -->
+  <rule ref="DrupalPractice.General.DescriptionT">
+    <type>error</type>
+  </rule>
+  <rule ref="DrupalPractice.General.OptionsT">
+    <type>error</type>
+  </rule>
+
+  <!-- Lint the module by default. PHP-family only; CSS is linted by stylelint
+       and JS by eslint (the drupal.org GitLab CI template runs both). -->
+  <file>.</file>
+  <arg name="extensions" value="php,module,inc,install,theme"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+
+  <!-- Dev-only generator scripts; export-ignored from the release tarball. -->
+  <exclude-pattern>scripts/*</exclude-pattern>
+  <!-- Vendored/third-party assets, if any. -->
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+</ruleset>

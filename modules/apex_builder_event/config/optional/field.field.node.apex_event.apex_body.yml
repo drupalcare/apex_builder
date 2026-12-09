@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_body
+    - node.type.apex_event
+  module:
+    - text
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_body
+field_name: apex_body
+entity_type: node
+bundle: apex_event
+label: Description
+description: 'About this event — agenda, audience, what attendees will get out of it.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

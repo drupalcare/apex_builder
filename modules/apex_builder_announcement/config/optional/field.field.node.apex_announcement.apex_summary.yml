@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_summary
+    - node.type.apex_announcement
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.apex_summary
+field_name: apex_summary
+entity_type: node
+bundle: apex_announcement
+label: Summary
+description: 'Short summary used in news listings, social cards, and SEO meta description.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

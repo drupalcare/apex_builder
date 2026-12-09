@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * A list of chips that is not the Topics block (for example a resource's audience).
+ *
+ * Same look as Topics (apex-ct__terms), one source for every other chip list;
+ * a type template includes it with
+ * `include('@apex_builder/apex-ct-chips.html.twig', {items: content.apex_resource_audience, label: 'Audience'|t}, false)`.
+ * Prints nothing when the field is empty.
+ *
+ * Variables:
+ * - items: a rendered field.
+ * - label: the list's accessible name.
+ */
+#}
+{% set chip_items = items ? items|filter((item, key) => not (key starts with '#')) : [] %}
+{% if chip_items %}
+  <ul class="apex-ct__terms" aria-label="{{ label }}">
+    {% for item in chip_items %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}

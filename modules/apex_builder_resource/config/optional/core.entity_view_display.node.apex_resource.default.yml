@@ -1,0 +1,174 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_resource.apex_meta_description
+    - field.field.node.apex_resource.apex_short_title
+    - field.field.node.apex_resource.apex_author
+    - field.field.node.apex_resource.apex_body
+    - field.field.node.apex_resource.apex_category
+    - field.field.node.apex_resource.apex_featured_image
+    - field.field.node.apex_resource.apex_published_date
+    - field.field.node.apex_resource.apex_resource_audience
+    - field.field.node.apex_resource.apex_resource_file
+    - field.field.node.apex_resource.apex_resource_format
+    - field.field.node.apex_resource.apex_resource_length
+    - field.field.node.apex_resource.apex_resource_type
+    - field.field.node.apex_resource.apex_resource_url
+    - field.field.node.apex_resource.apex_social_image
+    - field.field.node.apex_resource.apex_summary
+    - field.field.node.apex_resource.apex_tags
+    - apex_responsive_image.responsive_image_mode.apex_card
+    - field.field.node.apex_resource.apex_sections
+    - node.type.apex_resource
+  module:
+    - entity_reference_revisions
+    - apex_responsive_image
+    - datetime
+    - file
+    - link
+    - options
+    - text
+    - user
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.default
+targetEntityType: node
+bundle: apex_resource
+mode: default
+content:
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_card
+      image_link: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_summary:
+    type: string
+    weight: 1
+    region: content
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  apex_resource_type:
+    type: list_default
+    weight: 5
+    region: content
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+  apex_resource_format:
+    type: list_default
+    weight: 6
+    region: content
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+  apex_resource_file:
+    type: file_default
+    weight: 9
+    region: content
+    label: hidden
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+  apex_resource_url:
+    type: link
+    weight: 10
+    region: content
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: noopener
+      target: _blank
+    third_party_settings: {  }
+  apex_body:
+    type: text_default
+    weight: 11
+    region: content
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+  apex_published_date:
+    type: datetime_default
+    weight: 3
+    region: content
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: apex_date_only
+    third_party_settings: {  }
+  apex_author:
+    type: entity_reference_label
+    weight: 2
+    region: content
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+  apex_resource_audience:
+    type: entity_reference_label
+    weight: 8
+    region: content
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+  apex_resource_length:
+    type: string
+    weight: 7
+    region: content
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  apex_category:
+    type: entity_reference_label
+    weight: 14
+    region: content
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+  apex_tags:
+    type: entity_reference_label
+    weight: 15
+    region: content
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+  apex_share:
+    weight: 12
+    region: content
+  apex_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 16
+    region: content
+hidden:
+  apex_meta_description: true
+  apex_short_title: true
+  apex_social_image: true
+  created: true
+  links: true
+  uid: true

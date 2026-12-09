@@ -1,0 +1,51 @@
+{#
+/**
+ * @file
+ * Family full page (F4, F20, F23): no h1 here, the page-title block owns it.
+ *
+ * Order: hero figure, lede, byline, terms, prose, then every other field the
+ * display shows. Type templates add the fact panel where a type needs one.
+ *
+ * title_prefix/title_suffix carry the contextual edit links and metadata the
+ * node RDF/history markup; every family template prints them once, first.
+ *
+ * @see \Drupal\apex_builder\Hook\ApexBuilderCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <figure class="apex-ct__media">{{ content.apex_featured_image }}</figure>
+  {% endif %}
+  {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+    <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+  {% endif %}
+  {% if (content.apex_published_date and not node.apex_published_date.isEmpty) or (content.apex_author and not node.apex_author.isEmpty) %}
+    <div class="apex-ct__byline apex-ct__meta">
+      {% if (content.apex_author and not node.apex_author.isEmpty) %}
+        <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}{{ content.apex_author }}</div>
+      {% endif %}
+      {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+        <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if (content.apex_category and not node.apex_category.isEmpty) or (content.apex_tags and not node.apex_tags.isEmpty) %}
+    <div class="apex-ct__terms">{{ content.apex_category }}{{ content.apex_tags }}</div>
+  {% endif %}
+  {% if (content.apex_body and not node.apex_body.isEmpty) %}
+    <div class="apex-ct__prose">{{ content.apex_body }}</div>
+  {% endif %}
+  {{ content|without('title', 'apex_short_title', 'apex_featured_image', 'apex_summary', 'apex_published_date', 'apex_author', 'apex_category', 'apex_tags', 'apex_body', 'links') }}
+</article>

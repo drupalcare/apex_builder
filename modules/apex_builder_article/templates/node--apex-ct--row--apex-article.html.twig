@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Article row: date | eyebrow, headline, summary | reading time (FAMILY F13).
+ *
+ * @see \Drupal\apex_builder_article\Hook\ApexBuilderArticleCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not (content.apex_published_date and not node.apex_published_date.isEmpty) ? 'apex-ct--no-date',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+    <div class="apex-ct__date">{{ content.apex_published_date }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if (content.apex_article_reading_time and not node.apex_article_reading_time.isEmpty) %}
+    <div class="apex-ct__meta">
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_article_reading_time }}</span>
+    </div>
+  {% endif %}
+</article>

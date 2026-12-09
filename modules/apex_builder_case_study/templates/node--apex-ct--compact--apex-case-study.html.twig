@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Case study compact (F14): short title (title when empty) + the client.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_short_title }}
+  {% if (content.apex_case_study_client_name and not node.apex_case_study_client_name.isEmpty) %}
+    <div class="apex-ct__meta">
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'corporate_fare', path: apex_ct_icons.corporate_fare}, false) }}<span class="visually-hidden">{{ content.apex_case_study_client_name['#title'] }} </span>{{ content.apex_case_study_client_name }}</span>
+    </div>
+  {% endif %}
+</article>

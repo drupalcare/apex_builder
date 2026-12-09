@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Location row (F13, no date): eyebrow + h3 + summary | city, region and phone.
+ *
+ * The phone is its own link: rows have no stretched card link.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-location',
+    'apex-ct--nodate',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_city = content.apex_location_address_city and not node.apex_location_address_city.isEmpty %}
+{% set has_region = content.apex_location_address_region and not node.apex_location_address_region.isEmpty %}
+{# City and region as plain text (the field wrappers are blocks), joined only between
+   non-empty parts, so no lone comma or blank line is printed (as the full page, F11).
+   The text is the field's own escaped output with its tags stripped, hence raw. #}
+{% set city_text %}{% if has_city %}{{ content.apex_location_address_city }}{% endif %}{% endset %}
+{% set region_text %}{% if has_region %}{{ content.apex_location_address_region }}{% endif %}{% endset %}
+{% set place = [city_text|striptags|trim, region_text|striptags|trim]|filter(v => v is not empty)|join(', ') %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if has_city or has_region or apex_ct_location.phone %}
+  <div class="apex-ct__meta">
+    {% if has_city or has_region %}
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ place|raw }}</span>
+    {% endif %}
+    {% if apex_ct_location.phone %}
+      <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'call', path: apex_ct_icons.call}, false) }}{{ apex_ct_location.phone }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+</article>

@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_map_url
+    - node.type.apex_location
+  module:
+    - link
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_map_url
+field_name: apex_location_map_url
+entity_type: node
+bundle: apex_location
+label: 'Map URL'
+description: 'Link to the location on Google Maps, OpenStreetMap, or another map service.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 17
+  title: 0
+field_type: link

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * The heading of one row in a card, row or compact listing.
+ *
+ * A template rather than a formatter setting: a field formatter renders a
+ * value, not a heading.
+ *
+ * `h3`, not `h2`: the page's `<h1>` sits above the listing and the listing's
+ * section heading is the `<h2>`, so a row headline is one level below.
+ *
+ * It ships from apex_builder so a site without apex_theme still gets real
+ * headings; a theme overrides it the ordinary way.
+ *
+ * Available variables (core's field template contract):
+ * - attributes: HTML attributes for the containing element.
+ * - items: List of all the field items. Each item contains:
+ *   - attributes: List of HTML attributes for each item.
+ *   - content: The field item's content.
+ * - entity_type, field_name, field_type, label_display: as core provides.
+ *
+ * @see template_preprocess_field()
+ * @see \Drupal\apex_builder\Hook\ApexBuilderListingHeadingHooks
+ */
+#}
+{% for item in items %}
+  <h3{{ item.attributes.addClass('apex-listing__heading') }}>{{ item.content }}</h3>
+{% endfor %}

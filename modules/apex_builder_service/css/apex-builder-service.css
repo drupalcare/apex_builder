@@ -1,0 +1,314 @@
+/**
+ * @file
+ * apex_service only (v2): the offer beside the pitch, the price figure, the
+ * deliverables checklist, the providers grid.
+ *
+ * Unlayered and scoped under .node--type-apex-service so it never reaches
+ * other types. Builds on css/apex-ct-family.css (loaded first as a dependency).
+ * Tokens only, no colour literals.
+ */
+
+/* Full page: one grid, DOM order intro, offer, picture, main, foot. From 60rem
+   the offer is a sticky right column beside everything, so the price sits next
+   to the lede above the fold and stays in reach while reading. The article is
+   the container, so the grid lives one level down. */
+.apex-service-full .apex-ct-service__layout {
+  display: grid;
+  gap: var(--apex-space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apex-service-full .apex-ct-service__intro {
+  display: grid;
+  gap: var(--apex-space-s);
+  align-content: start;
+}
+
+.apex-service-full .apex-ct-service__offer {
+  display: grid;
+  gap: var(--apex-space-s);
+  align-content: start;
+}
+
+.apex-service-full .apex-ct-service__main {
+  display: grid;
+  gap: var(--apex-space-2xl);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.apex-service-full .apex-ct-service__main > section > h2 {
+  margin: 0;
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+  color: var(--r-heading);
+  text-wrap: balance;
+}
+
+/* D3: share and topics live together at the foot (no left rail on this type). */
+.apex-service-full .apex-ct-service__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-m) var(--apex-space-xl);
+  justify-content: space-between;
+  align-items: start;
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-service-full .apex-ct-service__foot-part {
+  display: grid;
+  gap: var(--apex-space-2xs);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+/* The offer panel is sticky as a whole, so the family's sticky facts stay put. */
+.apex-service-full .apex-ct-service__offer .apex-ct__facts {
+  position: static;
+}
+
+/* T-ser1: the button is as wide as its label; full width only when the offer panel is narrow. */
+.apex-service-full .apex-ct-service__offer .apex-ct__actions .button {
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+
+@container apex-ct (width < 36rem) {
+  .apex-service-full .apex-ct-service__offer .apex-ct__actions .button {
+    inline-size: 100%;
+  }
+}
+
+/* The price: the first group of the one facts panel, drawn as a figure. */
+.apex-service-full .apex-ct__facts > div.apex-ct-service__price {
+  padding-inline-start: 0;
+  padding-block: 0 var(--apex-space-s);
+}
+
+.apex-service-full .apex-ct-service__price dt,
+.apex-service-card .apex-ct-service__price dt,
+.apex-service-row .apex-ct-service__price dt,
+.apex-service-compact .apex-ct-service__price dt {
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+}
+
+.apex-service-full .apex-ct__facts .apex-ct-service__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.3em;
+  margin-block-start: var(--apex-space-2xs);
+  font-family: var(--apex-font-heading);
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-weight: var(--apex-font-bold);
+  color: var(--r-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.apex-service-full .apex-ct-service__from,
+.apex-service-card .apex-ct-service__from,
+.apex-service-row .apex-ct-service__from,
+.apex-service-compact .apex-ct-service__from,
+.apex-service-full .apex-ct-service__unit,
+.apex-service-card .apex-ct-service__unit,
+.apex-service-row .apex-ct-service__unit,
+.apex-service-compact .apex-ct-service__unit {
+  font-family: var(--apex-font-body);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-medium);
+  letter-spacing: 0;
+  color: var(--apex-ct-muted);
+}
+
+.apex-service-full .apex-ct__facts .apex-ct-service__figure--text {
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+  letter-spacing: 0;
+}
+
+.apex-service-full .apex-ct__facts .apex-ct-service__note {
+  flex-basis: 100%;
+  margin: var(--apex-space-3xs) 0 0;
+  font-family: var(--apex-font-body);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-normal);
+  letter-spacing: 0;
+  color: var(--apex-ct-muted);
+}
+
+/* Listings: the price is the one bold item in the meta line. */
+.apex-service-full .apex-ct-service__tag b,
+.apex-service-card .apex-ct-service__tag b,
+.apex-service-row .apex-ct-service__tag b,
+.apex-service-compact .apex-ct-service__tag b {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What you get: a checklist. List items get the official Material "check" as a
+   mask so it takes the text colour. A value made only of paragraphs gets the
+   same check per paragraph. */
+.apex-service-full .apex-ct-service__deliverables {
+  display: grid;
+  gap: var(--apex-space-s);
+  padding-block-start: var(--apex-space-l);
+  border-block-start: var(--apex-border-thick) solid var(--r-border);
+}
+
+.apex-service-full .apex-ct-service__deliverables .apex-ct__prose ul {
+  display: grid;
+  gap: var(--apex-space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
+.apex-service-full .apex-ct-service__deliverables .apex-ct__prose ul > li,
+.apex-service-full .apex-ct-service__deliverables .apex-ct__prose:not(:has(> :not(p))) > p {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr);
+  gap: var(--apex-space-xs);
+  margin: 0 0 var(--apex-space-2xs);
+  padding: 0;
+}
+
+.apex-service-full .apex-ct-service__deliverables .apex-ct__prose ul > li::before,
+.apex-service-full .apex-ct-service__deliverables .apex-ct__prose:not(:has(> :not(p))) > p::before {
+  content: "";
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: 0.2em;
+  background: currentcolor;
+  mask: url("../../../icons/material/check.svg") center / contain no-repeat;
+}
+
+/* Delivered by: the referenced people in their own compact mode, side by side. */
+.apex-service-full .apex-ct-service__people {
+  display: grid;
+  gap: var(--apex-space-s);
+}
+
+.apex-service-full .apex-ct-service__people > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0 var(--apex-space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-service-full .apex-ct-service__layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--apex-space-3xl);
+    grid-template-areas:
+      "intro offer"
+      "media offer"
+      "main offer"
+      "foot foot";
+  }
+
+  /* No offer content: the column is dropped at every width. */
+  .apex-service-full .apex-ct-service__layout:not(:has(.apex-ct-service__offer)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "media"
+      "main"
+      "foot";
+  }
+
+  .apex-service-full .apex-ct-service__intro {
+    grid-area: intro;
+  }
+
+  .apex-service-full .apex-ct-service__offer {
+    grid-area: offer;
+    position: sticky;
+    inset-block-start: var(--apex-space-l);
+    align-self: start;
+  }
+
+  .apex-service-full .apex-ct-service__media {
+    grid-area: media;
+  }
+
+  .apex-service-full .apex-ct-service__main {
+    grid-area: main;
+  }
+
+  .apex-service-full .apex-ct-service__foot {
+    grid-area: foot;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-service-full .apex-ct-service__deliverables .apex-ct__prose ul > li::before,
+  .apex-service-full .apex-ct-service__deliverables .apex-ct__prose:not(:has(> :not(p))) > p::before {
+    background: CanvasText;
+  }
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-service-full,
+  .apex-service-card,
+  .apex-service-row,
+  .apex-service-compact,
+  .apex-service-full *,
+  .apex-service-card *,
+  .apex-service-row *,
+  .apex-service-compact *,
+  .apex-service-full *::before,
+  .apex-service-card *::before,
+  .apex-service-row *::before,
+  .apex-service-compact *::before,
+  .apex-service-full *::after,
+  .apex-service-card *::after,
+  .apex-service-row *::after,
+  .apex-service-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-service-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-service__from, .apex-ct-service__unit, .apex-ct-service__note),
+  .apex-service-card :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-service__from, .apex-ct-service__unit, .apex-ct-service__note),
+  .apex-service-row :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-service__from, .apex-ct-service__unit, .apex-ct-service__note),
+  .apex-service-compact :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-service__from, .apex-ct-service__unit, .apex-ct-service__note) {
+    color: CanvasText;
+  }
+
+  .apex-service-full .apex-ct__facts {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-service-full .apex-ct-service__offer {
+    position: static;
+  }
+
+  .apex-service-full .apex-ct__facts {
+    border: 1px solid CanvasText;
+    background: none;
+    break-inside: avoid;
+  }
+
+  .apex-service-full .apex-ct__media img,
+  .apex-service-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

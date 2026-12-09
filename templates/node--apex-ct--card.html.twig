@@ -1,0 +1,51 @@
+{#
+/**
+ * @file
+ * Family card (F7, F8): media, then body { eyebrow, h3, summary, meta }.
+ *
+ * ONE link: the h3 from field--apex-listing-heading carries the whole-card
+ * target through CSS. Nothing in a card may print a second link.
+ *
+ * title_prefix/title_suffix carry the contextual edit links and metadata the
+ * node RDF/history markup; every family template prints them once, first.
+ *
+ * @see \Drupal\apex_builder\Hook\ApexBuilderCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {{ content.apex_short_title }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if (content.apex_published_date and not node.apex_published_date.isEmpty) or (content.apex_author and not node.apex_author.isEmpty) %}
+      <div class="apex-ct__meta">
+        {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+          <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</div>
+        {% endif %}
+        {% if (content.apex_author and not node.apex_author.isEmpty) %}
+          <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}{{ content.apex_author }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_location
+name: Location
+type: apex_location
+description: 'Physical addresses — offices, stores, clinics, restaurants, campuses. Schema.org Place by default; LocalBusiness and subtypes available for businesses. Organization profiles use Landing page (apex_landing_page) instead of Location.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

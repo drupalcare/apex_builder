@@ -1,0 +1,50 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement_type
+field_name: apex_announcement_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: press_release
+      label: 'Press release'
+    -
+      value: product_launch
+      label: 'Product launch'
+    -
+      value: company_update
+      label: 'Company update'
+    -
+      value: event_announcement
+      label: 'Event announcement'
+    -
+      value: urgent_notice
+      label: 'Urgent notice'
+    -
+      value: other
+      label: Other
+    -
+      value: api_change
+      label: 'API change'
+    -
+      value: bug_fix
+      label: 'Bug fix'
+    -
+      value: deprecation
+      label: Deprecation
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

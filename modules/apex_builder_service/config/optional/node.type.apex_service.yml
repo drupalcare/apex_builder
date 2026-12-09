@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_service
+name: Service
+type: apex_service
+description: 'Something the organization sells or offers — consulting, training, hosting, design, development, support, audits. Schema.org Service with pricing model, deliverables, audience, and a CTA. Use Service for ongoing offerings; use Event (apex_event) for scheduled occurrences.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,412 @@
+/**
+ * @file
+ * Location-only parts (v2). The shared card, row, compact, prose, topics, share
+ * and "more fields" recipe is ct-family. Unlayered and scoped under
+ * .apex-ct-location (see apex_builder/ct-family). Tokens only: no colour
+ * literals.
+ */
+
+/* Field wrappers are block boxes; inside a line of the visit card they must not
+   break it. */
+.apex-location-full .apex-ct-location__address :is(.field, .apex-field),
+.apex-location-full .apex-ct-location__geo :is(.field, .apex-field),
+.apex-location-full .apex-ct-location__cardplace :is(.field, .apex-field),
+.apex-location-card .apex-ct-location__cardplace :is(.field, .apex-field) {
+  display: contents;
+}
+
+/* Head: the photo is the place. From a 60rem container the visit card is set
+   into its lower start corner (solid background, never a veil over the photo);
+   below that everything stacks, so no text sits on an image at phone width. */
+.apex-location-full .apex-ct-location__head {
+  display: grid;
+  gap: var(--apex-space-m);
+  margin-block-start: var(--apex-space-m);
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-location-full .apex-ct-location__head:has(.apex-ct__media) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .apex-location-full .apex-ct-location__head .apex-ct__media {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .apex-location-full .apex-ct-location__head:has(.apex-ct__media) .apex-ct__aside {
+    position: relative;
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    align-self: end;
+    margin: 0 0 var(--apex-space-l) var(--apex-space-l);
+  }
+}
+
+/* The visit card: the F21 fact panel in its location dress. */
+.apex-location-full .apex-ct__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--apex-space-m);
+  min-inline-size: 0;
+  padding: var(--apex-space-l);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg);
+}
+
+.apex-location-full .apex-ct-location__head:not(:has(.apex-ct__media)) .apex-ct__aside {
+  background-color: var(--apex-ct-tint);
+}
+
+.apex-location-full .apex-ct__aside > h2 {
+  margin: 0;
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: var(--apex-tracking-wide);
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+}
+
+.apex-location-full .apex-ct-location__where {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--apex-space-xs);
+  align-items: start;
+}
+
+.apex-location-full .apex-ct-location__where > .apex-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-block-start: 0.15rem;
+}
+
+.apex-location-full .apex-ct-location__address {
+  font-size: var(--apex-text-xl);
+  font-style: normal;
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-snug);
+  color: var(--r-heading);
+}
+
+.apex-location-full .apex-ct-location__country {
+  display: block;
+  font-weight: var(--apex-font-medium);
+}
+
+.apex-location-full .apex-ct-location__geo {
+  margin: var(--apex-space-3xs) 0 0;
+  white-space: nowrap;
+  font-size: var(--apex-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--apex-ct-muted);
+}
+
+/* The facts sit in the card, not in a panel of their own: lay them across and
+   take the family panel's tint, padding and stickiness off. */
+.apex-location-full .apex-ct__facts {
+  position: static;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--apex-space-s) var(--apex-space-m);
+  padding: var(--apex-space-m) 0 0;
+  background: none;
+  border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: 0;
+}
+
+.apex-location-full .apex-ct__aside > h2 + .apex-ct__facts {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.apex-location-full .apex-ct__facts dd {
+  overflow-wrap: anywhere;
+}
+
+.apex-location-full .apex-ct__facts a {
+  font-weight: var(--apex-font-medium);
+  text-underline-offset: 0.18em;
+}
+
+.apex-location-full .apex-ct__actions {
+  align-items: center;
+}
+
+/* T-loc2: the map link is the theme's .button (shape, fill and hover colours come from
+   apex_theme); kept on purpose: family size, semibold and a border in the fill colour. */
+.apex-location-full .apex-ct__actions .button {
+  gap: 0.5em;
+  padding: var(--apex-space-xs) var(--apex-space-m);
+  font-weight: var(--apex-font-semibold);
+  border: var(--apex-border-thin) solid var(--r-button-background);
+  border-radius: var(--apex-radius-md);
+}
+
+.apex-location-full .apex-ct__actions .button:focus-visible {
+  color: var(--r-button-text-hover, var(--r-button-text));
+  background-color: var(--r-button-background-hover, var(--r-button-background));
+}
+
+/* Body and rail. The rail (hours) is first in the source so a phone reads it
+   straight after the visit card; from 60rem it moves to the second column. */
+.apex-location-full .apex-ct__layout {
+  display: grid;
+  gap: var(--apex-space-xl);
+  margin-block-start: var(--apex-space-2xl);
+}
+
+/* F6: the fixed "About this location" label is an eyebrow, so the body's own
+   first heading is the only heading there. */
+.apex-location-full .apex-ct__main > .apex-ct__eyebrow {
+  margin-block-end: var(--apex-space-2xs);
+}
+
+.apex-location-full .apex-ct__main > h2 {
+  margin: 0 0 var(--apex-space-s);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+  color: var(--r-heading);
+}
+
+@container apex-ct (width >= 60rem) {
+  .apex-location-full .apex-ct__layout:has(> .apex-ct__rail) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: var(--apex-space-2xl);
+    align-items: start;
+  }
+
+  .apex-location-full .apex-ct__layout > .apex-ct__rail {
+    position: sticky;
+    inset-block-start: var(--apex-space-l);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .apex-location-full .apex-ct__layout > .apex-ct__main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* Hours: a card of rich text, styled as a timetable. */
+.apex-location-full .apex-ct-location__hours {
+  padding: var(--apex-space-m);
+  background-color: var(--apex-ct-tint);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg);
+}
+
+.apex-location-full .apex-ct-location__hours > h2 {
+  margin: 0 0 var(--apex-space-s);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
+  letter-spacing: var(--apex-tracking-wide);
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
+}
+
+/* The label never repeats on screen when the editor's text opens with its own
+   heading; screen readers still get the section heading. */
+.apex-location-full .apex-ct-location__hours:has(.apex-ct-location__hourstext h3:first-child) > h2 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.apex-location-full .apex-ct-location__hourstext :is(.field, .apex-field) {
+  display: contents;
+}
+
+.apex-location-full .apex-ct-location__hourstext > * > * {
+  margin: 0 0 var(--apex-space-s);
+}
+
+.apex-location-full .apex-ct-location__hourstext > * > :last-child {
+  margin-block-end: 0;
+}
+
+.apex-location-full .apex-ct-location__hourstext h3 {
+  font-size: var(--apex-text-lg);
+  line-height: var(--apex-leading-tight);
+  color: var(--r-heading);
+}
+
+.apex-location-full .apex-ct-location__hourstext ul {
+  padding: 0;
+  list-style: none;
+}
+
+.apex-location-full .apex-ct-location__hourstext ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--apex-space-s);
+  justify-content: space-between;
+  padding-block: var(--apex-space-2xs);
+  font-variant-numeric: tabular-nums;
+  border-block-end: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+.apex-location-full .apex-ct-location__hourstext ul > li strong {
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-location-full .apex-ct-location__hourstext ol {
+  padding-inline-start: 1.25em;
+  font-size: var(--apex-text-xs);
+}
+
+.apex-location-full .apex-ct-location__hourstext ol li + li {
+  margin-block-start: 0.25em;
+}
+
+.apex-location-full .apex-ct-location__hourstext blockquote {
+  margin-inline: 0;
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+  font-weight: var(--apex-font-medium);
+  background-color: var(--r-background);
+  border-inline-start: 3px solid var(--r-border);
+}
+
+.apex-location-full .apex-ct-location__hourstext blockquote p {
+  margin: 0;
+}
+
+.apex-location-full .apex-ct-location__hourstext p {
+  font-size: var(--apex-text-xs);
+  color: var(--apex-ct-muted);
+}
+
+.apex-location-full .apex-ct-location__hourstext a {
+  text-underline-offset: 0.18em;
+}
+
+/* Getting in: parking and accessibility as two tiles. */
+.apex-location-full .apex-ct-location__access,
+.apex-location-full .apex-ct-location__events {
+  margin-block-start: var(--apex-space-xl);
+}
+
+.apex-location-full .apex-ct-location__access > h2,
+.apex-location-full .apex-ct-location__events > h2 {
+  margin: 0 0 var(--apex-space-s);
+  font-size: var(--apex-text-2xl);
+  line-height: var(--apex-leading-tight);
+  color: var(--r-heading);
+}
+
+.apex-location-full .apex-ct-location__access dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--apex-space-m);
+  margin: 0;
+}
+
+.apex-location-full .apex-ct-location__access dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--apex-space-3xs) var(--apex-space-s);
+  padding: var(--apex-space-m);
+  border: var(--apex-border-thin) solid var(--apex-ct-rule);
+  border-radius: var(--apex-radius-lg);
+}
+
+.apex-location-full .apex-ct-location__access dt {
+  display: contents;
+  font-weight: var(--apex-font-semibold);
+}
+
+.apex-location-full .apex-ct-location__access dt .apex-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  grid-row: span 2;
+}
+
+.apex-location-full .apex-ct-location__access dd {
+  grid-column: 2;
+  margin: 0;
+  line-height: var(--apex-leading-relaxed);
+}
+
+/* Card with no image: the place line leads, larger, over a rule. */
+.apex-location-card .apex-ct-location__cardplace {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  margin: 0 0 var(--apex-space-2xs);
+  padding-block-end: var(--apex-space-xs);
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-semibold);
+  border-block-end: var(--apex-border-thin) solid var(--apex-ct-rule);
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-location-full,
+  .apex-location-card,
+  .apex-location-row,
+  .apex-location-compact,
+  .apex-location-full *,
+  .apex-location-card *,
+  .apex-location-row *,
+  .apex-location-compact *,
+  .apex-location-full *::before,
+  .apex-location-card *::before,
+  .apex-location-row *::before,
+  .apex-location-compact *::before,
+  .apex-location-full *::after,
+  .apex-location-card *::after,
+  .apex-location-row *::after,
+  .apex-location-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-location-full :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-location__geo),
+  .apex-location-card :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-location__geo),
+  .apex-location-row :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-location__geo),
+  .apex-location-compact :is(.apex-ct__meta, .apex-ct__eyebrow, .apex-ct__facts dt, .apex-ct-location__geo) {
+    color: CanvasText;
+  }
+
+  .apex-location-full :is(.apex-ct__aside, .apex-ct-location__hours, .apex-ct-location__access dl > div) {
+    border-color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-location-full .apex-icon,
+  .apex-location-card .apex-icon,
+  .apex-location-row .apex-icon,
+  .apex-location-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+  .apex-location-full :is(.apex-ct__aside, .apex-ct-location__hours, .apex-ct-location__access dl > div) {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .apex-location-full :is(.apex-ct__aside, .apex-ct-location__hours) {
+    position: static;
+    margin: 0;
+    background: none;
+    border: 1px solid CanvasText;
+    break-inside: avoid;
+  }
+
+  .apex-location-full .apex-ct__rail {
+    position: static;
+  }
+
+  .apex-location-full .apex-ct__media img,
+  .apex-location-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

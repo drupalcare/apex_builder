@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_md
+label: 'APEX Logo MD 256x128'
+effects:
+  5d176b2d-a7e4-5758-85e0-d37ecf6b0d9d:
+    uuid: 5d176b2d-a7e4-5758-85e0-d37ecf6b0d9d
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  83e9d512-97c6-57de-b4ef-87912eb75cea:
+    uuid: 83e9d512-97c6-57de-b4ef-87912eb75cea
+    id: image_scale
+    weight: 2
+    data:
+      width: 256
+      height: 128
+      upscale: false

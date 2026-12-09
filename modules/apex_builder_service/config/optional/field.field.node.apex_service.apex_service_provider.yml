@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_service_provider
+    - node.type.apex_person
+    - node.type.apex_service
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.apex_service_provider
+field_name: apex_service_provider
+entity_type: node
+bundle: apex_service
+label: Provider
+description: 'Person or team delivering the service. References apex_person content. Optional — leave empty if the service is delivered by the organization as a whole.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_person: apex_person
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

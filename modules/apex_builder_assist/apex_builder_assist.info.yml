@@ -1,0 +1,10 @@
+name: 'APEX Builder AI Assist'
+type: module
+description: 'Field-level AI Assist for APEX Builder content types: draft and improve copy directly in the right field, via the apex_builder_ai gateway.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+
+dependencies:
+  - apex_builder:apex_builder
+  - apex_builder:apex_builder_ai
+  - drupal:node

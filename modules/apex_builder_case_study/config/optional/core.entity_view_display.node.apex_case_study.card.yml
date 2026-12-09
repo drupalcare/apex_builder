@@ -1,0 +1,113 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.apex_case_study.apex_body
+    - field.field.node.apex_case_study.apex_case_study_approach
+    - field.field.node.apex_case_study.apex_case_study_challenge
+    - field.field.node.apex_case_study.apex_case_study_client_logo
+    - field.field.node.apex_case_study.apex_case_study_client_name
+    - field.field.node.apex_case_study.apex_case_study_client_url
+    - field.field.node.apex_case_study.apex_case_study_duration
+    - field.field.node.apex_case_study.apex_case_study_industry
+    - field.field.node.apex_case_study.apex_case_study_metrics
+    - field.field.node.apex_case_study.apex_case_study_results
+    - field.field.node.apex_case_study.apex_category
+    - field.field.node.apex_case_study.apex_featured_image
+    - field.field.node.apex_case_study.apex_meta_description
+    - field.field.node.apex_case_study.apex_published_date
+    - field.field.node.apex_case_study.apex_short_title
+    - field.field.node.apex_case_study.apex_social_image
+    - field.field.node.apex_case_study.apex_summary
+    - field.field.node.apex_case_study.apex_tags
+    - node.type.apex_case_study
+    - apex_responsive_image.responsive_image_mode.apex_card
+  module:
+    - apex_responsive_image
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.card
+targetEntityType: node
+bundle: apex_case_study
+mode: card
+content:
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_card
+      image_link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_case_study_client_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_summary:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_case_study_duration:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden:
+  apex_sections: true
+  apex_share: true
+  apex_body: true
+  apex_case_study_approach: true
+  apex_case_study_challenge: true
+  apex_case_study_client_logo: true
+  apex_case_study_client_url: true
+  apex_case_study_industry: true
+  apex_case_study_metrics: true
+  apex_case_study_results: true
+  apex_category: true
+  apex_meta_description: true
+  apex_published_date: true
+  apex_short_title: true
+  apex_social_image: true
+  apex_tags: true
+  changed: true
+  created: true
+  default_langcode: true
+  langcode: true
+  links: true
+  menu_link: true
+  nid: true
+  path: true
+  promote: true
+  revision_default: true
+  revision_log: true
+  revision_timestamp: true
+  revision_translation_affected: true
+  revision_uid: true
+  status: true
+  sticky: true
+  type: true
+  uid: true
+  uuid: true
+  vid: true

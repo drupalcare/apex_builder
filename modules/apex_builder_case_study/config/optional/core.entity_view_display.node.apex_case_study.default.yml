@@ -1,0 +1,218 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_case_study.apex_meta_description
+    - field.field.node.apex_case_study.apex_sections
+    - field.field.node.apex_case_study.apex_short_title
+    - field.field.node.apex_case_study.apex_author
+    - field.field.node.apex_case_study.apex_body
+    - field.field.node.apex_case_study.apex_case_study_approach
+    - field.field.node.apex_case_study.apex_case_study_challenge
+    - field.field.node.apex_case_study.apex_case_study_client_logo
+    - field.field.node.apex_case_study.apex_case_study_client_name
+    - field.field.node.apex_case_study.apex_case_study_client_url
+    - field.field.node.apex_case_study.apex_case_study_duration
+    - field.field.node.apex_case_study.apex_case_study_industry
+    - field.field.node.apex_case_study.apex_case_study_metrics
+    - field.field.node.apex_case_study.apex_case_study_results
+    - field.field.node.apex_case_study.apex_case_study_services
+    - field.field.node.apex_case_study.apex_case_study_testimonial
+    - field.field.node.apex_case_study.apex_category
+    - field.field.node.apex_case_study.apex_featured_image
+    - field.field.node.apex_case_study.apex_published_date
+    - field.field.node.apex_case_study.apex_social_image
+    - field.field.node.apex_case_study.apex_summary
+    - field.field.node.apex_case_study.apex_tags
+    - node.type.apex_case_study
+    - apex_responsive_image.responsive_image_mode.apex_hero
+    - apex_responsive_image.responsive_image_mode.apex_logo
+  module:
+    - apex_responsive_image
+    - datetime
+    - entity_reference_revisions
+    - link
+    - text
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.default
+targetEntityType: node
+bundle: apex_case_study
+mode: default
+content:
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_summary:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  apex_published_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: apex_date_only
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_author:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_case_study_client_logo:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_logo
+      image_link: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_case_study_client_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  apex_case_study_client_url:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: noopener
+      target: _blank
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_hero
+      image_link: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  apex_case_study_metrics:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  apex_case_study_industry:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  apex_case_study_duration:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  apex_case_study_challenge:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  apex_case_study_approach:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  apex_case_study_results:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  apex_case_study_testimonial:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: quote
+      link: false
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  apex_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  apex_case_study_services:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: row
+      link: false
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  apex_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 18
+    region: content
+  apex_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 19
+    region: content
+  apex_share:
+    weight: 20
+    region: content
+  apex_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 21
+    region: content
+hidden:
+  apex_meta_description: true
+  apex_short_title: true
+  apex_social_image: true
+  created: true
+  links: true
+  uid: true

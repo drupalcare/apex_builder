@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * FAQ card: words only (FAMILY F9). Body { eyebrow = first tag, h3, answer }.
+ * The answer is the plain-text summary from ApexBuilderFaqCtHooks::preprocessNode()
+ * (140 characters; the answer may start with a heading).
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ * The tag is plain text (link false), printed for the first term only.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {% if (content.apex_tags and not node.apex_tags.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_tags[0] }}</div>
+    {% endif %}
+    {{ label }}
+    {% if apex_ct_faq_summary %}
+      <div class="apex-ct__summary">{{ apex_ct_faq_summary }}</div>
+    {% endif %}
+  </div>
+  <div class="apex-ct__meta">
+    <span class="apex-ct__meta-item">{{ 'Read the answer'|t }}{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'arrow_forward', path: apex_ct_icons.arrow_forward}, false) }}</span>
+  </div>
+</article>

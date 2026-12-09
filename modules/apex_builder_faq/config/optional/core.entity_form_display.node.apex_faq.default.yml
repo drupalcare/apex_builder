@@ -1,0 +1,212 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_faq.apex_faq_answer
+    - field.field.node.apex_faq.apex_faq_question
+    - field.field.node.apex_faq.apex_featured_image
+    - field.field.node.apex_faq.apex_meta_description
+    - field.field.node.apex_faq.apex_short_title
+    - field.field.node.apex_faq.apex_social_image
+    - field.field.node.apex_faq.apex_tags
+    - image.style.medium
+    - node.type.apex_faq
+  module:
+    - field_group
+    - image
+    - path
+    - text
+  enforced:
+    module:
+      - apex_builder_faq
+third_party_settings:
+  field_group:
+    group_content:
+      children:
+        - apex_faq_question
+        - apex_faq_answer
+      label: Content
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_seo:
+      children:
+        - apex_short_title
+        - apex_meta_description
+      label: 'SEO & sorting'
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_taxonomy:
+      children:
+        - apex_tags
+      label: Taxonomy
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: apex-admin-group
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_media:
+      children:
+        - apex_featured_image
+        - apex_social_image
+      label: Media
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: 'apex-admin-group apex-admin-group--2col'
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+id: node.apex_faq.default
+targetEntityType: node
+bundle: apex_faq
+mode: default
+content:
+  apex_faq_answer:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  apex_faq_question:
+    type: string_textarea
+    weight: 0
+    region: content
+    settings:
+      rows: 2
+      placeholder: 'How do I...?'
+    third_party_settings: {  }
+  apex_featured_image:
+    type: image_image
+    weight: 30
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_meta_description:
+    type: string_textarea
+    weight: 90
+    region: content
+    settings:
+      rows: 3
+      placeholder: 'Search-result sentence, 50-160 characters'
+    third_party_settings: {  }
+  apex_short_title:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Short title for cards and tabs (max 60)'
+    third_party_settings: {  }
+  apex_social_image:
+    type: image_image
+    weight: 31
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  apex_tags:
+    type: entity_reference_autocomplete_tags
+    weight: 21
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 60
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  promote:
+    type: boolean_checkbox
+    weight: 70
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 80
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 75
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Internal title (e.g., short identifier)'
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 90
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden: {  }
+

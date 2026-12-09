@@ -1,0 +1,29 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_announcement_attachments
+    - node.type.apex_announcement
+  module:
+    - file
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.apex_announcement_attachments
+field_name: apex_announcement_attachments
+entity_type: node
+bundle: apex_announcement
+label: Attachments
+description: 'Press kit, logos, supporting media. Multiple files allowed.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  file_directory: 'apex/announcement/attachments/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'pdf doc docx ppt pptx xls xlsx zip txt rtf jpg jpeg png gif webp mp4 mov'
+  max_filesize: '50 MB'
+  description_field: true
+  handler: 'default:file'
+  handler_settings: {  }
+field_type: file

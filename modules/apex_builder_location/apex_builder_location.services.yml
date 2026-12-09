@@ -1,0 +1,10 @@
+services:
+
+  # OOP hook class, FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_location\Hook\ApexBuilderLocationCtHooks:
+    class: Drupal\apex_builder_location\Hook\ApexBuilderLocationCtHooks
+    arguments:
+      - '@country_manager'
+      - '@entity_type.manager'
+      - '@views.executable'
+      - '@module_handler'

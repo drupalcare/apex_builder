@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_testimonial_subject
+    - node.type.apex_testimonial
+  enforced:
+    module:
+      - apex_builder_testimonial
+id: node.apex_testimonial.apex_testimonial_subject
+field_name: apex_testimonial_subject
+entity_type: node
+bundle: apex_testimonial
+label: 'Reviewed subject'
+description: 'What this testimonial is about — product, service, or organization name. Maps to Schema.org Review.itemReviewed.name.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

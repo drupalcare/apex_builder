@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Page compact: the short title (title when empty) and the category as the one
+ * meta line (FAMILY F14; page-display.md section 6).
+ *
+ * @see \Drupal\apex_builder_page\Hook\ApexBuilderPageCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {{ content.apex_short_title }}
+  {{ label }}
+  {% if (content.apex_category and not node.apex_category.isEmpty) %}
+    <div class="apex-ct__meta">
+      <div class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}{{ content.apex_category }}</div>
+    </div>
+  {% endif %}
+</article>

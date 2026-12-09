@@ -1,0 +1,8 @@
+# Type-only look of apex_testimonial (quote, rating, avatar byline).
+# Unlayered like the family it builds on; attached by ApexBuilderTestimonialCtHooks.
+ct:
+  css:
+    theme:
+      css/apex-builder-testimonial.css: {}
+  dependencies:
+    - apex_builder/ct-family

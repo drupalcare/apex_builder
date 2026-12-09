@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_sm
+label: 'APEX Square SM 720x720'
+effects:
+  dd30c62d-7b5f-533d-a082-e1084853ca72:
+    uuid: dd30c62d-7b5f-533d-a082-e1084853ca72
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  0fc3def5-2e15-5969-bf36-bf96f8c2ec1c:
+    uuid: 0fc3def5-2e15-5969-bf36-bf96f8c2ec1c
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 720
+      height: 720
+      anchor: center-center

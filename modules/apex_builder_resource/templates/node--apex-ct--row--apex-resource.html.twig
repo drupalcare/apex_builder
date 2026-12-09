@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Resource row (F13): headline + summary | type, format, length. No date column.
+ *
+ * Also the "More resources" block on the full page. One link: the headline.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    'apex-ct--no-date',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+  </div>
+  {% if (content.apex_resource_type and not node.apex_resource_type.isEmpty) or (content.apex_resource_format and not node.apex_resource_format.isEmpty) or (content.apex_resource_length and not node.apex_resource_length.isEmpty) %}
+    <div class="apex-ct__meta">
+      {% if (content.apex_resource_type and not node.apex_resource_type.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'category', path: apex_ct_icons.category}, false) }}<span class="visually-hidden">{{ content.apex_resource_type['#title'] }} </span>{{ content.apex_resource_type }}</span>
+      {% endif %}
+      {% if (content.apex_resource_format and not node.apex_resource_format.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'description', path: apex_ct_icons.description}, false) }}<span class="visually-hidden">{{ content.apex_resource_format['#title'] }} </span>{{ content.apex_resource_format }}</span>
+      {% endif %}
+      {% if (content.apex_resource_length and not node.apex_resource_length.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}<span class="visually-hidden">{{ content.apex_resource_length['#title'] }} </span>{{ content.apex_resource_length }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

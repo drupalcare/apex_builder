@@ -1,0 +1,71 @@
+# VVJ (Views Vanilla JavaScript) pattern registry.
+#
+# Compose does NOT depend on these modules. This is the curated list of every
+# pattern it knows about; at runtime it checks which are enabled and, for the
+# rest, points the editor at the drupal.org project to install. Keyed by module
+# machine name.
+#
+#   label:       the pattern's human name.
+#   purpose:     one line the AI reads to choose the right pattern.
+#   style:       the Views style plugin id the factory activates.
+#   project_url: where to get the module when it is not enabled.
+
+vvja:
+  label: Accordion
+  purpose: 'Collapsible panels — best for FAQs, Q&A, or step-by-step content.'
+  style: views_vvja
+  project_url: 'https://www.drupal.org/project/vvja'
+
+vvjb:
+  label: 'Basic carousel'
+  purpose: 'A simple sliding carousel of items.'
+  style: views_vvjb
+  project_url: 'https://www.drupal.org/project/vvjb'
+
+vvjc:
+  label: '3D carousel'
+  purpose: 'A rotating 3D carousel — eye-catching for a few featured items.'
+  style: views_vvjc
+  project_url: 'https://www.drupal.org/project/vvjc'
+
+vvjf:
+  label: 'Flip box'
+  purpose: 'Cards that flip to reveal more — good for features or team members.'
+  style: views_vvjf
+  project_url: 'https://www.drupal.org/project/vvjf'
+
+vvjh:
+  label: Hero
+  purpose: 'A rotating hero banner built from your content.'
+  style: views_vvjh
+  project_url: 'https://www.drupal.org/project/vvjh'
+
+vvjl:
+  label: Lightbox
+  purpose: 'A gallery that opens items in a lightbox — best for images.'
+  style: views_vvjl
+  project_url: 'https://www.drupal.org/project/vvjl'
+
+vvjp:
+  label: Parallax
+  purpose: 'Parallax-scrolling sections built from your content.'
+  style: views_vvjp
+  project_url: 'https://www.drupal.org/project/vvjp'
+
+vvjr:
+  label: Reveal
+  purpose: 'Scroll-reveal animation for a list of items.'
+  style: views_vvjr
+  project_url: 'https://www.drupal.org/project/vvjr'
+
+vvjs:
+  label: Slideshow
+  purpose: 'An automatic slideshow — best for images or featured content.'
+  style: views_vvjs
+  project_url: 'https://www.drupal.org/project/vvjs'
+
+vvjt:
+  label: Tabs
+  purpose: 'Tabbed panels — best for grouping related content.'
+  style: views_vvjt
+  project_url: 'https://www.drupal.org/project/vvjt'

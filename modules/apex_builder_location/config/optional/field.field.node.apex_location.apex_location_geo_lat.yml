@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_location_geo_lat
+    - node.type.apex_location
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_location_geo_lat
+field_name: apex_location_geo_lat
+entity_type: node
+bundle: apex_location
+label: Latitude
+description: 'Decimal latitude (e.g. 37.7749). Range: -90 to 90.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: -90
+  max: 90
+  prefix: ''
+  suffix: ''
+field_type: decimal

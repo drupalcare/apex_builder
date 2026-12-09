@@ -1,0 +1,9 @@
+assist:
+  css:
+    component:
+      css/apex-builder-assist.css: {}
+  js:
+    js/apex-builder-assist.js: {}
+  dependencies:
+    - core/drupal.ajax
+    - core/drupal.announce

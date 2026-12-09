@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_audience
+    - node.type.apex_resource
+    - taxonomy.vocabulary.apex_tx_audience
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_audience
+field_name: apex_resource_audience
+entity_type: node
+bundle: apex_resource
+label: Audience
+description: 'Who this resource is for. Lets visitors filter the resource library by audience segment.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      apex_tx_audience: apex_tx_audience
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

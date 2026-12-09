@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_category
+    - node.type.apex_location
+    - taxonomy.vocabulary.apex_tx_category
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.apex_category
+field_name: apex_category
+entity_type: node
+bundle: apex_location
+label: Category
+description: 'The part of the site this location belongs to — campus, service area, chapter. Curated, hierarchical.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      apex_tx_category: apex_tx_category
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

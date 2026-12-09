@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * The family "more fields" section (F25, D2): fields the type template does not
+ * design, so a field a site builder adds in Manage fields always shows.
+ *
+ * The one source for every type; a type template includes it with
+ * `include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('title', ...)}, false)`.
+ * No visible heading; each field keeps the label setting the site builder
+ * chose. Prints nothing when the fields render empty.
+ *
+ * Variables:
+ * - fields: the node content render array, already reduced with |without().
+ */
+#}
+{% set more = fields|render %}
+{% if more|trim is not empty %}
+  <section class="apex-ct__more" aria-label="{{ 'More details'|t }}">
+    {{ more }}
+  </section>
+{% endif %}

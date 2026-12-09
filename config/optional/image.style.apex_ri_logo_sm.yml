@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_logo_sm
+label: 'APEX Logo SM 192x96'
+effects:
+  f2261c8a-3dba-582d-bc6f-a0d5dbc4d263:
+    uuid: f2261c8a-3dba-582d-bc6f-a0d5dbc4d263
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  c96b0970-9dbd-5285-b0d1-84f6dddaaaee:
+    uuid: c96b0970-9dbd-5285-b0d1-84f6dddaaaee
+    id: image_scale
+    weight: 2
+    data:
+      width: 192
+      height: 96
+      upscale: false

@@ -1,0 +1,101 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.compact
+    - field.field.node.apex_location.apex_body
+    - field.field.node.apex_location.apex_category
+    - field.field.node.apex_location.apex_featured_image
+    - field.field.node.apex_location.apex_location_accessibility
+    - field.field.node.apex_location.apex_location_address_city
+    - field.field.node.apex_location.apex_location_address_country
+    - field.field.node.apex_location.apex_location_address_postal
+    - field.field.node.apex_location.apex_location_address_region
+    - field.field.node.apex_location.apex_location_address_street
+    - field.field.node.apex_location.apex_location_email
+    - field.field.node.apex_location.apex_location_fax
+    - field.field.node.apex_location.apex_location_geo_lat
+    - field.field.node.apex_location.apex_location_geo_lon
+    - field.field.node.apex_location.apex_location_hours
+    - field.field.node.apex_location.apex_location_map_url
+    - field.field.node.apex_location.apex_location_parking
+    - field.field.node.apex_location.apex_location_phone
+    - field.field.node.apex_location.apex_location_website
+    - field.field.node.apex_location.apex_meta_description
+    - field.field.node.apex_location.apex_short_title
+    - field.field.node.apex_location.apex_social_image
+    - field.field.node.apex_location.apex_summary
+    - field.field.node.apex_location.apex_tags
+    - node.type.apex_location
+  module:
+    - apex_responsive_image
+    - text
+  enforced:
+    module:
+      - apex_builder_location
+id: node.apex_location.compact
+targetEntityType: node
+bundle: apex_location
+mode: compact
+content:
+  apex_short_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_location_address_city:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  apex_sections: true
+  apex_body: true
+  apex_category: true
+  apex_featured_image: true
+  apex_location_accessibility: true
+  apex_location_address_country: true
+  apex_location_address_postal: true
+  apex_location_address_region: true
+  apex_location_address_street: true
+  apex_location_email: true
+  apex_location_fax: true
+  apex_location_geo_lat: true
+  apex_location_geo_lon: true
+  apex_location_hours: true
+  apex_location_map_url: true
+  apex_location_parking: true
+  apex_location_phone: true
+  apex_location_website: true
+  apex_meta_description: true
+  apex_social_image: true
+  apex_summary: true
+  apex_tags: true
+  changed: true
+  created: true
+  default_langcode: true
+  langcode: true
+  links: true
+  menu_link: true
+  nid: true
+  path: true
+  promote: true
+  revision_default: true
+  revision_log: true
+  revision_timestamp: true
+  revision_translation_affected: true
+  revision_uid: true
+  status: true
+  sticky: true
+  title: true
+  type: true
+  uid: true
+  uuid: true
+  vid: true
+  apex_share: true

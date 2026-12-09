@@ -1,0 +1,40 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_case_study_client_logo
+    - node.type.apex_case_study
+  module:
+    - image
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_case_study_client_logo
+field_name: apex_case_study_client_logo
+entity_type: node
+bundle: apex_case_study
+label: 'Client logo'
+description: 'Upload the client''s logo as PNG or WebP with a transparent or white background; it is shown whole, never cropped.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  file_directory: 'apex/case_study/client_logo/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg webp avif'
+  max_filesize: '10 MB'
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+  handler: 'default:file'
+  handler_settings: {  }
+field_type: image

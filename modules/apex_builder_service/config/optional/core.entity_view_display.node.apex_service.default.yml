@@ -1,0 +1,191 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_service.apex_meta_description
+    - field.field.node.apex_service.apex_short_title
+    - field.field.node.apex_service.apex_body
+    - field.field.node.apex_service.apex_category
+    - field.field.node.apex_service.apex_featured_image
+    - field.field.node.apex_service.apex_published_date
+    - field.field.node.apex_service.apex_service_audience
+    - field.field.node.apex_service.apex_service_cta_label
+    - field.field.node.apex_service.apex_service_cta_url
+    - field.field.node.apex_service.apex_service_currency
+    - field.field.node.apex_service.apex_service_deliverables
+    - field.field.node.apex_service.apex_service_duration
+    - field.field.node.apex_service.apex_service_pricing_model
+    - field.field.node.apex_service.apex_service_provider
+    - field.field.node.apex_service.apex_service_starting_price
+    - field.field.node.apex_service.apex_service_type
+    - field.field.node.apex_service.apex_social_image
+    - field.field.node.apex_service.apex_summary
+    - field.field.node.apex_service.apex_tags
+    - field.field.node.apex_service.apex_sections
+    - node.type.apex_service
+    - apex_responsive_image.responsive_image_mode.apex_hero
+    - core.entity_view_mode.node.compact
+  module:
+    - entity_reference_revisions
+    - apex_responsive_image
+    - link
+    - options
+    - text
+  enforced:
+    module:
+      - apex_builder_service
+id: node.apex_service.default
+targetEntityType: node
+bundle: apex_service
+mode: default
+content:
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  apex_service_type:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  apex_summary:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_service_starting_price:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_service_currency:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_service_pricing_model:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  apex_service_duration:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  apex_service_audience:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  apex_service_cta_label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  apex_service_cta_url:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: true
+      url_plain: false
+      rel: '0'
+      target: ''
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_hero
+      image_link: ''
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  apex_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  apex_service_deliverables:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  apex_service_provider:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: compact
+      link: false
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  apex_category:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  apex_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  apex_share:
+    weight: 17
+    region: content
+  apex_sections:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 18
+    region: content
+hidden:
+  apex_meta_description: true
+  apex_published_date: true
+  apex_short_title: true
+  apex_social_image: true
+  created: true
+  links: true
+  uid: true

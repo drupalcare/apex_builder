@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_resource_format
+    - node.type.apex_resource
+  module:
+    - options
+  enforced:
+    module:
+      - apex_builder_resource
+id: node.apex_resource.apex_resource_format
+field_name: apex_resource_format
+entity_type: node
+bundle: apex_resource
+label: 'File format'
+description: 'File format hint — useful for filtering and badging in resource libraries.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder_resource
+name: 'APEX Audience'
+vid: apex_tx_audience
+description: 'Audience segments for downloadable resources — e.g., Beginners, Practitioners, Decision-makers, Developers, Designers, Executives. Curated, flat. Lets visitors filter the resource library by who the content is for.'
+weight: 5
+new_revision: false

@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Testimonial row (F13, F19): avatar | h3 + quote (2 lines) | meta (stars, name and company).
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__avatar">{{ content.apex_featured_image }}</div>
+  {% else %}
+    <div class="apex-ct__avatar"><div class="apex-ct-testimonial__noimage">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'person', path: apex_ct_icons.person}, false) }}</div></div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_testimonial_quote and not node.apex_testimonial_quote.isEmpty) %}
+      {% if apex_testimonial_excerpt %}
+        <blockquote class="apex-ct-testimonial__excerpt"><p>{{ apex_testimonial_excerpt }}</p></blockquote>
+      {% else %}
+        <blockquote class="apex-ct-testimonial__quote apex-ct__summary">{{ content.apex_testimonial_quote }}</blockquote>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% if (content.apex_testimonial_stars and not node.apex_testimonial_stars.isEmpty) or (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) %}
+    <div class="apex-ct__meta">
+      {% if (content.apex_testimonial_stars and not node.apex_testimonial_stars.isEmpty) %}
+        <div class="apex-ct__meta-item">{{ include('@apex_builder_testimonial/apex-ct-testimonial-rating.html.twig', {n: node.apex_testimonial_stars.value, icons: apex_ct_icons}, false) }}</div>
+      {% endif %}
+      {% if (content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty) %}
+        <div class="apex-ct__meta-item"><div class="apex-ct-testimonial__name">{{ content.apex_testimonial_author_name }}</div>{% if (content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty) %}<div class="apex-ct-testimonial__org">{{ content.apex_testimonial_company }}</div>{% endif %}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

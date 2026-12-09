@@ -1,0 +1,31 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_tags
+    - node.type.apex_case_study
+    - taxonomy.vocabulary.apex_tx_tags
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_tags
+field_name: apex_tags
+entity_type: node
+bundle: apex_case_study
+label: Tags
+description: 'Free-tagging keywords applied to this case study.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      apex_tx_tags: apex_tx_tags
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: true
+    auto_create_bundle: apex_tx_tags
+field_type: entity_reference

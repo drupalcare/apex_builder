@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: apex_ri_square_fallback
+label: 'APEX Square FALLBACK 720x720'
+effects:
+  25aaf24f-d88b-5cea-8f49-28df671cb1d8:
+    uuid: 25aaf24f-d88b-5cea-8f49-28df671cb1d8
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  428117b2-c7c9-59f4-be01-bf739ddc5226:
+    uuid: 428117b2-c7c9-59f4-be01-bf739ddc5226
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 720
+      height: 720
+      anchor: center-center

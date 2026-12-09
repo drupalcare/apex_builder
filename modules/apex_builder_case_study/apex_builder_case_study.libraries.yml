@@ -1,0 +1,8 @@
+# Type-only look of apex_case_study (split header, stats, facts rows, chapters, quote).
+# Unlayered like the family it builds on; attached by ApexBuilderCaseStudyCtHooks.
+ct:
+  css:
+    theme:
+      css/apex-builder-case-study.css: {}
+  dependencies:
+    - apex_builder/ct-family

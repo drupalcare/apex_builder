@@ -1,0 +1,171 @@
+{#
+/**
+ * @file
+ * Location full page (v2, F4, F21, F22, F25): a "place" page.
+ *
+ * No h1 (the page-title block owns it). Order: lede, head { photo, visit card
+ * set into it from 60rem }, then { hours rail (first in source, so it follows
+ * the visit card on a phone) | main: body, Getting in, events here, more
+ * fields, foot (Topics, Share) }. Every block prints only when its field has a
+ * value. The parent partials own the shared parts; do not copy them here.
+ *
+ * cspell:ignore hourstext
+ *
+ * A node with page sections prints only its sections, through the family
+ * partial apex-ct-sections.html.twig; everything below is for a node without.
+ */
+#}
+{% if content.apex_sections and not node.apex_sections.isEmpty %}
+{# twig-hygiene: context-needed — the partial prints the node's own variables. #}
+{{ include('@apex_builder/apex-ct-sections.html.twig') }}
+{% else %}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'apex-ct-location',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set loc = apex_ct_location %}
+{% set has_summary = content.apex_summary and not node.apex_summary.isEmpty %}
+{% set has_image = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_street = content.apex_location_address_street and not node.apex_location_address_street.isEmpty %}
+{% set has_city = content.apex_location_address_city and not node.apex_location_address_city.isEmpty %}
+{% set has_region = content.apex_location_address_region and not node.apex_location_address_region.isEmpty %}
+{% set has_postal = content.apex_location_address_postal and not node.apex_location_address_postal.isEmpty %}
+{% set has_address = has_street or has_city or has_region or has_postal or loc.country %}
+{% set has_geo = content.apex_location_geo_lat and not node.apex_location_geo_lat.isEmpty and content.apex_location_geo_lon and not node.apex_location_geo_lon.isEmpty %}
+{% set has_phone = loc.phone is not empty %}
+{% set has_email = content.apex_location_email and not node.apex_location_email.isEmpty %}
+{% set has_website = content.apex_location_website and not node.apex_location_website.isEmpty %}
+{% set has_fax = content.apex_location_fax and not node.apex_location_fax.isEmpty %}
+{% set has_facts = has_phone or has_email or has_website or has_fax %}
+{% set has_directions = loc.directions is not empty %}
+{% set has_card = has_address or has_geo or has_directions or has_facts %}
+{% set has_hours = content.apex_location_hours and not node.apex_location_hours.isEmpty %}
+{% set has_body = content.apex_body and not node.apex_body.isEmpty %}
+{% set has_parking = content.apex_location_parking and not node.apex_location_parking.isEmpty %}
+{% set has_access = has_parking or (content.apex_location_accessibility and not node.apex_location_accessibility.isEmpty) %}
+{% set has_events = loc.events is not empty %}
+{# Address and coordinate parts as plain text (the field wrappers are blocks), so the
+   lines join with no stray space before a comma and the coordinates stay on one line (F11, T-loc1). #}
+{% set street_text %}{{ content.apex_location_address_street }}{% endset %}
+{% set city_text %}{{ content.apex_location_address_city }}{% endset %}
+{% set region_text %}{{ content.apex_location_address_region }}{% endset %}
+{% set postal_text %}{{ content.apex_location_address_postal }}{% endset %}
+{% set lat_text %}{{ content.apex_location_geo_lat }}{% endset %}
+{% set lon_text %}{{ content.apex_location_geo_lon }}{% endset %}
+{% set place_line = [city_text|striptags|trim, region_text|striptags|trim]|filter(v => v is not empty)|join(', ') %}
+{% set place_line = [place_line, postal_text|striptags|trim]|filter(v => v is not empty)|join(' ') %}
+{% set topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: content.apex_category, tags: content.apex_tags}, false) }}{% endset %}
+{% set share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+{% set more %}{{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_summary', 'apex_featured_image', 'apex_location_address_street', 'apex_location_address_city', 'apex_location_address_region', 'apex_location_address_postal', 'apex_location_address_country', 'apex_location_geo_lat', 'apex_location_geo_lon', 'apex_location_map_url', 'apex_location_phone', 'apex_location_email', 'apex_location_website', 'apex_location_fax', 'apex_location_hours', 'apex_body', 'apex_location_parking', 'apex_location_accessibility', 'apex_category', 'apex_tags', 'apex_share', 'links')}, false) }}{% endset %}
+{% set has_topics = topics|trim is not empty %}
+{% set has_share = share|trim is not empty %}
+{% set has_more = more|trim is not empty %}
+{% set has_main = has_body or has_access or has_events or has_more or has_topics or has_share %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if has_summary %}
+    <div class="apex-ct__lede">{{ content.apex_summary }}</div>
+  {% endif %}
+  {% if has_image or has_card %}
+    <div class="apex-ct-location__head">
+      {% if has_image %}
+        <figure class="apex-ct__media">{{ content.apex_featured_image }}</figure>
+      {% endif %}
+      {% if has_card %}
+        <aside class="apex-ct__aside" aria-labelledby="apex-ct-location-visit-{{ node.id }}">
+          <h2 id="apex-ct-location-visit-{{ node.id }}">{{ 'Visit'|t }}</h2>
+          {% if has_address or has_geo %}
+            <div class="apex-ct-location__where">
+              {{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}
+              <div>
+                {% if has_address %}
+                  <address class="apex-ct-location__address">
+                    {% if has_street %}{{ street_text|striptags|trim|raw }}<br>{% endif %}
+                    {% if place_line is not empty %}{{ place_line|raw }}{% endif %}
+                    {% if loc.country %}<span class="apex-ct-location__country">{{ loc.country }}</span>{% endif %}
+                  </address>
+                {% endif %}
+                {% if has_geo %}
+                  <p class="apex-ct-location__geo"><span class="visually-hidden">{{ 'Coordinates:'|t }} </span>{{ lat_text|striptags|trim|raw }}, {{ lon_text|striptags|trim|raw }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+          {% if has_directions %}
+            {% set directions_text %}{{ loc.directions.label }}{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'arrow_forward', path: apex_ct_icons.arrow_forward}, false) }}{% endset %}
+            <div class="apex-ct__actions">{{ link(directions_text, loc.directions.url, {class: ['button']}) }}</div>
+          {% endif %}
+          {% if has_facts %}
+            <dl class="apex-ct__facts">
+              {% if has_phone %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'call', path: apex_ct_icons.call}, false) }}{{ 'Phone'|t }}</dt><dd>{{ loc.phone }}</dd></div>
+              {% endif %}
+              {% if has_email %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'mail', path: apex_ct_icons.mail}, false) }}{{ 'Email'|t }}</dt><dd>{{ content.apex_location_email }}</dd></div>
+              {% endif %}
+              {% if has_website %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'link', path: apex_ct_icons.link}, false) }}{{ 'Website'|t }}</dt><dd>{{ content.apex_location_website }}</dd></div>
+              {% endif %}
+              {% if has_fax %}
+                <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'fax', path: apex_ct_icons.fax}, false) }}{{ 'Fax'|t }}</dt><dd>{{ content.apex_location_fax }}</dd></div>
+              {% endif %}
+            </dl>
+          {% endif %}
+        </aside>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if has_hours or has_main %}
+    <div class="apex-ct__layout">
+      {% if has_hours %}
+        <div class="apex-ct__rail">
+          <section class="apex-ct-location__hours" aria-labelledby="apex-ct-location-hours-{{ node.id }}">
+            <h2 id="apex-ct-location-hours-{{ node.id }}">{{ 'Hours'|t }}</h2>
+            <div class="apex-ct-location__hourstext">{{ content.apex_location_hours }}</div>
+          </section>
+        </div>
+      {% endif %}
+      {% if has_main %}
+        <div class="apex-ct__main">
+          {% if has_body %}
+            <p class="apex-ct__eyebrow">{{ 'About this location'|t }}</p>
+            <div class="apex-ct__prose">{{ content.apex_body }}</div>
+          {% endif %}
+          {% if has_access %}
+            <section class="apex-ct-location__access" aria-labelledby="apex-ct-location-access-{{ node.id }}">
+              <h2 id="apex-ct-location-access-{{ node.id }}">{{ 'Getting in'|t }}</h2>
+              <dl>
+                {% if has_parking %}
+                  <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'local_parking', path: apex_ct_icons.local_parking}, false) }}{{ 'Parking'|t }}</dt><dd>{{ content.apex_location_parking }}</dd></div>
+                {% endif %}
+                {% if content.apex_location_accessibility and not node.apex_location_accessibility.isEmpty %}
+                  <div><dt>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'accessibility_new', path: apex_ct_icons.accessibility_new}, false) }}{{ 'Accessibility'|t }}</dt><dd>{{ content.apex_location_accessibility }}</dd></div>
+                {% endif %}
+              </dl>
+            </section>
+          {% endif %}
+          {% if has_events %}
+            <section class="apex-ct-location__events" aria-labelledby="apex-ct-location-events-{{ node.id }}">
+              <h2 id="apex-ct-location-events-{{ node.id }}">{{ 'Upcoming events here'|t }}</h2>
+              {{ loc.events }}
+            </section>
+          {% endif %}
+          {{ more }}
+          {% if has_topics or has_share %}
+            <footer class="apex-ct__foot">
+              {% if has_topics %}<div>{{ topics }}</div>{% endif %}
+              {% if has_share %}<div>{{ share }}</div>{% endif %}
+            </footer>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>
+{% endif %}

@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * FAQ row (F13, no date column): h3 + answer | first tag as plain muted text.
+ * The answer is the plain-text summary (180 characters) from ApexBuilderFaqCtHooks.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes).addClass('apex-ct--no-date') }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if apex_ct_faq_summary %}
+      <div class="apex-ct__summary">{{ apex_ct_faq_summary }}</div>
+    {% endif %}
+  </div>
+  {% if (content.apex_tags and not node.apex_tags.isEmpty) %}
+    <div class="apex-ct__meta">
+      <span class="apex-ct__meta-item">{{ content.apex_tags[0] }}</span>
+    </div>
+  {% endif %}
+</article>

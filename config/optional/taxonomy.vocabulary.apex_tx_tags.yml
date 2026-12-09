@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - apex_builder
+name: 'APEX Tags'
+vid: apex_tx_tags
+description: 'Free tagging vocabulary used across all APEX content types. Editors add tags as they go; no curated hierarchy.'
+weight: 0
+new_revision: false

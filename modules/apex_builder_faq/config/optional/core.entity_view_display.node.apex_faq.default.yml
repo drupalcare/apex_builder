@@ -1,0 +1,71 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.apex_faq.apex_faq_answer
+    - field.field.node.apex_faq.apex_faq_question
+    - field.field.node.apex_faq.apex_featured_image
+    - field.field.node.apex_faq.apex_meta_description
+    - field.field.node.apex_faq.apex_short_title
+    - field.field.node.apex_faq.apex_social_image
+    - field.field.node.apex_faq.apex_tags
+    - apex_responsive_image.responsive_image_mode.apex_card
+    - node.type.apex_faq
+  module:
+    - apex_responsive_image
+    - text
+    - user
+  enforced:
+    module:
+      - apex_builder_faq
+id: node.apex_faq.default
+targetEntityType: node
+bundle: apex_faq
+mode: default
+content:
+  apex_faq_question:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  apex_faq_answer:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  apex_featured_image:
+    type: apex_responsive_image
+    label: hidden
+    settings:
+      apex_responsive_image_mode: apex_card
+      image_link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  apex_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  apex_share:
+    weight: 5
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  apex_meta_description: true
+  apex_short_title: true
+  apex_social_image: true
+  created: true
+  title: true
+  uid: true

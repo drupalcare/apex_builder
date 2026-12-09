@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_event_price
+    - node.type.apex_event
+  enforced:
+    module:
+      - apex_builder_event
+id: node.apex_event.apex_event_price
+field_name: apex_event_price
+entity_type: node
+bundle: apex_event
+label: Price
+description: 'Free-form price (e.g. "Free", "50", "Pay what you wish", "From 25"). Pair with currency for Schema.org Offer.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

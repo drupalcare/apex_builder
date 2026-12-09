@@ -1,0 +1,35 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.apex_faq
+    - views.view.apex_vl_faq_index
+  module:
+    - node
+    - views
+  theme:
+    - apex_theme
+  enforced:
+    module:
+      - apex_builder_faq
+id: apex_theme_apex_vl_faq_index_more
+theme: apex_theme
+region: content_below
+weight: 0
+provider: null
+plugin: 'views_block:apex_vl_faq_index-block_more'
+settings:
+  id: 'views_block:apex_vl_faq_index-block_more'
+  label: ''
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  entity_bundle:node:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      apex_faq: apex_faq

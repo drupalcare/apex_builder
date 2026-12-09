@@ -1,0 +1,9 @@
+name: 'APEX Builder — Service'
+type: module
+description: 'Service content type (apex_service) for APEX Builder. Consulting, training, hosting, design, development, support — anything an organization sells or offers. Pricing model, deliverables, target audience, and CTA; Schema.org Service markup through Schema Metatag.'
+package: 'APEX Builder'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - drupal:link
+  - paragraphs:paragraphs
+  - apex_builder:apex_builder

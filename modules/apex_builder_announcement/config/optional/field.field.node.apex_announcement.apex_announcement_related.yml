@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_announcement_related
+    - node.type.apex_announcement
+    - node.type.apex_article
+  enforced:
+    module:
+      - apex_builder_announcement
+id: node.apex_announcement.apex_announcement_related
+field_name: apex_announcement_related
+entity_type: node
+bundle: apex_announcement
+label: 'Related article'
+description: 'Link to evergreen article coverage. Shown as "Read the full article" in full view.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_article: apex_article
+    sort:
+      field: created
+      direction: DESC
+    auto_create: false
+field_type: entity_reference

@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.apex_author
+    - node.type.apex_case_study
+    - node.type.apex_person
+  enforced:
+    module:
+      - apex_builder_case_study
+id: node.apex_case_study.apex_author
+field_name: apex_author
+entity_type: node
+bundle: apex_case_study
+label: Author
+description: 'Person who wrote the case study. References apex_person content.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      apex_person: apex_person
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

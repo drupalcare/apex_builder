@@ -1,0 +1,161 @@
+# Compose bundle blueprint — the "meaning" layer over the auto-derived structure.
+#
+# Keyed by paragraph bundle machine name. Every key is optional:
+#   description: one line the AI reads to compose the bundle well.
+#   category:    a grouping label (content / layout / media).
+#   expose:      set false to hide a bundle from Compose (default: true).
+#   placement:   'top' (a top-level section) or 'child' (only inside its parent
+#                container). Defaults to 'child' for *_section bundles, else 'top'.
+#   hint:        a short composition tip for the AI.
+#   children:    for a FREE container (its field config allows any child), the
+#                bundles it should hold. Fixed containers derive children from
+#                their field config, so they omit this.
+#
+# Do NOT list fields here — the field structure is read from the bundle config
+# so it never drifts. A bundle with no entry still works (its label is used).
+
+# --- Leaf content sections -------------------------------------------------
+
+hero_bundle:
+  description: 'A full-width intro banner — a headline, short body, and a background image.'
+  category: content
+  hint: 'Open the page with this. Keep the headline short and punchy.'
+
+simple_bundle:
+  description: 'A simple text block — a heading, a body, and an optional link.'
+  category: content
+
+icon_bundle:
+  description: 'An icon paired with a short heading and body — good for a feature or benefit.'
+  category: content
+
+image_bundle:
+  description: 'A single image with an optional heading and link.'
+  category: media
+
+image_narrow_bundle:
+  description: 'A narrow, centered image with an optional heading and link.'
+  category: media
+
+image_wide_bundle:
+  description: 'A wide, full-bleed image with an optional heading and link.'
+  category: media
+
+# --- Free containers (hold general content sections) -----------------------
+
+grid_bundle:
+  description: 'A responsive grid of content blocks.'
+  category: layout
+  hint: 'Fill with 3-6 simple, icon, or image blocks.'
+  children:
+    - simple_bundle
+    - icon_bundle
+    - image_bundle
+
+carousel_bundle:
+  description: 'A sliding carousel of slides.'
+  category: layout
+  hint: 'Best with 3-5 image or hero slides.'
+  children:
+    - image_bundle
+    - image_wide_bundle
+    - hero_bundle
+    - simple_bundle
+
+modal_bundle:
+  description: 'A button that opens a dialog with body and footer content.'
+  category: content
+  children:
+    - simple_bundle
+    - image_bundle
+    - icon_bundle
+
+alert_bundle:
+  description: 'A highlighted notice or callout.'
+  category: content
+  hint: 'Keep it to one short message.'
+  children:
+    - simple_bundle
+    - icon_bundle
+
+# --- Fixed containers (children come from their field config) ---------------
+
+card_two_columns_bundle:
+  description: 'Two side-by-side cards, each a text or image card.'
+  category: layout
+
+card_three_columns_bundle:
+  description: 'Three side-by-side cards, each a text or image card.'
+  category: layout
+  hint: 'Ideal for a three-feature or three-plan row.'
+
+image_grid_bundle:
+  description: 'A grid of image tiles.'
+  category: media
+
+parallax_bundle:
+  description: 'Parallax-scrolling sections with background images.'
+  category: media
+
+link_bundle:
+  description: 'A titled group of links.'
+  category: content
+
+# --- Child-only sections (only inside their parent container) ---------------
+
+card_text_section_bundle:
+  description: 'A text card — a heading, a body, and an optional link.'
+  category: content
+  placement: child
+
+card_image_section_bundle:
+  description: 'An image card — an image with a heading and an optional link.'
+  category: media
+  placement: child
+
+image_grid_section_bundle:
+  description: 'One image tile within an image grid.'
+  category: media
+  placement: child
+
+parallax_section_bundle:
+  description: 'One parallax panel — a background image with overlay text.'
+  category: media
+  placement: child
+
+link_section_bundle:
+  description: 'One link within a link group.'
+  category: content
+  placement: child
+
+# --- Reference sections (the editor selects the referenced entity) ----------
+
+block_bundle:
+  description: 'Embeds a block. The editor selects which block.'
+  category: content
+  hint: 'You write the title; the editor picks the block.'
+
+block_content_bundle:
+  description: 'Embeds a reusable custom block. The editor selects which one.'
+  category: content
+  hint: 'You write the title; the editor picks the block.'
+
+contact_form_bundle:
+  description: 'Embeds a contact form. The editor selects which form.'
+  category: content
+  hint: 'You write the title; the editor picks the form.'
+
+node_reference_bundle:
+  description: 'References other content to display. The editor selects it.'
+  category: content
+  hint: 'You write the title; the editor picks the content.'
+
+views_bundle:
+  description: 'Embeds a view (a dynamic list). The editor selects it.'
+  category: content
+  hint: 'You write the title; the editor picks the view.'
+
+webform_bundle:
+  description: 'Embeds a webform. The editor selects which form.'
+  category: content
+  hint: 'You write the title; the editor picks the form.'

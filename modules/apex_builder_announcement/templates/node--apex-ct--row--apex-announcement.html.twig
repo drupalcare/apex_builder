@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Announcement row: date | headline, summary | type, expiry (FAMILY F13).
+ *
+ * @see \Drupal\apex_builder_announcement\Hook\ApexBuilderAnnouncementCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+    not (content.apex_published_date and not node.apex_published_date.isEmpty) ? 'apex-ct--no-date',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+    <div class="apex-ct__date">{{ content.apex_published_date }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if priority_high %}
+      <div class="apex-ct__meta">
+        <span class="apex-ct__meta-item apex-ct-announcement__flag">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'warning', path: apex_ct_icons.warning}, false) }}{{ 'High priority'|t }}</span>
+      </div>
+    {% endif %}
+  </div>
+  {% if (content.apex_announcement_type and not node.apex_announcement_type.isEmpty) or (content.apex_announcement_expires and not node.apex_announcement_expires.isEmpty) %}
+    <div class="apex-ct__meta">
+      {% if (content.apex_announcement_type and not node.apex_announcement_type.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ content.apex_announcement_type }}</span>
+      {% endif %}
+      {% if (content.apex_announcement_expires and not node.apex_announcement_expires.isEmpty) %}
+        <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ 'Expires on'|t }}&nbsp;{{ content.apex_announcement_expires }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

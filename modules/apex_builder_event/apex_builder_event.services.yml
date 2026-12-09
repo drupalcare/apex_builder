@@ -1,0 +1,19 @@
+services:
+
+  # OOP hook class — FQCN service id so the ClassResolver can autowire it.
+  Drupal\apex_builder_event\Hook\ApexBuilderEventHooks:
+    class: Drupal\apex_builder_event\Hook\ApexBuilderEventHooks
+    arguments:
+      - '@entity_field.manager'
+
+  # The date tile's parts (day, month, spoken label).
+  Drupal\apex_builder_event\Helper\EventTileBuilder:
+    class: Drupal\apex_builder_event\Helper\EventTileBuilder
+    arguments:
+      - '@date.formatter'
+
+  Drupal\apex_builder_event\Hook\ApexBuilderEventCtHooks:
+    class: Drupal\apex_builder_event\Hook\ApexBuilderEventCtHooks
+    arguments:
+      - '@Drupal\apex_builder_event\Helper\EventTileBuilder'
+      - '@module_handler'

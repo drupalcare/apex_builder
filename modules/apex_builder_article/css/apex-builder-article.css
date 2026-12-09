@@ -1,0 +1,232 @@
+/**
+ * @file
+ * The article's parts of the content-type look (FAMILY F1-F25).
+ *
+ * Sits on top of apex_builder/ct-family, scoped to the article bundle. Full page:
+ * lede, byline bar, hero, a sticky rail (Share, Topics) beside a 68ch prose
+ * column, then the family "more fields" section (article-display.md sections 2-3).
+ *
+ * Unlayered on purpose, like css/apex-ct-family.css: paragraphs_bundles and APEX
+ * integration CSS are unlayered, so a layered rule here would lose to them.
+ * No colour literals: region variables, tokens and the family's mixes only.
+ */
+
+.apex-article-full .apex-ct__eyebrow,
+.apex-article-card .apex-ct__eyebrow,
+.apex-article-row .apex-ct__eyebrow {
+  margin: 0;
+}
+
+/* The page when no second sidebar is placed (spec 2c): breadcrumb, page title
+   and the article share one centred measure (rail + gap + prose). The class is
+   set by ApexBuilderArticleCtHooks::preprocessHtml(). */
+.apex-article-page {
+  --apex-ct-article-measure: calc(12.5rem + var(--apex-space-l, 2rem) + 68ch);
+}
+
+.apex-article-page :is(.apex-breadcrumb, .apex-title, .apex-ct-article) {
+  max-inline-size: var(--apex-ct-article-measure);
+  margin-inline: auto;
+}
+
+/* Full page: header band. */
+.apex-article-full {
+  gap: 0;
+}
+
+.apex-article-full .apex-ct__lede {
+  margin: 0 0 var(--apex-space-m, 1.5rem);
+  line-height: var(--apex-leading-snug, 1.35);
+  text-wrap: pretty;
+}
+
+.apex-article-full .apex-ct__lede :is(div, p) {
+  display: contents;
+}
+
+.apex-article-full .apex-ct__meta a,
+.apex-article-card .apex-ct__meta a,
+.apex-article-row .apex-ct__meta a,
+.apex-article-compact .apex-ct__meta a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.apex-article-full .apex-ct__meta a:hover,
+.apex-article-card .apex-ct__meta a:hover,
+.apex-article-row .apex-ct__meta a:hover,
+.apex-article-compact .apex-ct__meta a:hover {
+  color: var(--r-link-hover);
+}
+
+/* Hero: inside the content column, rounded, never full bleed. */
+.apex-article-full .apex-ct__hero {
+  margin: var(--apex-space-l, 2rem) 0 0;
+}
+
+.apex-article-full .apex-ct__media img {
+  border-radius: var(--apex-radius-lg, 0.5rem);
+}
+
+/* Body: prose first, then the rail as a ruled strip, until the node is wide
+   enough to put the rail beside the prose. */
+.apex-article-full .apex-ct-article__body {
+  display: grid;
+  gap: var(--apex-space-l, 2rem);
+  margin-block-start: var(--apex-space-xl, 3rem);
+}
+
+.apex-article-full .apex-ct-article__rail {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apex-space-m, 1.5rem) var(--apex-space-xl, 3rem);
+  padding-block-start: var(--apex-space-m, 1.5rem);
+  border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+}
+
+.apex-article-full .apex-ct-article__rail-part {
+  display: grid;
+  gap: var(--apex-space-2xs, 0.5rem);
+  align-content: start;
+}
+
+.apex-article-full .apex-ct-article__rail-part .apex-ct__eyebrow {
+  margin: 0;
+}
+
+.apex-article-full .apex-ct-article__main {
+  order: 1;
+  min-inline-size: 0;
+}
+
+@container apex-ct (width >= 46rem) {
+  .apex-article-full .apex-ct-article__body {
+    /* 12.5rem holds the five share links (2rem icon + the bar's 4px padding
+       each side = 2.5rem) on ONE line (owner, 2026-10-21: the 3 + 2 wrap
+       looked broken). */
+    grid-template-columns: 12.5rem minmax(0, 68ch);
+    column-gap: var(--apex-space-l, 2rem);
+  }
+
+  .apex-article-full .apex-ct-article__rail {
+    position: sticky;
+    inset-block-start: var(--apex-space-l, 2rem);
+    order: 0;
+    display: grid;
+    gap: var(--apex-space-l, 2rem);
+    align-content: start;
+    align-self: start;
+    padding: 0;
+    border: 0;
+  }
+
+  .apex-article-full.apex-ct--no-rail .apex-ct-article__body {
+    grid-template-columns: minmax(0, 68ch);
+  }
+}
+
+/* Body typography (spec section 3). */
+.apex-article-full .apex-ct__prose > * {
+  margin-block: 0;
+}
+
+.apex-article-full .apex-ct__prose > * + * {
+  margin-block-start: var(--apex-space-s, 1rem);
+}
+
+.apex-article-full .apex-ct__prose h2 {
+  margin-block-start: var(--apex-space-xl, 3rem);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-2xl, 2rem);
+  line-height: var(--apex-leading-tight, 1.2);
+  letter-spacing: var(--apex-tracking-tight, -0.01em);
+  color: var(--r-heading);
+  text-wrap: balance;
+}
+
+.apex-article-full .apex-ct__prose h3 {
+  margin-block-start: var(--apex-space-l, 2rem);
+  font-family: var(--apex-font-heading);
+  font-size: var(--apex-text-xl, 1.5625rem);
+  font-weight: var(--apex-font-semibold, 600);
+  line-height: var(--apex-leading-snug, 1.35);
+  color: var(--r-heading);
+}
+
+.apex-article-full .apex-ct__prose :is(h2, h3) + * {
+  margin-block-start: var(--apex-space-xs, 0.75rem);
+}
+
+.apex-article-full .apex-ct__prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.apex-article-full .apex-ct__prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.apex-article-full .apex-ct__prose strong {
+  font-weight: var(--apex-font-bold, 700);
+}
+
+/* Row: eyebrow, headline and summary stack in the middle column. */
+.apex-article-row .apex-ct__body {
+  display: grid;
+  gap: var(--apex-space-3xs, 0.25rem);
+}
+
+/* PATCH 002: the four required accessibility queries for this type. */
+@media (prefers-reduced-motion: reduce) {
+  .apex-article-full,
+  .apex-article-card,
+  .apex-article-row,
+  .apex-article-compact,
+  .apex-article-full *,
+  .apex-article-card *,
+  .apex-article-row *,
+  .apex-article-compact *,
+  .apex-article-full *::before,
+  .apex-article-card *::before,
+  .apex-article-row *::before,
+  .apex-article-compact *::before,
+  .apex-article-full *::after,
+  .apex-article-card *::after,
+  .apex-article-row *::after,
+  .apex-article-compact *::after {
+    animation: none;
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apex-article-full :is(.apex-ct__meta, .apex-ct__eyebrow),
+  .apex-article-card :is(.apex-ct__meta, .apex-ct__eyebrow),
+  .apex-article-row :is(.apex-ct__meta, .apex-ct__eyebrow) {
+    color: CanvasText;
+  }
+}
+
+@media (forced-colors: active) {
+  .apex-article-full .apex-icon,
+  .apex-article-card .apex-icon,
+  .apex-article-row .apex-icon,
+  .apex-article-compact .apex-icon {
+    fill: CanvasText;
+  }
+
+}
+
+@media print {
+  .apex-article-full .apex-ct-article__rail {
+    position: static;
+  }
+
+  .apex-article-full .apex-ct__media img,
+  .apex-article-card .apex-ct__media img {
+    break-inside: avoid;
+  }
+}

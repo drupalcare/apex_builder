@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Article card: image, then eyebrow, headline, summary, date and reading time.
+ *
+ * ONE link: the h3 from field--apex-listing-heading is the whole-card target.
+ * The category is an unlinked eyebrow and the image is not linked (FAMILY F8).
+ *
+ * @see \Drupal\apex_builder_article\Hook\ApexBuilderArticleCtHooks
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  {% if (content.apex_featured_image and not node.apex_featured_image.isEmpty) %}
+    <div class="apex-ct__media">{{ content.apex_featured_image }}</div>
+  {% endif %}
+  <div class="apex-ct__body">
+    {% if (content.apex_category and not node.apex_category.isEmpty) %}
+      <div class="apex-ct__eyebrow">{{ content.apex_category }}</div>
+    {% endif %}
+    {{ label }}
+    {% if (content.apex_summary and not node.apex_summary.isEmpty) %}
+      <div class="apex-ct__summary">{{ content.apex_summary }}</div>
+    {% endif %}
+    {% if (content.apex_published_date and not node.apex_published_date.isEmpty) or (content.apex_article_reading_time and not node.apex_article_reading_time.isEmpty) %}
+      <div class="apex-ct__meta">
+        {% if (content.apex_published_date and not node.apex_published_date.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}{{ content.apex_published_date }}</span>
+        {% endif %}
+        {% if (content.apex_article_reading_time and not node.apex_article_reading_time.isEmpty) %}
+          <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'schedule', path: apex_ct_icons.schedule}, false) }}{{ content.apex_article_reading_time }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

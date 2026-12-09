@@ -1,0 +1,5 @@
+services:
+
+  # OOP hook class: family template registration, suggestion and library.
+  Drupal\apex_builder_page\Hook\ApexBuilderPageCtHooks:
+    class: Drupal\apex_builder_page\Hook\ApexBuilderPageCtHooks

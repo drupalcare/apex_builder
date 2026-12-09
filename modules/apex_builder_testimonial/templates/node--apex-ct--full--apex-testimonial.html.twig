@@ -1,0 +1,95 @@
+{#
+/**
+ * @file
+ * Testimonial full page (F4, F19): a quote spread. No h1 here, the page-title
+ * block owns it.
+ *
+ * Order: verdict line (rating, date, subject), one figure (figcaption with the
+ * voice first in the source, then the quote), the family "more fields" area,
+ * then the foot (Topics, Share). The company name is the link when a company
+ * address exists.
+ *
+ * Variables:
+ * - apex_testimonial_company_href: set by ApexBuilderTestimonialCtHooks.
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'apex-ct',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+{% set has_stars = content.apex_testimonial_stars and not node.apex_testimonial_stars.isEmpty %}
+{% set has_date = content.apex_testimonial_date and not node.apex_testimonial_date.isEmpty %}
+{% set has_subject = content.apex_testimonial_subject and not node.apex_testimonial_subject.isEmpty %}
+{% set has_photo = content.apex_featured_image and not node.apex_featured_image.isEmpty %}
+{% set has_name = content.apex_testimonial_author_name and not node.apex_testimonial_author_name.isEmpty %}
+{% set has_role = content.apex_testimonial_author_role and not node.apex_testimonial_author_role.isEmpty %}
+{% set has_company = content.apex_testimonial_company and not node.apex_testimonial_company.isEmpty %}
+{% set has_url = content.apex_testimonial_company_url and not node.apex_testimonial_company_url.isEmpty %}
+{% set has_quote = content.apex_testimonial_quote and not node.apex_testimonial_quote.isEmpty %}
+{% set topics %}{{ include('@apex_builder/apex-ct-topics.html.twig', {category: null, tags: content.apex_tags}, false) }}{% endset %}
+{% set share %}{{ include('@apex_builder/apex-ct-share.html.twig', {share: content.apex_share}, false) }}{% endset %}
+<article{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}{{ title_suffix }}{{ metadata }}
+  <div class="apex-ct-testimonial">
+    {% if has_stars or has_date or has_subject %}
+      <ul class="apex-ct__meta">
+        {% if has_stars %}
+          <li>{{ include('@apex_builder_testimonial/apex-ct-testimonial-rating.html.twig', {n: node.apex_testimonial_stars.value, icons: apex_ct_icons, show_value: true}, false) }}</li>
+        {% endif %}
+        {% if has_date %}
+          <li>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'calendar_month', path: apex_ct_icons.calendar_month}, false) }}<span class="visually-hidden">{{ 'Date'|t }} </span>{{ content.apex_testimonial_date }}</li>
+        {% endif %}
+        {% if has_subject %}
+          <li><span class="visually-hidden">{{ 'Subject'|t }}: </span>{{ content.apex_testimonial_subject }}</li>
+        {% endif %}
+      </ul>
+    {% endif %}
+    {% if has_photo or has_name or has_role or has_company or has_url or has_quote %}
+      <figure class="apex-ct-testimonial__figure">
+        {% if has_photo or has_name or has_role or has_company or has_url %}
+          <figcaption>
+            <div class="apex-ct-testimonial__by">
+              {% if has_photo %}
+                <div class="apex-ct__avatar">{{ content.apex_featured_image }}</div>
+              {% endif %}
+              {% if has_name %}
+                <p class="apex-ct-testimonial__name">{{ node.apex_testimonial_author_name.value }}</p>
+              {% endif %}
+              {% if has_role %}
+                <p class="apex-ct-testimonial__role">{{ node.apex_testimonial_author_role.value }}</p>
+              {% endif %}
+              {% if has_company and has_url and apex_testimonial_company_href %}
+                <p class="apex-ct-testimonial__org"><a href="{{ apex_testimonial_company_href }}" rel="noopener" target="_blank">{{ node.apex_testimonial_company.value }}<span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'open_in_new', path: apex_ct_icons.open_in_new}, false) }}</a></p>
+              {% elseif has_url %}
+                <p class="apex-ct-testimonial__org">{{ content.apex_testimonial_company_url }}</p>
+              {% elseif has_company %}
+                <p class="apex-ct-testimonial__org">{{ node.apex_testimonial_company.value }}</p>
+              {% endif %}
+            </div>
+          </figcaption>
+        {% endif %}
+        {% if has_quote %}
+          <blockquote class="apex-ct-testimonial__quote apex-ct__prose">{{ content.apex_testimonial_quote }}</blockquote>
+        {% endif %}
+      </figure>
+    {% endif %}
+    <div class="apex-ct-testimonial__end">
+      {{ include('@apex_builder/apex-ct-more.html.twig', {fields: content|without('apex_testimonial_stars', 'apex_testimonial_date', 'apex_testimonial_subject', 'apex_featured_image', 'apex_testimonial_author_name', 'apex_testimonial_author_role', 'apex_testimonial_company', 'apex_testimonial_company_url', 'apex_testimonial_quote', 'apex_tags', 'apex_share', 'links')}, false) }}
+      {% if topics|trim is not empty or share|trim is not empty %}
+        <footer class="apex-ct__foot" aria-label="{{ 'Topics and share'|t }}">
+          {% if topics|trim is not empty %}
+            <div class="apex-ct__foot-part">{{ topics }}</div>
+          {% endif %}
+          {% if share|trim is not empty %}
+            <div class="apex-ct__foot-part">{{ share }}</div>
+          {% endif %}
+        </footer>
+      {% endif %}
+    </div>
+  </div>
+</article>
