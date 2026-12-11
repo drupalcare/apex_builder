@@ -26,13 +26,14 @@
   ],
   "require": {
     "php": ">=8.3",
-    "drupal/core": "^11.3 || ^12",
+    "drupal/core": "^11.3",
     "drupal/apex": "^1.0",
     "drupal/field_group": "^3.6 || ^4.0",
     "drupal/paragraphs": "^1.18"
   },
   "require-dev": {
-    "drupal/ai": "^1.4"
+    "drupal/ai": "^1.4",
+    "drupal/token": "^1.15"
   },
   "suggest": {
     "drupal/apex_theme": "Recommended companion theme supplying the design tokens, regions, and components APEX Builder is designed around.",

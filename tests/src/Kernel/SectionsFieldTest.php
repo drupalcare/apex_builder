@@ -131,7 +131,7 @@ final class SectionsFieldTest extends KernelTestBase {
   }
 
   /**
-   * The post-update restores the field and displays, and a second run is a no-op.
+   * The post-update restores the field and displays; a rerun is a no-op.
    */
   #[DataProvider('sectionsBundles')]
   public function testPostUpdateAddsSectionsAndIsIdempotent(string $bundle, string $module): void {

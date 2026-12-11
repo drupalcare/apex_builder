@@ -12,9 +12,9 @@
 
 /* F3: variables are scoped to the element, never :root. */
 .apex-ct {
-  --apex-ct-muted: color-mix(in sRGB, var(--r-text, CanvasText) 72%, var(--r-background, Canvas));
-  --apex-ct-rule: color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
-  --apex-ct-tint: color-mix(in sRGB, var(--r-text, CanvasText) 4%, var(--r-background, Canvas));
+  --apex-ct-muted: color-mix(in srgb, var(--r-text, CanvasText) 72%, var(--r-background, Canvas));
+  --apex-ct-rule: color-mix(in srgb, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+  --apex-ct-tint: color-mix(in srgb, var(--r-text, CanvasText) 4%, var(--r-background, Canvas));
   --apex-ct-ratio-hero: 16 / 9;
 
   color: var(--r-text, CanvasText);
@@ -338,11 +338,11 @@
   background-color: transparent;
 }
 
-.apex-ct .apex-ct__prose tbody tr:nth-child(even) > :is(th, td) {
+.apex-ct .apex-ct__prose tr:has(> td):nth-child(even) > :is(th, td) {
   background-color: var(--apex-ct-tint);
 }
 
-.apex-ct .apex-ct__prose thead th {
+.apex-ct .apex-ct__prose tr:not(:has(> td)) > th {
   border-block-end: var(--apex-border-thick, 4px) solid currentColor;
   font-size: var(--apex-text-xs, 0.875rem);
 }
@@ -726,7 +726,7 @@
 .block-views-blockapex-vl-resource-block-more {
   margin-block-start: var(--apex-space-3xl);
   padding-block-start: var(--apex-space-l);
-  border-block-start: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+  border-block-start: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
 }
 
 .block-views-blockapex-vl-article-block-more .apex-block-title,
@@ -757,7 +757,7 @@
   gap: var(--apex-space-s);
   margin-block-end: var(--apex-space-l);
   padding-block-end: var(--apex-space-m);
-  border-block-end: var(--apex-border-thin, 1px) solid color-mix(in sRGB, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
+  border-block-end: var(--apex-border-thin, 1px) solid color-mix(in srgb, var(--r-border, CanvasText) 18%, var(--r-background, Canvas));
 }
 
 .apex-view[class*="view-apex-vl-"] .views-exposed-form .form-item,

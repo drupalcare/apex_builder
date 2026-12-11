@@ -116,6 +116,7 @@
                         {% set postal_text %}{{ venue.postal }}{% endset %}
                         {% set place_line = [city_text|striptags|trim, region_text|striptags|trim]|filter(v => v is not empty)|join(', ') %}
                         {% set place_line = [place_line, postal_text|striptags|trim]|filter(v => v is not empty)|join(' ') %}
+                        {# Safe: core string formatter output (ApexBuilderEventCtHooks::venue()), already escaped; striptags removes the wrappers and keeps entities encoded, so raw only avoids double escaping. #}
                         {% if venue.street %}{{ street_text|striptags|trim|raw }}<br>{% endif %}
                         {{ place_line|raw }}
                       </address>

@@ -7,7 +7,8 @@ namespace Drupal\apex_builder_ai\Exception;
 /**
  * A category of AI request failure, each with a safe, actionable message.
  *
- * The apex_ai_gateway provider layer only documents `@throws \RuntimeException`, so the
+ * The apex_ai_gateway provider layer only documents `@throws
+ * \RuntimeException`, so the
  * gateway classifies the raw provider error by inspecting its message and maps
  * it to one of these cases. The editor sees userMessage(); the raw detail is
  * logged, never shown — a provider error can carry an endpoint URL or response

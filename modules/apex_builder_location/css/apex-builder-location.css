@@ -209,8 +209,8 @@
    heading; screen readers still get the section heading. */
 .apex-location-full .apex-ct-location__hours:has(.apex-ct-location__hourstext h3:first-child) > h2 {
   position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
+  inline-size: var(--pb-px1, 1px);
+  block-size: var(--pb-px1, 1px);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -267,7 +267,7 @@
   padding: var(--apex-space-2xs) var(--apex-space-s);
   font-weight: var(--apex-font-medium);
   background-color: var(--r-background);
-  border-inline-start: 3px solid var(--r-border);
+  border-inline-start: var(--pb-px3, 3px) solid var(--r-border);
 }
 
 .apex-location-full .apex-ct-location__hourstext blockquote p {
@@ -388,7 +388,7 @@
   }
 
   .apex-location-full :is(.apex-ct__aside, .apex-ct-location__hours, .apex-ct-location__access dl > div) {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -397,7 +397,7 @@
     position: static;
     margin: 0;
     background: none;
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     break-inside: avoid;
   }
 

@@ -107,7 +107,7 @@ final class ApexBuilderPersonCtHooks {
   }
 
   /**
-   * Builds the profile links (label, URL, attributes), each labeled with its platform name.
+   * Builds the profile links, each labeled with its platform name.
    *
    * The label is the editor's link title when there is one, else the platform
    * derived from the URL host, else the host itself. The URL is never the

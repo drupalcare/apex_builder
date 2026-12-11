@@ -36,7 +36,8 @@ final class AiGatewayException extends \RuntimeException {
    * Builds an exception from a raw provider error, classifying its message.
    *
    * @param \Throwable $previous
-   *   The provider error thrown by apex_ai_gateway (a \RuntimeException in practice).
+   *   The provider error thrown by apex_ai_gateway (a \RuntimeException in
+   *   practice).
    *
    * @return self
    *   The classified, wrapping exception.
@@ -52,7 +53,8 @@ final class AiGatewayException extends \RuntimeException {
   /**
    * Classifies a provider error message into a failure category.
    *
-   * The apex_ai_gateway providers throw \RuntimeException with the Guzzle message
+   * The apex_ai_gateway providers throw \RuntimeException with the Guzzle
+   * message
    * embedded, so HTTP status codes and provider error strings are the only
    * cross-provider signal; they are matched by substring.
    *

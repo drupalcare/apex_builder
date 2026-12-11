@@ -123,7 +123,8 @@ final class AssistField extends FunctionCallBase implements ExecutableFunctionCa
    * {@inheritdoc}
    */
   public function execute(?object $object = NULL): void {
-    // apex_builder_assist's own permission (`restrict access: true`), unchanged.
+    // apex_builder_assist's own permission (`restrict access: true`),
+    // unchanged.
     if (!$this->currentUser->hasPermission('use apex builder ai assist')) {
       $this->setOutput('You do not have the "use apex builder ai assist" permission.');
 

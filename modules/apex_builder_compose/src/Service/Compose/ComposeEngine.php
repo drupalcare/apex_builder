@@ -158,7 +158,8 @@ final class ComposeEngine implements ComposeEngineInterface {
         $this->formats[$key] ??= $this->formatFor($definition, $usable)
           ?? throw new TextFormatRefusedException($section->bundle, $name);
       }
-      // Container fields come from a validated array<string, list<SectionSpec>>.
+      // Container fields come from a validated array<string,
+      // list<SectionSpec>>.
       // phpcs:ignore Apex.Arrays.RecursiveDomainGuard.MissingScalarGate
       foreach ($section->children as $childSections) {
         $this->resolveFormats($childSections, $usable);

@@ -174,7 +174,9 @@ final class MediaFeatureValueDriftTest extends TestCase {
         continue;
       }
       $path = $file->getPathname();
-      if (str_contains($path, '/tests/') || str_contains($path, '/node_modules/')) {
+      // A CI checkout holds the Drupal install inside the project folder.
+      if (str_contains($path, '/tests/') || str_contains($path, '/node_modules/')
+        || str_starts_with($path, $root . '/web/') || str_starts_with($path, $root . '/vendor/')) {
         continue;
       }
       if (str_ends_with($path, '.css')) {

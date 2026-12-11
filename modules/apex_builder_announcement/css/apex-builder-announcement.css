@@ -127,7 +127,7 @@
 }
 
 .apex-announcement-full .apex-ct-announcement__strip dd a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 /* Lede and hero. */
@@ -286,7 +286,7 @@
 }
 
 .apex-announcement-full .apex-ct-announcement__files a:hover .apex-ct-announcement__fname {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 .apex-announcement-full .apex-ct-announcement__fsize,
@@ -425,7 +425,7 @@
   }
 
   .apex-announcement-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -438,7 +438,7 @@
   }
 
   .apex-announcement-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -448,7 +448,7 @@
   }
 
   .apex-announcement-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

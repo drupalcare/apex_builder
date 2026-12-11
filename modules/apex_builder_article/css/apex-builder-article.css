@@ -160,12 +160,12 @@
 
 .apex-article-full .apex-ct__prose a {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--pb-px1, 1px);
   text-underline-offset: 0.2em;
 }
 
 .apex-article-full .apex-ct__prose a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 .apex-article-full .apex-ct__prose strong {

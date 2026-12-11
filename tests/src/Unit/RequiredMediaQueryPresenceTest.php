@@ -267,7 +267,10 @@ final class RequiredMediaQueryPresenceTest extends TestCase {
       $path = $file->getPathname();
       if (str_contains($path, '/tests/')
         || str_contains($path, '/node_modules/')
-        || str_contains($path, '/assets/')) {
+        || str_contains($path, '/assets/')
+        // A CI checkout holds the Drupal install inside the project folder.
+        || str_starts_with($path, $root . '/web/')
+        || str_starts_with($path, $root . '/vendor/')) {
         continue;
       }
       if (str_ends_with($path, '.css')) {

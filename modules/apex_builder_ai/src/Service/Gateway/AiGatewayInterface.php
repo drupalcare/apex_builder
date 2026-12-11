@@ -7,9 +7,11 @@ namespace Drupal\apex_builder_ai\Service\Gateway;
 /**
  * The seam every APEX Builder AI feature calls through.
  *
- * Wraps apex_ai_gateway's raw provider layer with the two things it lacks: provider
+ * Wraps apex_ai_gateway's raw provider layer with the two things it lacks:
+ * provider
  * selection and structured (JSON) output. Assist and Compose depend on this
- * interface, never on apex_ai_gateway directly, so the suite stays provider-agnostic.
+ * interface, never on apex_ai_gateway directly, so the suite stays
+ * provider-agnostic.
  */
 interface AiGatewayInterface {
 

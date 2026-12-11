@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_builder\Kernel;
 
-use Drupal\Core\Field\FieldStorageDefinitionInterface;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\field\Entity\FieldConfig;
-use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
+use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\views\Entity\View;
 use Drupal\views\Views;
 use PHPUnit\Framework\Attributes\Group;
@@ -27,6 +26,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('apex_builder')]
 #[RunTestsInSeparateProcesses]
 final class CategoryFilterOptionsTest extends KernelTestBase {
+
+  use UserCreationTrait;
 
   /**
    * {@inheritdoc}
@@ -66,13 +67,8 @@ final class CategoryFilterOptionsTest extends KernelTestBase {
     $this->setUpCurrentUser([], ['access content']);
 
     Vocabulary::create(['vid' => 'apex_tx_category', 'name' => 'Category'])->save();
-    FieldStorageConfig::create([
-      'field_name' => 'apex_category',
-      'entity_type' => 'node',
-      'type' => 'entity_reference',
-      'cardinality' => FieldStorageDefinitionInterface::CARDINALITY_UNLIMITED,
-      'settings' => ['target_type' => 'taxonomy_term'],
-    ])->save();
+    // The field storage ships in apex_builder's optional config, so the test
+    // uses it as installed instead of declaring a second copy.
     foreach (['apex_resource', 'apex_service'] as $bundle) {
       NodeType::create(['type' => $bundle, 'name' => $bundle])->save();
       FieldConfig::create([

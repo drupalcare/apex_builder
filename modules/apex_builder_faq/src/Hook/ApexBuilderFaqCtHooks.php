@@ -22,7 +22,8 @@ use Drupal\views\ViewExecutable;
  * lists other fields (no picture anywhere, first tag only), so it adds a more
  * specific suggestion (`node--apex-ct--<mode>--apex-faq`) after the parent's,
  * and attaches its own library on the node's render array so the CSS bubbles
- * into Views rows. Preprocess adds the plain-text summary the card and row print
+ * into Views rows. Preprocess adds the plain-text summary the card and row
+ * print
  * (an answer can start with a heading, which `text_trimmed` would keep) and
  * whether the FAQ index route exists, for the full page's "All questions" link.
  */

@@ -11,7 +11,7 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\node\NodeInterface;
 
 /**
- * Prints a referenced person by short title wherever the family names one (D14).
+ * Prints a referenced person by short title wherever the family names one.
  *
  * The author byline of the article, resource, case study and announcement, and
  * the announcement's contact, are entity_reference_label fields whose link text

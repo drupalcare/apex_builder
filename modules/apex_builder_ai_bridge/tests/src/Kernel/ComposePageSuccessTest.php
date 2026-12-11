@@ -286,7 +286,7 @@ final class ComposePageSuccessTest extends KernelTestBase {
   /**
    * A text-format refusal is answered as a permission gap, naming the field.
    */
-  public function testATextFormatRefusalIsAPermissionGap(): void {
+  public function testTextFormatRefusalIsPermissionGap(): void {
     $this->validatorReturns(1);
     $this->engine->failWith = new TextFormatRefusedException('hero', 'h_body');
 

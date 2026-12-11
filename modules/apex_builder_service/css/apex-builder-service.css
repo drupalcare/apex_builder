@@ -121,7 +121,7 @@
 .apex-service-card .apex-ct-service__unit,
 .apex-service-row .apex-ct-service__unit,
 .apex-service-compact .apex-ct-service__unit {
-  font-family: var(--apex-font-body);
+  font-family: var(--apex-font-global);
   font-size: var(--apex-text-base);
   font-weight: var(--apex-font-medium);
   letter-spacing: 0;
@@ -137,7 +137,7 @@
 .apex-service-full .apex-ct__facts .apex-ct-service__note {
   flex-basis: 100%;
   margin: var(--apex-space-3xs) 0 0;
-  font-family: var(--apex-font-body);
+  font-family: var(--apex-font-global);
   font-size: var(--apex-text-xs);
   font-weight: var(--apex-font-normal);
   letter-spacing: 0;
@@ -292,7 +292,7 @@
   }
 
   .apex-service-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -302,7 +302,7 @@
   }
 
   .apex-service-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

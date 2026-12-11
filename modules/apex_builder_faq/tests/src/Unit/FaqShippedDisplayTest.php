@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * The shipped FAQ displays print the question once and trim listing answers (v2).
+ * The shipped FAQ displays print the question once and trim answers (v2).
  *
  * The node title already carries the question, so a display showing
  * `apex_faq_question` prints it twice, and an untrimmed `apex_faq_answer`

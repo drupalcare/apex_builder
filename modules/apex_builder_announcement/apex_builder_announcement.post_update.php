@@ -19,7 +19,8 @@ use Drupal\node\Entity\NodeType;
  */
 function apex_builder_announcement_post_update_add_sections(): void {
   // New sites get the field from config/optional. This path is for sites that
-  // installed Announcement before it carried Sections. Every shipped value is read
+  // installed Announcement before it carried Sections. Every shipped value is
+  // read
   // from this module's own config/optional files, so there is no second copy
   // of the field or its display settings. Nothing is deleted or overwritten,
   // no content changes, and a second run finds every piece present.
@@ -33,7 +34,10 @@ function apex_builder_announcement_post_update_add_sections(): void {
     return;
   }
 
-  if (FieldConfig::loadByName('node', $bundle, $field) === NULL) {
+  // Creating the field makes core hide it on every display, so a hidden row
+  // is the site's own choice only when the field already existed.
+  $created = FieldConfig::loadByName('node', $bundle, $field) === NULL;
+  if ($created) {
     $definition = $source->read('field.field.node.' . $bundle . '.' . $field);
     if (is_array($definition)) {
       FieldConfig::create($definition)->save();
@@ -68,7 +72,7 @@ function apex_builder_announcement_post_update_add_sections(): void {
     'bundle' => $bundle,
   ]);
   foreach ($displays as $display) {
-    if (!$display instanceof EntityViewDisplay || $display->getComponent($field) !== NULL || isset($display->get('hidden')[$field])) {
+    if (!$display instanceof EntityViewDisplay || $display->getComponent($field) !== NULL || (!$created && isset($display->get('hidden')[$field]))) {
       continue;
     }
     if ($display->getMode() === 'default' && is_array($shipped_view) && isset($shipped_view['content'][$field])) {

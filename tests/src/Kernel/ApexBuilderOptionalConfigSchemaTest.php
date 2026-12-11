@@ -179,7 +179,8 @@ final class ApexBuilderOptionalConfigSchemaTest extends KernelTestBase {
     // A kernel test does not create a module's `config/install` objects, as a
     // real install does. `image.style.medium` lives there, and every `card`
     // display depends on it, or installOptionalConfig() drops them silently.
-    // It is the only dependency of the listing displays that apex_builder does not
+    // It is the only dependency of the listing displays that apex_builder does
+    // not
     // ship itself; a new one fails the assertion below and names the object.
     $this->installConfig(['image']);
 
@@ -259,7 +260,8 @@ final class ApexBuilderOptionalConfigSchemaTest extends KernelTestBase {
    * validated under strict schema.
    *
    * Sections is asserted on SECTIONS_BUNDLES and forbidden on the rest: the
-   * negative half catches the field coming back, the positive half proves the paragraphs + entity_reference_revisions dependencies resolve.
+   * negative half catches the field coming back, the positive half proves the
+   * paragraphs + entity_reference_revisions dependencies resolve.
    */
   public function testDependencyBackedFieldsInstall(): void {
     $storage = $this->container->get('entity_type.manager')
@@ -328,7 +330,8 @@ final class ApexBuilderOptionalConfigSchemaTest extends KernelTestBase {
    * Every shipped listing display survives a real optional-config install.
    *
    * `ConfigInstaller::installOptionalConfig()` silently unsets any object whose
-   * dependencies are unmet (`core/lib/Drupal/Core/Config/ConfigInstaller.php:281-295`),
+   * dependencies are unmet
+   * (`core/lib/Drupal/Core/Config/ConfigInstaller.php:281-295`),
    * e.g. a display depending on `field.field.node.<bundle>.title`, which does
    * not exist because `title`, `created` and `uid` are core base fields. Sites
    * that installed the displays directly (`install-view-modes.php`) bypass

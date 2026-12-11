@@ -412,7 +412,7 @@
   .apex-event-card .apex-ct-event__tile,
   .apex-event-row .apex-ct-event__tile,
   .apex-event-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -452,7 +452,7 @@
 
 @media print {
   .apex-event-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

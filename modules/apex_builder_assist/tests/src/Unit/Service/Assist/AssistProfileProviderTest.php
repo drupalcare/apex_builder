@@ -24,7 +24,7 @@ final class AssistProfileProviderTest extends TestCase {
   private const BUNDLES = [
     'apex_page', 'apex_article', 'apex_announcement', 'apex_person',
     'apex_case_study', 'apex_event', 'apex_faq',
-    'apex_location', 'apex_resource', 'apex_service', 'apex_testimonial',
+    'apex_location', 'apex_resource', 'apex_service',
   ];
 
   /**
@@ -43,7 +43,7 @@ final class AssistProfileProviderTest extends TestCase {
   }
 
   /**
-   * All 11 assistable content types have a profile with a label and a field.
+   * All 10 assistable content types have a profile with a label and a field.
    */
   public function testEveryContentTypeHasProfile(): void {
     foreach (self::BUNDLES as $bundle) {
@@ -54,6 +54,14 @@ final class AssistProfileProviderTest extends TestCase {
       $this->assertNotSame('', $profile->label, $bundle);
       $this->assertNotEmpty($profile->assistableFields(), $bundle);
     }
+  }
+
+  /**
+   * A testimonial has no profile on purpose (an AI-written one is fake).
+   */
+  public function testTestimonialIsExcluded(): void {
+    $this->assertFalse($this->provider->hasProfile('apex_testimonial'));
+    $this->assertNull($this->provider->getProfile('apex_testimonial'));
   }
 
   /**
@@ -90,8 +98,6 @@ final class AssistProfileProviderTest extends TestCase {
   public function testBodyFieldResolution(): void {
     $this->assertSame('apex_body', $this->provider->getProfile('apex_person')?->bodyField);
     $this->assertSame('apex_faq_answer', $this->provider->getProfile('apex_faq')?->bodyField);
-    // A testimonial has a quote and subject but no long-form body field.
-    $this->assertNull($this->provider->getProfile('apex_testimonial')?->bodyField);
   }
 
   /**

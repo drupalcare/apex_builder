@@ -10,7 +10,8 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 /**
  * Resolves the active apex_ai_gateway provider from configuration.
  *
- * Reads the shared apex_ai_gateway.settings:ai_provider preference, returns that
+ * Reads the shared apex_ai_gateway.settings:ai_provider preference, returns
+ * that
  * provider when it is available, and otherwise falls back to the other
  * provider so a single configured key is enough to work.
  */

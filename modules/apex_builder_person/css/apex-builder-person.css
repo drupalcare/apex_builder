@@ -56,7 +56,7 @@
 }
 
 .apex-person-full .apex-ct-person__pronouns {
-  font-size: var(--apex-text-sm, 0.875rem);
+  font-size: var(--apex-text-xs, 0.875rem);
   color: var(--apex-ct-muted);
 }
 
@@ -215,7 +215,7 @@
 }
 
 .apex-person-full .apex-ct__prose a {
-  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-thickness: max(var(--pb-px1, 1px), 0.06em);
   text-underline-offset: 0.2em;
 }
 
@@ -407,7 +407,7 @@
   }
 
   .apex-person-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -420,14 +420,14 @@
   }
 
   .apex-person-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
 @media print {
   .apex-person-full .apex-ct__facts {
     position: static;
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

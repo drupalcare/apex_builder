@@ -76,7 +76,9 @@
 /* FX5: one column at every width. The answer is capped at 760px and the
    rail ("All questions") always sits UNDER it, never in a side column. */
 .apex-faq-full .apex-ct-faq__body {
-  max-inline-size: 760px;
+  --apex-ct-faq-answer-measure: 760px;
+
+  max-inline-size: var(--apex-ct-faq-answer-measure);
 }
 
 /* Phone: the picture stays small instead of filling the width. */
@@ -96,7 +98,7 @@
 }
 
 .apex-faq-full .apex-ct-faq__all:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 /* Card: the "Read the answer" cue is a span (one link per card, F8). */
@@ -219,7 +221,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .apex-faq-index .single-toggle svg {
-    transition: transform 0.2s;
+    transition: transform var(--apex-duration-normal);
   }
 }
 
@@ -255,7 +257,7 @@
   }
 
   .apex-faq-full .apex-ct-faq__question {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -267,7 +269,7 @@
   }
 
   .apex-faq-full .apex-ct-faq__question {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 

@@ -16,7 +16,7 @@ use Drupal\Core\Session\AccountInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Answers APEX Builder's AI gateway from drupal/ai, or hands back to apex_ai_gateway.
+ * Answers the AI gateway from drupal/ai, or hands back to apex_ai_gateway.
  *
  * The sibling of apex_ai_bridge's DrupalAiGateway, one seam over: the decorated
  * module owns the contract, this class owns one behavior, and everything else

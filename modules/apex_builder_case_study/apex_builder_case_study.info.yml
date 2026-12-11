@@ -2,7 +2,7 @@ name: 'APEX Builder — Case study'
 type: module
 description: 'Case study content type (apex_case_study) for APEX Builder. Customer success stories with client metadata, challenge / approach / results narrative, key metrics, services used, and an optional testimonial reference. Schema.org Article markup through Schema Metatag. Ships its own apex_tx_industry taxonomy.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.3
 dependencies:
   - drupal:link
   - drupal:taxonomy

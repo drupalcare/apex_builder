@@ -322,7 +322,7 @@
   }
 
   .apex-resource-full .apex-ct-resource__get {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -335,7 +335,7 @@
   }
 
   .apex-resource-full .apex-ct-resource__get {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 
 }

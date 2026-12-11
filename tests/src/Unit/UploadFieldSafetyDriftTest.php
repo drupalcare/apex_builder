@@ -150,6 +150,9 @@ final class UploadFieldSafetyDriftTest extends TestCase {
     $fields = [];
     foreach ($iterator as $file) {
       if (!$file instanceof \SplFileInfo
+        // A CI checkout holds the Drupal install inside the project folder.
+        || str_starts_with($file->getPathname(), $root . '/web/')
+        || str_starts_with($file->getPathname(), $root . '/vendor/')
         || !preg_match('/^field\.field\..+\.yml$/', $file->getFilename())) {
         continue;
       }

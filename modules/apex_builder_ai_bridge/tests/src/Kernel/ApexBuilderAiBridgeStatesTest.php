@@ -92,7 +92,8 @@ final class ApexBuilderAiBridgeStatesTest extends KernelTestBase {
   /**
    * STATE 2a — no drupal/ai provider: complete() reaches apex_builder_ai.
    *
-   * The inner gateway throws NotConfigured because apex_ai_gateway holds no key. That
+   * The inner gateway throws NotConfigured because apex_ai_gateway holds no
+   * key. That
    * specific category is the evidence: the bridge's own failures are
    * BadResponse or RateLimited, never NotConfigured.
    */

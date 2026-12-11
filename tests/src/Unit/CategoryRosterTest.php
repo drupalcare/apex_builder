@@ -16,8 +16,7 @@ use Symfony\Component\Yaml\Yaml;
  * browses as a set, which is all twelve content types except `apex_faq` and
  * `apex_testimonial` -- the two pure records. They compose nothing, they are
  * rendered *inside* a page rather than browsed, and the site migration already
- * downgrades them for exactly that reason. Blueprint and evidence:
- * docs/planning/APEX-SITE-CATEGORIES.md § 5.
+ * downgrades them for exactly that reason.
  *
  * No other gate asks whether a field is on the right bundles, and a new
  * sub-module copied from a neighbor would inherit that neighbor's answer.

@@ -86,12 +86,14 @@
               <div>
                 {% if has_address %}
                   <address class="apex-ct-location__address">
+                    {# Safe: core string formatter output, already escaped; striptags removes the field wrappers and keeps entities encoded, so raw only avoids double escaping. #}
                     {% if has_street %}{{ street_text|striptags|trim|raw }}<br>{% endif %}
                     {% if place_line is not empty %}{{ place_line|raw }}{% endif %}
                     {% if loc.country %}<span class="apex-ct-location__country">{{ loc.country }}</span>{% endif %}
                   </address>
                 {% endif %}
                 {% if has_geo %}
+                  {# Safe: number_decimal formatter output (digits only, empty prefix/suffix), tags stripped; raw only avoids double escaping. #}
                   <p class="apex-ct-location__geo"><span class="visually-hidden">{{ 'Coordinates:'|t }} </span>{{ lat_text|striptags|trim|raw }}, {{ lon_text|striptags|trim|raw }}</p>
                 {% endif %}
               </div>

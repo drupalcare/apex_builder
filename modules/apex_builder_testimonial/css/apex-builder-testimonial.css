@@ -190,7 +190,9 @@
   grid-template-areas: "quote" "cap";
   gap: var(--apex-space-l);
   margin: 0 auto;
-  max-inline-size: 760px;
+  --apex-ct-testimonial-quote-measure: 760px;
+
+  max-inline-size: var(--apex-ct-testimonial-quote-measure);
   text-align: center;
 }
 
@@ -271,7 +273,7 @@
 }
 
 .apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__org a {
-  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-thickness: max(var(--pb-px1, 1px), 0.06em);
   text-underline-offset: 0.2em;
 }
 
@@ -578,7 +580,7 @@
   .apex-testimonial-row .apex-ct__facts,
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -595,7 +597,7 @@
   .apex-testimonial-row .apex-ct__facts,
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -606,7 +608,7 @@
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
     position: static;
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }
