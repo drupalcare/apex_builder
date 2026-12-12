@@ -26,3 +26,16 @@
 # way drupal.org's run-tests.sh job can take a project ignore file; Drupal
 # 11.5 deprecates that variable, so its own notice is ignored too.
 %Using the SYMFONY_DEPRECATIONS_HELPER environment variable to configure test runs is deprecated%
+
+# ai: its function-call plugins do not yet declare execute(?object $object).
+%The "Drupal\\ai\\Plugin\\AiFunctionCall\\[A-Za-z]+::execute\(\)" method will require a new "object\|null \$object" argument%
+%^ai_assistant_api_requirements without a #\[LegacyRequirementsHook\] attribute%
+%Using @Block annotation for plugin with ID ai_deepchat_block%
+
+# field_group: drupal_static() in its own field info.
+%Calling drupal_static\(\) with "field_group_field_info_max_weight"%
+
+# metatag and schema_metatag: annotation discovery and requirements hook.
+%Using @MetatagTag annotation for plugin with ID schema_%
+%Not supporting attribute discovery in Drupal\\schema_metatag\\%
+%^metatag_requirements without a #\[LegacyRequirementsHook\] attribute%

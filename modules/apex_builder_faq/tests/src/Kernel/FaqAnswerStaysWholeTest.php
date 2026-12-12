@@ -7,6 +7,7 @@ namespace Drupal\Tests\apex_builder_faq\Kernel;
 use Drupal\apex_builder_faq\Schema\FaqMainEntityTag;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * The FAQPage mainEntity tag keeps question and answer as one string.
@@ -14,6 +15,7 @@ use PHPUnit\Framework\Attributes\Group;
  * Needs checking at the release gate: the nested array shape the tag stores.
  */
 #[Group('apex_builder_faq')]
+#[RunTestsInSeparateProcesses]
 final class FaqAnswerStaysWholeTest extends KernelTestBase {
 
   /**
