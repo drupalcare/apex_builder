@@ -48,6 +48,7 @@ final class TaggedListingViewTest extends KernelTestBase {
     'system',
     'user',
     'field',
+    'filter',
     'text',
     'options',
     'datetime',

@@ -49,6 +49,7 @@ final class ApexVlCategorizedViewTest extends KernelTestBase {
     'system',
     'user',
     'field',
+    'filter',
     'text',
     'options',
     'datetime',

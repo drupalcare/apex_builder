@@ -27,7 +27,7 @@ final class TaxonomyTaggerTest extends KernelTestBase {
    *
    * @var list<string>
    */
-  protected static $modules = ['system', 'user', 'field', 'text', 'taxonomy', 'node'];
+  protected static $modules = ['system', 'user', 'field', 'filter', 'text', 'taxonomy', 'node'];
 
   /**
    * {@inheritdoc}

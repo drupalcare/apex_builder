@@ -15,6 +15,9 @@ include:
       - '/includes/include.drupalci.workflows.yml'
 
 variables:
+  # Deprecations raised by contributed modules the tests install are listed
+  # in .deprecation-ignore.txt; our own still fail the job.
+  SYMFONY_DEPRECATIONS_HELPER: 'ignoreFile=$CI_PROJECT_DIR/.deprecation-ignore.txt'
   # The FunctionalJavascript tests drive a WebDriver session against the PHP
   # built-in server; a single worker deadlocks on sessionStorage.
   PHP_CLI_SERVER_WORKERS: '8'
