@@ -17,14 +17,11 @@ APEX Builder is free and licensed GPL-2.0-or-later, like APEX itself.
 
 ## Requirements
 
-- Drupal 11.3+, PHP 8.3+
+- Drupal 11.3+ or 12, PHP 8.3+
 
-> **Drupal 12 is not supported yet, and the reason is upstream rather than
-> here.** APEX Builder hard-requires `field_group` and `paragraphs`, and neither
-> ships a release declaring `^12`: both are annotation-only plugin providers,
-> and Drupal 12 removed annotation-only plugin discovery. `apex_builder.info.yml`
-> therefore declares `^11.3` alone rather than claiming a compatibility it
-> cannot deliver. It widens the day both upstream projects ship a `^12` release.
+> **Drupal 12:** APEX Builder declares Drupal 12 support. It needs
+> `field_group` and `paragraphs`; until both ship a Drupal 12 release, Composer
+> and Drupal refuse the install on Drupal 12 with a message naming them.
 
 - [`apex`](https://www.drupal.org/project/apex): the parent design system
 - [`apex_ai_gateway`](https://www.drupal.org/project/apex): AI provider

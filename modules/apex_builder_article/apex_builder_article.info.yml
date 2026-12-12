@@ -2,7 +2,7 @@ name: 'APEX Builder — Article'
 type: module
 description: 'Article content type (apex_article) for APEX Builder. Use for evergreen editorial content — blog posts, news, long-form writing. For time-bound press communications use apex_builder_announcement instead.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3
+core_version_requirement: ^11.3 || ^12
 dependencies:
   - paragraphs:paragraphs
   - apex_builder:apex_builder

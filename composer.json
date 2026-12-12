@@ -26,9 +26,9 @@
   ],
   "require": {
     "php": ">=8.3",
-    "drupal/core": "^11.3",
+    "drupal/core": "^11.3 || ^12",
     "drupal/apex": "^1.0",
-    "drupal/field_group": "^3.6 || ^4.0",
+    "drupal/field_group": "^3.6 || ^4.0 || ^5",
     "drupal/paragraphs": "^1.18"
   },
   "require-dev": {

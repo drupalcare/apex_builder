@@ -65,13 +65,12 @@ APEX's own gateway, which is two implementations of one idea.
 
 ## Requirements
 
-- Drupal 11.3+, PHP 8.3+
+- Drupal 11.3+ or 12, PHP 8.3+
 - `apex_builder:apex_builder_ai`: the module this decorates
 - `ai:ai`: the contrib AI module
 
-`^11.3` rather than `apex_builder_ai`'s `^11.3 || ^12`, for the same measured
-reason as `apex_ai_bridge`: `drupal/ai` 1.4.7 declares `^10.5 || ^11.2`
-(`ai.info.yml:5`).
+On Drupal 12 this module needs `drupal/ai` 1.6 or later, which declares
+`^11.4 || ^12`; older `drupal/ai` releases are Drupal 11 only.
 
 `ai_agents`, `ai_chatbot`, `apex_builder_assist` and `apex_builder_compose` are
 **not** dependencies. Without them the affected tools remove themselves from the

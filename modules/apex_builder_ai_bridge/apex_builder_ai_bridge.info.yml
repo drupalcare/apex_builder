@@ -3,9 +3,9 @@ type: module
 description: 'Optional. Routes APEX Builder''s Compose and Assist through the contrib AI module (drupal/ai) when a chat provider is configured there, and hands back to APEX''s own key when it is not. Install this only if you use drupal/ai.'
 package: 'APEX Builder'
 
-# `^11.3` and not `^11.3 || ^12`, as for apex_ai_bridge: drupal/ai 1.4.7
-# declares `^10.5 || ^11.2` (web/modules/contrib/ai/ai.info.yml:5).
-core_version_requirement: ^11.3
+# Drupal 12 needs drupal/ai 1.6 or later (`^11.4 || ^12`); older drupal/ai
+# releases are Drupal 11 only, as for apex_ai_bridge.
+core_version_requirement: ^11.3 || ^12
 php: 8.3
 
 # A second module, not part of apex_ai_bridge: `apex` and `apex_builder` are

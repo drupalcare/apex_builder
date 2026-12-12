@@ -2,7 +2,7 @@ name: 'APEX Builder — Landing page'
 type: module
 description: 'Landing page content type (apex_landing_page) for APEX Builder. A paragraphs-driven page where editors compose hero, feature grid, testimonial, CTA strip, FAQ embed, and any other paragraph bundle they choose. Sections field accepts any installed paragraph bundle — pair with paragraphs_bundles, ECA paragraphs, or custom bundles.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3
+core_version_requirement: ^11.3 || ^12
 dependencies:
   - drupal:taxonomy
   - paragraphs:paragraphs
