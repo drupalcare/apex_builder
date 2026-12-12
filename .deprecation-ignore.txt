@@ -30,7 +30,7 @@
 # ai: its function-call plugins do not yet declare execute(?object $object).
 %The "Drupal\\ai\\Plugin\\AiFunctionCall\\[A-Za-z]+::execute\(\)" method will require a new "object\|null \$object" argument%
 %^ai_assistant_api_requirements without a #\[LegacyRequirementsHook\] attribute%
-%Using @Block annotation for plugin with ID ai_deepchat_block%
+%Using @Block annotation for plugin with ID ai_(deepchat|chatbot)_block%
 
 # field_group: drupal_static() in its own field info.
 %Calling drupal_static\(\) with "field_group_field_info_max_weight"%
