@@ -33,6 +33,7 @@
   },
   "require-dev": {
     "drupal/ai": "^1.4",
+    "drupal/schema_metatag": "^3.0",
     "drupal/token": "^1.15"
   },
   "suggest": {

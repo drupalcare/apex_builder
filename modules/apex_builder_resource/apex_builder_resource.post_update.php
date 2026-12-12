@@ -66,6 +66,7 @@ function apex_builder_resource_post_update_add_sections(): void {
   // the site has (card, row, compact and any added since). A display where the
   // site already placed or hid it is left as it is.
   $shipped_view = $source->read('core.entity_view_display.node.' . $bundle . '.default');
+  /** @var \Drupal\Core\Entity\EntityInterface[] $displays */
   $displays = \Drupal::entityTypeManager()->getStorage('entity_view_display')->loadByProperties([
     'targetEntityType' => 'node',
     'bundle' => $bundle,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\apex_builder\Helper;
 
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem;
 use Drupal\node\NodeInterface;
 
 /**
@@ -47,7 +48,7 @@ final class PersonLabel {
       return NULL;
     }
     $item = $node->get($field)->get($delta);
-    $person = $item?->entity;
+    $person = $item instanceof EntityReferenceItem ? $item->entity : NULL;
     if (!$person instanceof NodeInterface) {
       return NULL;
     }
@@ -77,7 +78,7 @@ final class PersonLabel {
   /**
    * Prints every person in a reference field's build by short title.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   The node's render array, by reference.
    * @param \Drupal\node\NodeInterface $node
    *   The node being viewed.

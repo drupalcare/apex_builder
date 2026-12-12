@@ -55,7 +55,7 @@ final class ApexBuilderCategoryFilterHooks {
   /**
    * Trims each shared-category select to the terms the listing uses.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The exposed form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state; carries the view.

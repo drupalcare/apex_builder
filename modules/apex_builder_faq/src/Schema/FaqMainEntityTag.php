@@ -26,9 +26,14 @@ final class FaqMainEntityTag extends SchemaQAPageMainEntity {
   public const WHOLE_KEYS = ['name', 'text'];
 
   /**
-   * {@inheritdoc}
+   * Cleans one nested value, keeping prose keys whole.
+   *
+   * @param mixed $value
+   *   The value, cleaned in place.
+   * @param int|string $key
+   *   The nested key the value sits under.
    */
-  protected function processItem(&$value, $key = 0) {
+  protected function processItem(&$value, $key = 0): void {
     if (!in_array($key, self::WHOLE_KEYS, TRUE)) {
       parent::processItem($value, $key);
       return;

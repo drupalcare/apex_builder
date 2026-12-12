@@ -40,6 +40,15 @@ final class ApexBuilderPersonLabelHooks {
 
   /**
    * Implements hook_node_view().
+   *
+   * @param array<mixed> $build
+   *   The node's render array, by reference.
+   * @param \Drupal\Core\Entity\EntityInterface $entity
+   *   The node.
+   * @param \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display
+   *   The display being used.
+   * @param string $view_mode
+   *   The view mode.
    */
   #[Hook('node_view')]
   public function nodeView(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, string $view_mode): void {

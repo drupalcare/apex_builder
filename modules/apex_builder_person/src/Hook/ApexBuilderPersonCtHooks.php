@@ -165,9 +165,6 @@ final class ApexBuilderPersonCtHooks {
       $host = substr($host, 4);
     }
     foreach (self::PLATFORMS as $domain => $name) {
-      if (!is_string($domain)) {
-        continue;
-      }
       if ($host === $domain || str_ends_with($host, '.' . $domain)) {
         return $name;
       }

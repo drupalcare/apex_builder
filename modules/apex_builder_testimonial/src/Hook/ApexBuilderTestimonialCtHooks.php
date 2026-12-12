@@ -12,6 +12,7 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\OrderAfter;
 use Drupal\Core\Render\Element;
+use Drupal\link\LinkItemInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -124,7 +125,7 @@ final class ApexBuilderTestimonialCtHooks {
    */
   private function companyHref(NodeInterface $node): string {
     $item = $node->get('apex_testimonial_company_url')->first();
-    if ($item === NULL || $item->isEmpty()) {
+    if (!$item instanceof LinkItemInterface || $item->isEmpty()) {
       return '';
     }
     return UrlHelper::stripDangerousProtocols($item->getUrl()->toString());

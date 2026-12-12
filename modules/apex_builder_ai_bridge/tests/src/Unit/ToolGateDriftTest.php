@@ -95,13 +95,16 @@ final class ToolGateDriftTest extends TestCase {
    * if the detector matches nothing, and for the wrong reason if everything.
    */
   public function testTheDetectorKnowsEverySpellingAndIgnoresProse(): void {
+    $unless_any_of = 'if ($this->refusedUnlessAnyOf([\'view apex '
+      . 'builder content model\'])) { return; }';
+    $refused_for = 'if ($this->refusedFor(\'use apex builder ai assist\')) '
+      . '{ return; }';
+    $inline = 'if (!$this->currentUser->hasPermission('
+      . '\'use apex builder ai compose\')) { return; }';
     $gated = [
-      'refusedUnlessAnyOf' => 'if ($this->refusedUnlessAnyOf([\'view apex '
-      . 'builder content model\'])) { return; }',
-      'refusedFor' => 'if ($this->refusedFor(\'use apex builder ai assist\')) '
-      . '{ return; }',
-      'inline hasPermission' => 'if (!$this->currentUser->hasPermission('
-      . '\'use apex builder ai compose\')) { return; }',
+      'refusedUnlessAnyOf' => $unless_any_of,
+      'refusedFor' => $refused_for,
+      'inline hasPermission' => $inline,
     ];
 
     foreach ($gated as $spelling => $body) {

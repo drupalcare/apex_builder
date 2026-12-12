@@ -10,6 +10,7 @@ use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\OrderAfter;
+use Drupal\Core\TypedData\OptionsProviderInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -89,7 +90,7 @@ final class ApexBuilderServiceCtHooks {
     $model = (string) ($node->get('apex_service_pricing_model')->value ?? '');
     $model_label = '';
     $item = $node->get('apex_service_pricing_model')->first();
-    if ($item !== NULL && $model !== '') {
+    if ($item instanceof OptionsProviderInterface && $model !== '') {
       $model_label = (string) ($item->getPossibleOptions()[$model] ?? '');
     }
     $variables['apex_ct_service'] = [

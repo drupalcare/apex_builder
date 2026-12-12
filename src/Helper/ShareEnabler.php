@@ -56,9 +56,6 @@ final class ShareEnabler {
     }
     $config = $this->configFactory->getEditable($theme . '.settings');
     foreach ($changes as $key => $value) {
-      if (!is_string($key)) {
-        continue;
-      }
       $config->set($key, $value);
     }
     $config->save();

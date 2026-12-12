@@ -176,7 +176,7 @@ final class ApexBuilderAnnouncementCtHooks {
   /**
    * Attaches the announcement library next to the family library.
    *
-   * @param array<string, mixed> $build
+   * @param array<mixed> $build
    *   The node's render array, by reference.
    * @param \Drupal\Core\Entity\EntityInterface $entity
    *   The node.

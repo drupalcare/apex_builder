@@ -373,18 +373,35 @@ final class ComposeEngine implements ComposeEngineInterface {
     return match ($type) {
       'text_long', 'text', 'text_with_summary' => [
         'value' => $value,
-        // Resolved up front by resolveFormats(); a miss is a logic error.
-        'format' => $this->formats[$paragraph->bundle() . ':' . $name]
-        ?? throw new \LogicException(sprintf(
-          'No text format was resolved for %s:%s.',
-          $paragraph->bundle(),
-          $name,
-        )),
+        'format' => $this->resolvedFormat($paragraph, $name),
       ],
       // The AI writes the link text; the editor adds the destination.
       'link' => ['uri' => 'route:<nolink>', 'title' => $value],
       default => $value,
     };
+  }
+
+  /**
+   * Returns the text format resolved up front for one field.
+   *
+   * @param \Drupal\paragraphs\ParagraphInterface $paragraph
+   *   The paragraph the field belongs to.
+   * @param string $name
+   *   The field machine name.
+   *
+   * @return string
+   *   The text format id.
+   *
+   * @throws \LogicException
+   *   When resolveFormats() did not resolve one; that is a logic error.
+   */
+  private function resolvedFormat(ParagraphInterface $paragraph, string $name): string {
+    return $this->formats[$paragraph->bundle() . ':' . $name]
+      ?? throw new \LogicException(sprintf(
+        'No text format was resolved for %s:%s.',
+        $paragraph->bundle(),
+        $name,
+      ));
   }
 
 }
