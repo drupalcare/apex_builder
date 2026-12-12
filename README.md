@@ -3,6 +3,9 @@
 *AI-assisted content and landing-page generation for Drupal, built on the free
 [APEX](https://www.drupal.org/project/apex) design system.*
 
+- Documentation: [docs.flashwebcenter.com/apex-builder](https://docs.flashwebcenter.com/apex-builder)
+- Live demo: [apex.flashwebcenter.com](https://apex.flashwebcenter.com/)
+
 APEX Builder adds an AI layer on top of APEX: 12 pre-built content types, an
 **AI Compose** page builder that assembles a landing page from a short
 description, and **AI Assist**: field-level drafting right inside the node form.

@@ -1,6 +1,6 @@
 name: 'APEX Builder'
 type: module
-description: 'Generates pages and content with AI on top of the APEX design system. Ships 12 content types with 4 view modes (card, row, compact, quote) plus a styled full page, and listing Views, an AI Compose page builder, and field-level AI Assist — using your own AI provider key (OpenAI or Claude).'
+description: 'Generates pages and content with AI on top of the APEX design system. Ships 12 content types with 4 view modes (card, row, compact, quote) plus a styled full page, and listing Views, an AI Compose page builder, and field-level AI Assist — using your own AI provider key (OpenAI or Claude). <a href="https://docs.flashwebcenter.com/apex-builder">Documentation</a>, <a href="https://apex.flashwebcenter.com/">Live demo</a>'
 package: 'APEX Builder'
 # Narrower than the rest of the project (`^11.3 || ^12`) on purpose: two hard
 # dependencies exclude Drupal 12 in the form drupal.org ships:
