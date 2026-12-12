@@ -13,7 +13,8 @@ use Symfony\Component\Yaml\Yaml;
  * Pins that all AI traffic in this suite passes through one gateway.
  *
  * THE RULE, one sentence: `apex_builder_ai` is the only module here that talks
- * to `apex_ai_gateway`, and every consumer reaches it through `AiGatewayInterface`.
+ * to `apex_ai_gateway`, and every consumer reaches it through
+ * `AiGatewayInterface`.
  *
  * This is a security property: the gateway is where a prompt leaves the site
  * and a model's reply is turned back into something this suite trusts (output
@@ -200,6 +201,10 @@ final class AiChokePointDriftTest extends TestCase {
     );
     foreach ($iterator as $file) {
       $path = $file->getPathname();
+      // A CI checkout holds the Drupal install inside the project folder.
+      if (str_starts_with($path, $root . '/web/') || str_starts_with($path, $root . '/vendor/')) {
+        continue;
+      }
       if (str_contains($path, '/tests/') || str_contains($path, '/scripts/')) {
         continue;
       }

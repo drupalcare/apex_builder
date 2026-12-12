@@ -69,7 +69,8 @@ final class ApexBuilderServiceCtHooks {
   /**
    * Describes the price once, for the full page and the three listing modes.
    *
-   * Sets `apex_ct_service.price` (see \Drupal\apex_builder_service\Price\ServicePrice)
+   * Sets `apex_ct_service.price` (see
+   * \Drupal\apex_builder_service\Price\ServicePrice)
    * and `apex_ct_service.model_label`. The templates draw it and never test
    * the stored price for truthiness (the v1 defect: '0' printed nothing).
    * Cache: everything comes from the node's own fields, so the node's cache

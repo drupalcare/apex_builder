@@ -15,20 +15,20 @@
 /* Question strip: only when the question differs from the title. */
 .apex-faq-full .apex-ct-faq__question {
   display: grid;
+  padding: var(--apex-space-m);
+  border-radius: var(--apex-radius-lg);
+  background: var(--apex-ct-tint);
   gap: var(--apex-space-2xs);
   max-inline-size: 68ch;
-  padding: var(--apex-space-m);
-  background: var(--apex-ct-tint);
-  border-radius: var(--apex-radius-lg);
 }
 
 .apex-faq-full .apex-ct-faq__question-text {
   margin: 0;
+  text-wrap: pretty;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl);
   line-height: var(--apex-leading-snug);
-  color: var(--r-heading);
-  text-wrap: pretty;
 }
 
 /* Answer sheet: the answer first in the DOM; the rail follows it. */
@@ -38,10 +38,10 @@
 }
 
 .apex-faq-full .apex-ct-faq__answer {
-  order: 1;
   display: grid;
-  gap: var(--apex-space-xs);
   align-content: start;
+  order: 1;
+  gap: var(--apex-space-xs);
   min-inline-size: 0;
 }
 
@@ -50,12 +50,12 @@
 }
 
 .apex-faq-full .apex-ct-faq__rail {
-  order: 2;
   display: grid;
-  gap: var(--apex-space-l);
   align-content: start;
+  order: 2;
   padding-block-start: var(--apex-space-m);
   border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  gap: var(--apex-space-l);
 }
 
 .apex-faq-full .apex-ct-faq__part {
@@ -76,7 +76,9 @@
 /* FX5: one column at every width. The answer is capped at 760px and the
    rail ("All questions") always sits UNDER it, never in a side column. */
 .apex-faq-full .apex-ct-faq__body {
-  max-inline-size: 760px;
+  --apex-ct-faq-answer-measure: 760px;
+
+  max-inline-size: var(--apex-ct-faq-answer-measure);
 }
 
 /* Phone: the picture stays small instead of filling the width. */
@@ -89,20 +91,20 @@
 .apex-faq-full .apex-ct-faq__all {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  font-weight: var(--apex-font-semibold);
   text-decoration: underline;
+  font-weight: var(--apex-font-semibold);
+  gap: 0.35em;
   text-underline-offset: 0.2em;
 }
 
 .apex-faq-full .apex-ct-faq__all:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 /* Card: the "Read the answer" cue is a span (one link per card, F8). */
 .apex-faq-card .apex-ct__meta-item {
-  font-weight: var(--apex-font-semibold);
   color: var(--r-link);
+  font-weight: var(--apex-font-semibold);
 }
 
 /* Accordion (VVJ:vvja): the index page and the "More questions" block. The
@@ -131,18 +133,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--apex-space-s);
-  inline-size: 100%;
-  min-block-size: 3rem;
   margin: 0;
   padding: var(--apex-space-s) 0;
+  text-align: start;
+  color: var(--r-heading);
   border: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
-  color: var(--r-heading);
   font: inherit;
-  text-align: start;
+  gap: var(--apex-space-s);
+  inline-size: 100%;
+  min-block-size: 3rem;
 }
 
 .apex-faq-index .global-toggle .button {
@@ -155,11 +157,11 @@
 }
 
 .apex-faq-index .btn-inner {
+  text-wrap: pretty;
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-snug);
-  text-wrap: pretty;
 }
 
 /* The accordion buttons carry the theme's .button class, whose hover adds a
@@ -170,9 +172,9 @@
 .apex-faq-index .vvja-item .vvja-button:hover,
 .apex-faq-index .vvja-item .vvja-button:focus,
 .apex-faq-index .vvja-item .vvja-button:active {
-  margin-block: 0;
-  transform: none;
   transition-property: color, background-color;
+  transform: none;
+  margin-block: 0;
 }
 
 .apex-faq-index .single-toggle {
@@ -219,7 +221,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .apex-faq-index .single-toggle svg {
-    transition: transform 0.2s;
+    transition: transform var(--apex-duration-normal);
   }
 }
 
@@ -243,9 +245,9 @@
   .apex-faq-compact *::after,
   .apex-faq-index,
   .apex-faq-index * {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -255,7 +257,7 @@
   }
 
   .apex-faq-full .apex-ct-faq__question {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -267,7 +269,7 @@
   }
 
   .apex-faq-full .apex-ct-faq__question {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 

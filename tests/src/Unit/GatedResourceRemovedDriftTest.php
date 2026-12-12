@@ -59,7 +59,9 @@ final class GatedResourceRemovedDriftTest extends TestCase {
         || $file->getFilename() === 'CHANGELOG.md'
         || $file->getRealPath() === __FILE__
         || str_contains($file->getPathname(), '/node_modules/')
-        || str_contains($file->getPathname(), '/vendor/')) {
+        || str_contains($file->getPathname(), '/vendor/')
+        // A CI checkout holds the Drupal install inside the project folder.
+        || str_starts_with($file->getPathname(), $root . '/web/')) {
         continue;
       }
       $scanned++;

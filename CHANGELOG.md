@@ -170,7 +170,7 @@ _Not user-facing, listed because a CHANGELOG that silently omits a release's
 verification work misrepresents what was done to the code._
 
 - Every unit walked through **Stage 1 (build & live-proved)** and **Stage 2
-  (tested)**; records under `docs/planning/stage1/` and `stage2/`.
+  (tested)**.
 - Four tests added for invariants that were **unpinned and found by mutation**,
   not by reading: the AI rate-limit ceiling could be raised to 999,999 with the
   suite still green; the "corrective" JSON retry was never asserted to differ

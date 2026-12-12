@@ -34,6 +34,7 @@
   {% endif %}
   <div class="apex-ct__body">
     {% if has_place and not has_image %}
+      {# Safe: core string formatter output, already escaped; striptags removes the field wrappers and keeps entities encoded, so raw only avoids double escaping. #}
       <p class="apex-ct-location__cardplace">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ place|raw }}</p>
     {% endif %}
     {% if (content.apex_category and not node.apex_category.isEmpty) %}
@@ -45,6 +46,7 @@
     {% endif %}
     {% if has_place and has_image %}
       <div class="apex-ct__meta">
+        {# Safe: core string formatter output, already escaped; striptags removes the field wrappers and keeps entities encoded, so raw only avoids double escaping. #}
         <span class="apex-ct__meta-item">{{ include('@apex_builder/apex-ct-icon.html.twig', {name: 'location_on', path: apex_ct_icons.location_on}, false) }}{{ place|raw }}</span>
       </div>
     {% endif %}

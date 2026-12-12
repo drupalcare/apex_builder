@@ -26,6 +26,8 @@ APEX Builder is free and licensed GPL-2.0-or-later, like APEX itself.
 - [`apex`](https://www.drupal.org/project/apex): the parent design system
 - [`apex_ai_gateway`](https://www.drupal.org/project/apex): AI provider
   connectivity (OpenAI / Claude), used by the AI features
+- [`field_group`](https://www.drupal.org/project/field_group): groups fields on
+  the content-type forms and displays
 - `paragraphs` (Drupal core contrib): for the landing-page content type and AI
   Compose
 

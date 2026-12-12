@@ -39,22 +39,22 @@
 
 .apex-service-full .apex-ct-service__main > section > h2 {
   margin: 0;
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-2xl);
   line-height: var(--apex-leading-tight);
-  color: var(--r-heading);
-  text-wrap: balance;
 }
 
 /* D3: share and topics live together at the foot (no left rail on this type). */
 .apex-service-full .apex-ct-service__foot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--apex-space-m) var(--apex-space-xl);
-  justify-content: space-between;
   align-items: start;
+  justify-content: space-between;
   padding-block-start: var(--apex-space-l);
   border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  gap: var(--apex-space-m) var(--apex-space-xl);
 }
 
 .apex-service-full .apex-ct-service__foot-part {
@@ -91,26 +91,26 @@
 .apex-service-card .apex-ct-service__price dt,
 .apex-service-row .apex-ct-service__price dt,
 .apex-service-compact .apex-ct-service__price dt {
-  font-size: var(--apex-text-xs);
-  font-weight: var(--apex-font-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-semibold);
 }
 
 .apex-service-full .apex-ct__facts .apex-ct-service__figure {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 0.3em;
   margin-block-start: var(--apex-space-2xs);
+  letter-spacing: -0.01em;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: 1.875rem;
-  line-height: 1.1;
   font-weight: var(--apex-font-bold);
-  color: var(--r-heading);
+  line-height: 1.1;
+  gap: 0 0.3em;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 }
 
 .apex-service-full .apex-ct-service__from,
@@ -121,27 +121,27 @@
 .apex-service-card .apex-ct-service__unit,
 .apex-service-row .apex-ct-service__unit,
 .apex-service-compact .apex-ct-service__unit {
-  font-family: var(--apex-font-body);
-  font-size: var(--apex-text-base);
-  font-weight: var(--apex-font-medium);
   letter-spacing: 0;
   color: var(--apex-ct-muted);
+  font-family: var(--apex-font-global);
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-medium);
 }
 
 .apex-service-full .apex-ct__facts .apex-ct-service__figure--text {
+  letter-spacing: 0;
   font-size: var(--apex-text-2xl);
   line-height: var(--apex-leading-tight);
-  letter-spacing: 0;
 }
 
 .apex-service-full .apex-ct__facts .apex-ct-service__note {
   flex-basis: 100%;
   margin: var(--apex-space-3xs) 0 0;
-  font-family: var(--apex-font-body);
-  font-size: var(--apex-text-xs);
-  font-weight: var(--apex-font-normal);
   letter-spacing: 0;
   color: var(--apex-ct-muted);
+  font-family: var(--apex-font-global);
+  font-size: var(--apex-text-xs);
+  font-weight: var(--apex-font-normal);
 }
 
 /* Listings: the price is the one bold item in the meta line. */
@@ -149,8 +149,8 @@
 .apex-service-card .apex-ct-service__tag b,
 .apex-service-row .apex-ct-service__tag b,
 .apex-service-compact .apex-ct-service__tag b {
-  font-weight: var(--apex-font-semibold);
   color: var(--r-heading);
+  font-weight: var(--apex-font-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -182,11 +182,11 @@
 
 .apex-service-full .apex-ct-service__deliverables .apex-ct__prose ul > li::before,
 .apex-service-full .apex-ct-service__deliverables .apex-ct__prose:not(:has(> :not(p))) > p::before {
+  margin-block-start: 0.2em;
   content: "";
+  background: currentColor;
   inline-size: 1.25em;
   block-size: 1.25em;
-  margin-block-start: 0.2em;
-  background: currentcolor;
   mask: url("../../../icons/material/check.svg") center / contain no-repeat;
 }
 
@@ -208,24 +208,24 @@
 
 @container apex-ct (width >= 60rem) {
   .apex-service-full .apex-ct-service__layout {
-    grid-template-columns: minmax(0, 1fr) 22rem;
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: var(--apex-space-3xl);
     grid-template-areas:
       "intro offer"
       "media offer"
       "main offer"
       "foot foot";
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--apex-space-3xl);
   }
 
   /* No offer content: the column is dropped at every width. */
   .apex-service-full .apex-ct-service__layout:not(:has(.apex-ct-service__offer)) {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "intro"
       "media"
       "main"
       "foot";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .apex-service-full .apex-ct-service__intro {
@@ -233,10 +233,10 @@
   }
 
   .apex-service-full .apex-ct-service__offer {
-    grid-area: offer;
     position: sticky;
-    inset-block-start: var(--apex-space-l);
+    grid-area: offer;
     align-self: start;
+    inset-block-start: var(--apex-space-l);
   }
 
   .apex-service-full .apex-ct-service__media {
@@ -277,9 +277,9 @@
   .apex-service-card *::after,
   .apex-service-row *::after,
   .apex-service-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -292,7 +292,7 @@
   }
 
   .apex-service-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -302,7 +302,7 @@
   }
 
   .apex-service-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

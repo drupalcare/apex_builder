@@ -338,11 +338,11 @@
   background-color: transparent;
 }
 
-.apex-ct .apex-ct__prose tbody tr:nth-child(even) > :is(th, td) {
+.apex-ct .apex-ct__prose tr:has(> td):nth-child(even) > :is(th, td) {
   background-color: var(--apex-ct-tint);
 }
 
-.apex-ct .apex-ct__prose thead th {
+.apex-ct .apex-ct__prose tr:not(:has(> td)) > th {
   border-block-end: var(--apex-border-thick, 4px) solid currentColor;
   font-size: var(--apex-text-xs, 0.875rem);
 }

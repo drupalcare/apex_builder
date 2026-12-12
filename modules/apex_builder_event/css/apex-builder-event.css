@@ -11,15 +11,15 @@
 .apex-event-row .apex-ct-event__tile {
   display: grid;
   place-items: center;
-  min-inline-size: 5.5rem;
   padding: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem);
+  text-align: center;
+  text-decoration: none;
+  color: var(--r-text);
   border: var(--apex-border-thin, 1px) solid var(--r-border);
   border-radius: var(--apex-radius-md, 0.25rem);
   background: var(--r-background);
-  color: var(--r-text);
   line-height: 1.1;
-  text-align: center;
-  text-decoration: none;
+  min-inline-size: 5.5rem;
 }
 
 .apex-event-full .apex-ct-event__tile-day,
@@ -33,10 +33,10 @@
 .apex-event-full .apex-ct-event__tile-month,
 .apex-event-card .apex-ct-event__tile-month,
 .apex-event-row .apex-ct-event__tile-month {
+  letter-spacing: var(--apex-tracking-wide, 0.025em);
+  text-transform: uppercase;
   font-size: var(--apex-text-xs, 0.875rem);
   font-weight: var(--apex-font-semibold, 600);
-  text-transform: uppercase;
-  letter-spacing: var(--apex-tracking-wide, 0.025em);
 }
 
 /* Full page: the head. Image 7/12 beside the ticket 5/12 from 60rem. */
@@ -108,8 +108,8 @@
 
 .apex-event-full .apex-ct-event__tz {
   display: block;
-  font-size: var(--apex-text-xs, 0.875rem);
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
 }
 
 .apex-event-full .apex-ct__facts address {
@@ -137,13 +137,13 @@
 .apex-event-full .apex-ct-event__status {
   display: flex;
   align-items: center;
-  gap: 0.5em;
   margin: 0;
   padding: var(--apex-space-2xs, 0.5rem) var(--apex-space-s, 1rem);
+  color: var(--r-background);
   border-radius: var(--apex-radius-md, 0.25rem);
   background: var(--r-text);
-  color: var(--r-background);
   font-weight: var(--apex-font-semibold, 600);
+  gap: 0.5em;
 }
 
 .apex-event-full .apex-ct-event__status :is(.field, .field__item) {
@@ -153,8 +153,8 @@
 .apex-event-card .apex-ct__meta .apex-ct-event__word,
 .apex-event-row .apex-ct__meta .apex-ct-event__word,
 .apex-event-compact .apex-ct__meta .apex-ct-event__word {
-  font-weight: var(--apex-font-semibold, 600);
   color: var(--r-text);
+  font-weight: var(--apex-font-semibold, 600);
 }
 
 /* Actions: the one primary button (apex_theme's .button) and a quiet link. */
@@ -180,12 +180,12 @@
    Under 60rem one column, the rail a wrapping strip above the body. */
 .apex-event-full .apex-ct__layout {
   display: grid;
-  gap: var(--apex-space-xl, 3rem);
-  margin-block-start: var(--apex-space-2xl, 4rem);
   grid-template-areas:
     "rail"
     "main"
     "people";
+  margin-block-start: var(--apex-space-2xl, 4rem);
+  gap: var(--apex-space-xl, 3rem);
 }
 
 .apex-event-full .apex-ct__layout--norail {
@@ -205,11 +205,11 @@
 }
 
 .apex-event-full .apex-ct__rail {
-  grid-area: rail;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--apex-space-l, 2rem) var(--apex-space-xl, 3rem);
+  grid-area: rail;
   align-content: start;
+  gap: var(--apex-space-l, 2rem) var(--apex-space-xl, 3rem);
 }
 
 .apex-event-full .apex-ct__main {
@@ -223,12 +223,12 @@
 
 @container apex-ct (width >= 60rem) {
   .apex-event-full .apex-ct__layout {
-    grid-template-columns: 13rem minmax(0, 1fr);
     grid-template-areas:
       "rail main"
       "rail people";
-    column-gap: var(--apex-space-2xl, 4rem);
+    grid-template-columns: 13rem minmax(0, 1fr);
     align-items: start;
+    column-gap: var(--apex-space-2xl, 4rem);
   }
 
   .apex-event-full .apex-ct__layout--nopeople {
@@ -236,10 +236,10 @@
   }
 
   .apex-event-full .apex-ct__layout--norail {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "main"
       "people";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .apex-event-full .apex-ct__layout--norail.apex-ct__layout--nopeople {
@@ -247,9 +247,9 @@
   }
 
   .apex-event-full .apex-ct__rail {
+    position: sticky;
     display: grid;
     gap: var(--apex-space-m, 1.5rem);
-    position: sticky;
     inset-block-start: var(--apex-space-l, 2rem);
   }
 
@@ -261,41 +261,41 @@
 
 @container apex-ct (width >= 72rem) {
   .apex-event-full .apex-ct__layout {
-    grid-template-columns: 13rem minmax(0, 1fr) 15rem;
     grid-template-areas: "rail main people";
+    grid-template-columns: 13rem minmax(0, 1fr) 15rem;
   }
 
   .apex-event-full .apex-ct__layout--nopeople {
-    grid-template-columns: 13rem minmax(0, 1fr);
     grid-template-areas: "rail main";
+    grid-template-columns: 13rem minmax(0, 1fr);
   }
 
   .apex-event-full .apex-ct__layout--norail {
-    grid-template-columns: minmax(0, 1fr) 15rem;
     grid-template-areas: "main people";
+    grid-template-columns: minmax(0, 1fr) 15rem;
   }
 
   .apex-event-full .apex-ct__layout--norail.apex-ct__layout--nopeople {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "main";
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .apex-event-full .apex-ct__main > h2,
 .apex-event-full .apex-ct-event__speakers > h2 {
   margin: 0 0 var(--apex-space-s, 1rem);
+  color: var(--r-heading);
   font-size: var(--apex-text-2xl, 1.9531rem);
   line-height: var(--apex-leading-tight, 1.25);
-  color: var(--r-heading);
 }
 
 .apex-event-full .apex-ct-event__people h2 {
   margin: 0 0 var(--apex-space-s, 1rem);
-  font-size: var(--apex-text-xs, 0.875rem);
-  font-weight: var(--apex-font-semibold, 600);
   letter-spacing: var(--apex-tracking-wide, 0.025em);
   text-transform: uppercase;
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
+  font-weight: var(--apex-font-semibold, 600);
 }
 
 /* Body typography: every rich-text output case of the body. */
@@ -304,17 +304,17 @@
 }
 
 .apex-event-full .apex-ct__prose h2 {
-  margin-block: 1.6em 0.5em;
+  color: var(--r-heading);
   font-size: var(--apex-text-2xl, 1.9531rem);
   line-height: var(--apex-leading-tight, 1.25);
-  color: var(--r-heading);
+  margin-block: 1.6em 0.5em;
 }
 
 .apex-event-full .apex-ct__prose h3 {
-  margin-block: 1.4em 0.4em;
+  color: var(--r-heading);
   font-size: var(--apex-text-xl, 1.5625rem);
   line-height: var(--apex-leading-snug, 1.375);
-  color: var(--r-heading);
+  margin-block: 1.4em 0.4em;
 }
 
 .apex-event-full .apex-ct__prose :is(h2, h3):first-child {
@@ -412,7 +412,7 @@
   .apex-event-card .apex-ct-event__tile,
   .apex-event-row .apex-ct-event__tile,
   .apex-event-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -434,9 +434,9 @@
   .apex-event-card *::after,
   .apex-event-row *::after,
   .apex-event-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -452,7 +452,7 @@
 
 @media print {
   .apex-event-full .apex-ct__aside {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

@@ -15,13 +15,13 @@
 
 .apex-person-full .apex-ct-person__intro {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
   grid-template-areas:
     "img who"
     "lede lede"
     "exp exp";
-  gap: var(--apex-space-s) var(--apex-space-m);
+  grid-template-columns: 6rem minmax(0, 1fr);
   align-items: center;
+  gap: var(--apex-space-s) var(--apex-space-m);
 }
 
 .apex-person-full .apex-ct-person__intro > .apex-ct__media {
@@ -29,12 +29,12 @@
 }
 
 .apex-person-full .apex-ct-person__who {
-  grid-area: who;
   display: flex;
   flex-direction: column;
+  grid-area: who;
   align-items: flex-start;
-  gap: var(--apex-space-3xs);
   margin: 0;
+  gap: var(--apex-space-3xs);
 }
 
 /* Field wrappers are block boxes; inside the who line they must not break it. */
@@ -44,9 +44,9 @@
 
 /* T-per1: the field wrapper's own size/weight must not shrink the role line. */
 .apex-person-full .apex-ct-person__who :is(.field, .apex-field) {
+  color: inherit;
   font-size: inherit;
   font-weight: inherit;
-  color: inherit;
 }
 
 .apex-person-full .apex-ct-person__job {
@@ -56,8 +56,8 @@
 }
 
 .apex-person-full .apex-ct-person__pronouns {
-  font-size: var(--apex-text-sm, 0.875rem);
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
 }
 
 .apex-person-full .apex-ct-person__intro > .apex-ct__lede {
@@ -72,24 +72,24 @@
 
 .apex-person-full .apex-ct-person__expertise h2 {
   margin: 0 0 var(--apex-space-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apex-ct-muted);
   font-family: var(--apex-font-global);
   font-size: var(--apex-text-xs);
   font-weight: var(--apex-font-semibold);
   line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--apex-ct-muted);
 }
 
 /* Expertise values are unlinked chips (the family chip look, without a link). */
 .apex-person-full .apex-ct-person__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--apex-space-2xs);
   margin: 0;
   padding: 0;
-  font-size: var(--apex-text-xs);
   list-style: none;
+  font-size: var(--apex-text-xs);
+  gap: var(--apex-space-2xs);
 }
 
 .apex-person-full .apex-ct-person__chips li {
@@ -100,11 +100,11 @@
 
 /* Collapse: no portrait, one column; nothing reserves its space. */
 .apex-person-full .apex-ct-person__intro:not(:has(> .apex-ct__media)) {
-  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "who"
     "lede"
     "exp";
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* F19: the full-page portrait is a 1:1 crop. */
@@ -117,20 +117,20 @@
    source, so it reads first on phones. */
 .apex-person-full .apex-ct-person__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "aside"
     "main";
-  gap: var(--apex-space-xl);
+  grid-template-columns: minmax(0, 1fr);
   padding-block-start: var(--apex-space-xl);
   border-block-start: var(--apex-border-thin) solid var(--apex-ct-rule);
+  gap: var(--apex-space-xl);
 }
 
 .apex-person-full .apex-ct-person__main {
-  grid-area: main;
   display: grid;
-  gap: var(--apex-space-xl);
+  grid-area: main;
   align-content: start;
+  gap: var(--apex-space-xl);
   min-inline-size: 0;
 }
 
@@ -180,11 +180,11 @@
 }
 
 .apex-person-full .apex-ct__facts dd .apex-icon {
+  margin-inline-start: 0.2em;
+  vertical-align: -0.25em;
+  color: var(--apex-ct-muted);
   inline-size: 1.25em;
   block-size: 1.25em;
-  margin-inline-start: 0.2em;
-  color: var(--apex-ct-muted);
-  vertical-align: -0.25em;
 }
 
 /* Body typography for person (v2): headings, lists, quotes, tables. */
@@ -198,24 +198,24 @@
 
 .apex-person-full .apex-ct__prose h2 {
   margin: var(--apex-space-xl) 0 var(--apex-space-s);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-bold);
   line-height: var(--apex-leading-tight);
-  color: var(--r-heading);
 }
 
 .apex-person-full .apex-ct__prose h3 {
   margin: var(--apex-space-l) 0 var(--apex-space-2xs);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-tight);
-  color: var(--r-heading);
 }
 
 .apex-person-full .apex-ct__prose a {
-  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-thickness: max(var(--pb-px1, 1px), 0.06em);
   text-underline-offset: 0.2em;
 }
 
@@ -234,12 +234,12 @@
 .apex-person-compact .apex-ct-person__noimage {
   display: grid;
   place-items: center;
+  color: var(--apex-ct-muted);
+  background-color: var(--apex-ct-tint);
+  font-size: var(--apex-text-4xl);
   inline-size: 100%;
   block-size: 100%;
   aspect-ratio: var(--apex-ratio-square);
-  background-color: var(--apex-ct-tint);
-  font-size: var(--apex-text-4xl);
-  color: var(--apex-ct-muted);
 }
 
 .apex-person-row .apex-ct__avatar .apex-ct-person__noimage,
@@ -303,12 +303,12 @@
 
 @container apex-ct (width >= 48rem) {
   .apex-person-full .apex-ct-person__intro {
-    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
     grid-template-areas:
       "img who"
       "img lede"
       "img exp";
     grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
     align-items: start;
     gap: var(--apex-space-m) var(--apex-space-xl);
   }
@@ -318,12 +318,12 @@
   }
 
   .apex-person-full .apex-ct-person__intro:not(:has(> .apex-ct__media)) {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "who"
       "lede"
       "exp";
     grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -331,10 +331,10 @@
   /* F7: with a contact aside, it starts at the intro's top row beside the
      portrait and lede (no empty right half); the layout wrapper steps aside. */
   .apex-person-full .apex-ct-person:has(.apex-ct-person__aside) {
-    grid-template-columns: minmax(0, 1fr) 20rem;
     grid-template-areas:
       "intro aside"
       "main aside";
+    grid-template-columns: minmax(0, 1fr) 20rem;
     align-items: start;
     column-gap: var(--apex-space-xl);
   }
@@ -348,8 +348,8 @@
   }
 
   .apex-person-full .apex-ct-person:has(.apex-ct-person__aside) .apex-ct-person__aside {
-    grid-area: aside;
     position: sticky;
+    grid-area: aside;
     inset-block-start: var(--apex-space-l);
   }
 
@@ -359,18 +359,18 @@
   }
 
   .apex-person-full .apex-ct-person__layout {
-    grid-template-columns: minmax(0, 1fr) 20rem;
     grid-template-areas: "main aside";
+    grid-template-columns: minmax(0, 1fr) 20rem;
   }
 
   .apex-person-full .apex-ct-person__layout:not(:has(.apex-ct-person__aside)) {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "main";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .apex-person-full .apex-ct-person__layout:not(:has(.apex-ct-person__main)) {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "aside";
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -392,9 +392,9 @@
   .apex-person-card *::after,
   .apex-person-row *::after,
   .apex-person-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -407,7 +407,7 @@
   }
 
   .apex-person-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -420,14 +420,14 @@
   }
 
   .apex-person-full .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
 @media print {
   .apex-person-full .apex-ct__facts {
     position: static;
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }

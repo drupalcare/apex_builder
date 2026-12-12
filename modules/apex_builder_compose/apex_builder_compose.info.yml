@@ -2,7 +2,7 @@ name: 'APEX Builder AI Compose'
 type: module
 description: 'AI page composition for APEX Builder: describe a landing page and assemble it from the installed paragraphs_bundles library.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.3
 
 # The paragraph-bundle modules Compose can build are discovered at runtime from
 # whatever is installed; they are not hard dependencies. Compose only requires

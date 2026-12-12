@@ -2,7 +2,7 @@ name: 'APEX Builder — Person'
 type: module
 description: 'Person content type (apex_person) for APEX Builder. Use for individual people — team members, speakers, authors, staff, profiles. Schema.org Person only. Organizations and bands are not modeled here.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.3
 dependencies:
   - drupal:link
   - paragraphs:paragraphs

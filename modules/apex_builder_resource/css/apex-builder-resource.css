@@ -35,8 +35,8 @@
 
 .apex-resource-full .apex-ct__lede {
   margin: 0;
-  line-height: var(--apex-leading-snug, 1.35);
   text-wrap: pretty;
+  line-height: var(--apex-leading-snug, 1.35);
 }
 
 .apex-resource-full .apex-ct__lede :is(div, p) {
@@ -46,10 +46,10 @@
 /* The get panel: one tinted box that is its own container. The cover sits
    beside the text when the panel is 34rem wide or more, above it below. */
 .apex-resource-full .apex-ct-resource__get {
-  container: get / inline-size;
   padding: var(--apex-space-m, 1.5rem);
-  background-color: var(--apex-ct-tint);
   border-radius: var(--apex-radius-lg, 0.5rem);
+  background-color: var(--apex-ct-tint);
+  container: get / inline-size;
 }
 
 .apex-resource-full .apex-ct-resource__get-inner {
@@ -75,9 +75,9 @@
 }
 
 .apex-resource-full .apex-ct-resource__get .apex-ct__facts {
+  position: static;
   padding: 0;
   background: none;
-  position: static;
 }
 
 .apex-resource-full .apex-ct-resource__get .apex-ct__facts dd {
@@ -102,9 +102,9 @@
 
 .apex-resource-full .apex-ct-resource__note {
   margin: 0;
-  font-size: var(--apex-text-xs, 0.875rem);
   text-align: center;
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs, 0.875rem);
 }
 
 @container get (width >= 34rem) {
@@ -126,12 +126,12 @@
 }
 
 .apex-resource-full .apex-ct-resource__rail {
-  order: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--apex-space-m, 1.5rem) var(--apex-space-xl, 3rem);
+  order: 2;
   padding-block-start: var(--apex-space-m, 1.5rem);
   border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  gap: var(--apex-space-m, 1.5rem) var(--apex-space-xl, 3rem);
 }
 
 .apex-resource-full .apex-ct-resource__rail-part {
@@ -145,10 +145,10 @@
 }
 
 .apex-resource-full .apex-ct-resource__main {
-  order: 1;
   display: grid;
-  gap: var(--apex-space-l, 2rem);
   align-content: start;
+  order: 1;
+  gap: var(--apex-space-l, 2rem);
   min-inline-size: 0;
 }
 
@@ -159,9 +159,9 @@
 
 .apex-resource-full .apex-ct-resource__about > h2 {
   margin: 0;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl, 1.5625rem);
-  color: var(--r-heading);
 }
 
 @container apexresource (width >= 46rem) {
@@ -174,14 +174,14 @@
 
   .apex-resource-full .apex-ct-resource__rail {
     position: sticky;
-    inset-block-start: var(--apex-space-l, 2rem);
-    order: 0;
     display: grid;
-    gap: var(--apex-space-l, 2rem);
     align-content: start;
     align-self: start;
+    order: 0;
     padding: 0;
     border: 0;
+    inset-block-start: var(--apex-space-l, 2rem);
+    gap: var(--apex-space-l, 2rem);
   }
 
   .apex-resource-full.apex-ct--no-rail .apex-ct-resource__body-inner {
@@ -199,11 +199,11 @@
 /* Wide page (container >= 60rem): intro and body left, the panel right. */
 @container apex-ct (width >= 60rem) {
   .apex-resource-full .apex-ct-resource__layout {
-    grid-template-columns: minmax(0, 1fr) 22rem;
     grid-template-areas:
       "intro get"
       "body get";
     grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 22rem;
     column-gap: var(--apex-space-2xl, 4rem);
     row-gap: var(--apex-space-xl, 3rem);
   }
@@ -223,20 +223,20 @@
 
   /* Without a panel there is one column of text. */
   .apex-resource-full.apex-ct-resource--no-panel .apex-ct-resource__layout {
-    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "intro"
       "body";
     grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* A nearly empty resource: one 44rem column, panel then rail. */
   .apex-resource-full.apex-ct-resource--panel-only .apex-ct-resource__layout {
-    grid-template-columns: minmax(0, 44rem);
     grid-template-areas:
       "get"
       "body";
     grid-template-rows: auto;
+    grid-template-columns: minmax(0, 44rem);
   }
 }
 
@@ -261,20 +261,20 @@
 
 .apex-resource-full .apex-ct__prose h2 {
   margin-block-start: var(--apex-space-xl, 3rem);
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-2xl, 2rem);
   line-height: var(--apex-leading-tight, 1.2);
-  color: var(--r-heading);
-  text-wrap: balance;
 }
 
 .apex-resource-full .apex-ct__prose h3 {
   margin-block-start: var(--apex-space-l, 2rem);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl, 1.5625rem);
   font-weight: var(--apex-font-semibold, 600);
   line-height: var(--apex-leading-snug, 1.35);
-  color: var(--r-heading);
 }
 
 .apex-resource-full .apex-ct__prose :is(h2, h3):first-child {
@@ -310,9 +310,9 @@
   .apex-resource-card *::after,
   .apex-resource-row *::after,
   .apex-resource-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -322,7 +322,7 @@
   }
 
   .apex-resource-full .apex-ct-resource__get {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -335,9 +335,8 @@
   }
 
   .apex-resource-full .apex-ct-resource__get {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
-
 }
 
 @media print {

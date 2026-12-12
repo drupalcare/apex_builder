@@ -36,8 +36,8 @@
 
 .apex-article-full .apex-ct__lede {
   margin: 0 0 var(--apex-space-m, 1.5rem);
-  line-height: var(--apex-leading-snug, 1.35);
   text-wrap: pretty;
+  line-height: var(--apex-leading-snug, 1.35);
 }
 
 .apex-article-full .apex-ct__lede :is(div, p) {
@@ -77,12 +77,12 @@
 }
 
 .apex-article-full .apex-ct-article__rail {
-  order: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--apex-space-m, 1.5rem) var(--apex-space-xl, 3rem);
+  order: 2;
   padding-block-start: var(--apex-space-m, 1.5rem);
   border-block-start: var(--apex-border-thin, 1px) solid var(--apex-ct-rule);
+  gap: var(--apex-space-m, 1.5rem) var(--apex-space-xl, 3rem);
 }
 
 .apex-article-full .apex-ct-article__rail-part {
@@ -111,14 +111,14 @@
 
   .apex-article-full .apex-ct-article__rail {
     position: sticky;
-    inset-block-start: var(--apex-space-l, 2rem);
-    order: 0;
     display: grid;
-    gap: var(--apex-space-l, 2rem);
     align-content: start;
     align-self: start;
+    order: 0;
     padding: 0;
     border: 0;
+    inset-block-start: var(--apex-space-l, 2rem);
+    gap: var(--apex-space-l, 2rem);
   }
 
   .apex-article-full.apex-ct--no-rail .apex-ct-article__body {
@@ -137,21 +137,21 @@
 
 .apex-article-full .apex-ct__prose h2 {
   margin-block-start: var(--apex-space-xl, 3rem);
+  letter-spacing: var(--apex-tracking-tight, -0.01em);
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-2xl, 2rem);
   line-height: var(--apex-leading-tight, 1.2);
-  letter-spacing: var(--apex-tracking-tight, -0.01em);
-  color: var(--r-heading);
-  text-wrap: balance;
 }
 
 .apex-article-full .apex-ct__prose h3 {
   margin-block-start: var(--apex-space-l, 2rem);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl, 1.5625rem);
   font-weight: var(--apex-font-semibold, 600);
   line-height: var(--apex-leading-snug, 1.35);
-  color: var(--r-heading);
 }
 
 .apex-article-full .apex-ct__prose :is(h2, h3) + * {
@@ -160,12 +160,12 @@
 
 .apex-article-full .apex-ct__prose a {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--pb-px1, 1px);
   text-underline-offset: 0.2em;
 }
 
 .apex-article-full .apex-ct__prose a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 .apex-article-full .apex-ct__prose strong {
@@ -196,9 +196,9 @@
   .apex-article-card *::after,
   .apex-article-row *::after,
   .apex-article-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -217,7 +217,6 @@
   .apex-article-compact .apex-icon {
     fill: CanvasText;
   }
-
 }
 
 @media print {

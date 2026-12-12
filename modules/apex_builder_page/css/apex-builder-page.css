@@ -20,13 +20,13 @@
 /* Full page: lede | picture over main | about, in a grid on the node. */
 .apex-page-full .apex-ct-page__layout {
   display: grid;
-  gap: var(--apex-space-l, 2rem);
-  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "lede"
     "figure"
     "main"
     "about";
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--apex-space-l, 2rem);
 }
 
 .apex-page-full .apex-ct-page__lede-wrap {
@@ -37,8 +37,8 @@
 
 .apex-page-full .apex-ct__lede {
   margin: 0;
-  line-height: var(--apex-leading-snug, 1.35);
   text-wrap: pretty;
+  line-height: var(--apex-leading-snug, 1.35);
 }
 
 .apex-page-full .apex-ct__lede :is(div, p) {
@@ -65,10 +65,10 @@
 }
 
 .apex-page-full .apex-ct-page__about {
-  grid-area: about;
   display: grid;
-  gap: var(--apex-space-m, 1.5rem);
+  grid-area: about;
   align-content: start;
+  gap: var(--apex-space-m, 1.5rem);
 }
 
 .apex-page-full .apex-ct-page__topics,
@@ -80,14 +80,14 @@
 
 @container apex-ct (width >= 56rem) {
   .apex-page-full .apex-ct-page__layout {
-    grid-template-columns: minmax(0, 68ch) minmax(17rem, 22rem);
-    grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "lede figure"
       "main figure"
       "main about";
-    column-gap: var(--apex-space-2xl, 4rem);
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 68ch) minmax(17rem, 22rem);
     justify-content: space-between;
+    column-gap: var(--apex-space-2xl, 4rem);
   }
 
   .apex-page-full .apex-ct-page__about {
@@ -98,18 +98,18 @@
 
   /* F7: without a picture the aside (topics, share) starts at the lede's row. */
   .apex-page-full.apex-ct-page--no-figure:not(.apex-ct--no-aside) .apex-ct-page__layout {
-    grid-template-rows: auto 1fr;
     grid-template-areas:
       "lede about"
       "main about";
+    grid-template-rows: auto 1fr;
   }
 
   .apex-page-full.apex-ct--no-aside .apex-ct-page__layout {
-    grid-template-columns: minmax(0, 68ch);
-    grid-template-rows: auto;
     grid-template-areas:
       "lede"
       "main";
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 68ch);
   }
 }
 
@@ -124,21 +124,21 @@
 
 .apex-page-full .apex-ct__prose h2 {
   margin-block-start: var(--apex-space-xl, 3rem);
+  letter-spacing: var(--apex-tracking-tight, -0.01em);
+  text-wrap: balance;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-2xl, 2rem);
   line-height: var(--apex-leading-tight, 1.2);
-  letter-spacing: var(--apex-tracking-tight, -0.01em);
-  color: var(--r-heading);
-  text-wrap: balance;
 }
 
 .apex-page-full .apex-ct__prose h3 {
   margin-block-start: var(--apex-space-l, 2rem);
+  color: var(--r-heading);
   font-family: var(--apex-font-heading);
   font-size: var(--apex-text-xl, 1.5625rem);
   font-weight: var(--apex-font-semibold, 600);
   line-height: var(--apex-leading-snug, 1.35);
-  color: var(--r-heading);
 }
 
 .apex-page-full .apex-ct__prose :is(h2, h3) + * {
@@ -147,12 +147,12 @@
 
 .apex-page-full .apex-ct__prose a {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--pb-px1, 1px);
   text-underline-offset: 0.2em;
 }
 
 .apex-page-full .apex-ct__prose a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--pb-px2, 2px);
 }
 
 .apex-page-full .apex-ct__prose strong {
@@ -183,9 +183,9 @@
   .apex-page-card *::after,
   .apex-page-row *::after,
   .apex-page-compact *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -200,7 +200,6 @@
   .apex-page-compact .apex-icon {
     fill: CanvasText;
   }
-
 }
 
 @media print {

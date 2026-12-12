@@ -45,6 +45,8 @@ final class CrossReferenceDecoupleTest extends KernelTestBase {
     'path',
     'path_alias',
     'field_group',
+    'entity_reference_revisions',
+    'paragraphs',
     'node',
     'apex',
     'apex_builder',

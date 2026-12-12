@@ -71,7 +71,8 @@ final class EditorSurface implements EditorSurfaceInterface {
       return FALSE;
     }
 
-    // apex_builder_assist's own permission (`restrict access: true`), unchanged.
+    // apex_builder_assist's own permission (`restrict access: true`),
+    // unchanged.
     if (!$this->currentUser->hasPermission('use apex builder ai assist')) {
       return FALSE;
     }

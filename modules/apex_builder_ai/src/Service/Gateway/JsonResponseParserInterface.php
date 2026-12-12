@@ -7,7 +7,8 @@ namespace Drupal\apex_builder_ai\Service\Gateway;
 /**
  * Extracts a JSON object from a raw AI model response.
  *
- * The apex_ai_gateway module has no structured-output mode, so models often wrap JSON
+ * The apex_ai_gateway module has no structured-output mode, so models often
+ * wrap JSON
  * in prose or markdown code fences. This parser recovers the JSON object from
  * that noise.
  */

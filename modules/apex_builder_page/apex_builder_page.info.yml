@@ -2,7 +2,7 @@ name: 'APEX Builder — Page'
 type: module
 description: 'Static page content type (apex_page) for APEX Builder. Use for Privacy Policy, Terms, About copy, and other long-form static content. Optional paragraph sections can follow the body; for pages built entirely from sections, use apex_builder_landing_page.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.3
 dependencies:
   - paragraphs:paragraphs
   - apex_builder:apex_builder

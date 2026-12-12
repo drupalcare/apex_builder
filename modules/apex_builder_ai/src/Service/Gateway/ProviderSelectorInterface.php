@@ -9,7 +9,8 @@ use Drupal\apex_ai_gateway\Service\Provider\AiProviderInterface;
 /**
  * Selects the AI provider APEX Builder should use for a request.
  *
- * The apex_ai_gateway module ships two provider services (Claude, OpenAI) but no
+ * The apex_ai_gateway module ships two provider services (Claude, OpenAI) but
+ * no
  * service that resolves the "active" one from configuration. This selector
  * fills that gap:
  * it reads the configured preference, checks availability, and falls back to

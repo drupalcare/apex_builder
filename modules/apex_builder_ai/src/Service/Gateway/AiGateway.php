@@ -14,7 +14,8 @@ use Psr\Log\LoggerInterface;
 /**
  * Provider-agnostic gateway over apex_ai_gateway for APEX Builder AI features.
  *
- * Adds the two capabilities apex_ai_gateway's provider layer lacks: it selects the
+ * Adds the two capabilities apex_ai_gateway's provider layer lacks: it selects
+ * the
  * active provider, and it coaxes and validates structured JSON output with a
  * single corrective retry.
  */

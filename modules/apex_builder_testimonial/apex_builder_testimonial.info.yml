@@ -2,7 +2,7 @@ name: 'APEX Builder — Testimonial'
 type: module
 description: 'Testimonial content type (apex_testimonial) for APEX Builder. Customer or client quotes for social proof. WebPage markup, never Review. AI writing is disabled on this type — testimonials are attributed human statements; AI-generated testimonials carry FTC fabrication risk.'
 package: 'APEX Builder'
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.3
 dependencies:
   - drupal:link
   - apex_builder:apex_builder

@@ -12,8 +12,8 @@
 .apex-testimonial-row .apex-ct__avatar,
 .apex-testimonial-compact .apex-ct__avatar,
 .apex-testimonial-quote .apex-ct__avatar {
-  flex: none;
   overflow: hidden;
+  flex: none;
   border-radius: var(--apex-radius-full);
   aspect-ratio: var(--apex-ratio-square);
 }
@@ -52,12 +52,12 @@
 .apex-testimonial-compact .apex-ct__avatar > .apex-ct-testimonial__noimage {
   display: grid;
   place-items: center;
+  color: var(--apex-ct-muted);
+  background-color: var(--apex-ct-tint);
+  font-size: var(--apex-text-xl);
   inline-size: 100%;
   block-size: 100%;
   aspect-ratio: var(--apex-ratio-square);
-  background-color: var(--apex-ct-tint);
-  font-size: var(--apex-text-xl);
-  color: var(--apex-ct-muted);
 }
 
 .apex-testimonial-compact .apex-ct__avatar > .apex-ct-testimonial__noimage {
@@ -73,8 +73,8 @@
 .apex-testimonial-quote .apex-ct-testimonial__quote {
   margin: 0;
   padding: 0;
-  border: 0;
   quotes: "\201C" "\201D";
+  border: 0;
 }
 
 .apex-testimonial-full blockquote,
@@ -118,8 +118,8 @@
 .apex-testimonial-full .apex-ct-testimonial__name,
 .apex-testimonial-card .apex-ct-testimonial__name,
 .apex-testimonial-row .apex-ct-testimonial__name {
-  font-weight: var(--apex-font-semibold);
   color: var(--r-text);
+  font-weight: var(--apex-font-semibold);
 }
 
 .apex-testimonial-card .apex-ct-testimonial__who {
@@ -180,18 +180,20 @@
 
 .apex-testimonial-full .apex-ct__rating-value,
 .apex-testimonial-row .apex-ct__rating-value {
-  font-weight: var(--apex-font-semibold);
   color: var(--r-text);
+  font-weight: var(--apex-font-semibold);
 }
 
 .apex-testimonial-full .apex-ct-testimonial__figure {
+  --apex-ct-testimonial-quote-measure: 760px;
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "quote" "cap";
-  gap: var(--apex-space-l);
+  grid-template-columns: minmax(0, 1fr);
   margin: 0 auto;
-  max-inline-size: 760px;
   text-align: center;
+  gap: var(--apex-space-l);
+  max-inline-size: var(--apex-ct-testimonial-quote-measure);
 }
 
 .apex-testimonial-full .apex-ct-testimonial__figure > figcaption {
@@ -218,10 +220,10 @@
 .apex-testimonial-full .apex-ct-testimonial__by {
   display: grid;
   grid-template-columns: 4rem minmax(0, 1fr);
-  gap: var(--apex-space-3xs) var(--apex-space-s);
   align-items: center;
-  justify-items: center;
   justify-content: center;
+  justify-items: center;
+  gap: var(--apex-space-3xs) var(--apex-space-s);
 }
 
 .apex-testimonial-full .apex-ct-testimonial__by > .apex-ct__avatar {
@@ -232,7 +234,6 @@
 .apex-testimonial-full .apex-ct-testimonial__by:not(:has(> .apex-ct__avatar)) {
   grid-template-columns: minmax(0, 1fr);
 }
-
 
 .apex-testimonial-full .apex-ct__avatar {
   inline-size: 4rem;
@@ -252,11 +253,11 @@
 
 .apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__name {
   margin: 0;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-lg);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-snug);
-  color: var(--r-heading);
 }
 
 .apex-testimonial-full .apex-ct-testimonial__role,
@@ -271,7 +272,7 @@
 }
 
 .apex-testimonial-full .apex-ct-testimonial__by .apex-ct-testimonial__org a {
-  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-thickness: max(var(--pb-px1, 1px), 0.06em);
   text-underline-offset: 0.2em;
 }
 
@@ -286,26 +287,26 @@
 }
 
 .apex-testimonial-full .apex-ct-testimonial__quote::before {
-  content: open-quote / "";
   display: block;
-  block-size: 0.5em;
   margin-block-end: var(--apex-space-s);
+  content: open-quote / "";
+  color: var(--apex-ct-muted);
   font-family: var(--apex-font-heading, inherit);
   font-size: calc(var(--apex-text-4xl) * 1.75);
   font-weight: var(--apex-font-bold);
   font-style: normal;
   line-height: 1;
-  color: var(--apex-ct-muted);
+  block-size: 0.5em;
 }
 
 .apex-testimonial-full .apex-ct-testimonial__quote > p:first-of-type,
 .apex-testimonial-full .apex-ct-testimonial__quote > .field__item > p:first-of-type {
-  max-inline-size: 40ch;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-medium);
   line-height: var(--apex-leading-snug);
-  color: var(--r-heading);
+  max-inline-size: 40ch;
 }
 
 .apex-testimonial-full .apex-ct-testimonial__quote > h2:first-child,
@@ -350,7 +351,7 @@
 
 .apex-testimonial-full .apex-ct-testimonial__quote blockquote {
   padding-inline-start: var(--apex-space-m);
-  border-inline-start: calc(var(--apex-border-thin) * 3) solid currentcolor;
+  border-inline-start: calc(var(--apex-border-thin) * 3) solid currentColor;
   font-size: var(--apex-text-xl);
   font-weight: var(--apex-font-medium);
 }
@@ -366,8 +367,8 @@
 }
 
 .apex-testimonial-full .apex-ct-testimonial__quote th {
-  font-size: var(--apex-text-xs);
   color: var(--apex-ct-muted);
+  font-size: var(--apex-text-xs);
 }
 
 .apex-testimonial-full .apex-ct-testimonial__end {
@@ -405,14 +406,14 @@
 }
 
 .apex-testimonial-quote .apex-ct-testimonial__quote p {
-  max-inline-size: 34ch;
   margin: 0;
+  text-wrap: pretty;
+  color: var(--r-heading);
   font-family: var(--apex-font-heading, inherit);
   font-size: var(--apex-text-2xl);
   font-weight: var(--apex-font-medium);
   line-height: var(--apex-leading-snug);
-  color: var(--r-heading);
-  text-wrap: pretty;
+  max-inline-size: 34ch;
 }
 
 .apex-testimonial-quote .apex-ct-testimonial__quote p::before {
@@ -442,17 +443,17 @@
 
 .apex-testimonial-quote .apex-ct-testimonial__cite-name {
   margin: 0;
+  color: var(--r-heading);
   font-size: var(--apex-text-base);
   font-weight: var(--apex-font-semibold);
   line-height: var(--apex-leading-snug);
-  color: var(--r-heading);
 }
 
 .apex-testimonial-quote .apex-ct-testimonial__cite-org {
   margin: 0;
+  color: var(--apex-ct-muted);
   font-size: var(--apex-text-xs);
   line-height: var(--apex-leading-snug);
-  color: var(--apex-ct-muted);
 }
 
 /* Excerpt (NEW-T1): the first paragraph on card and row, clamped. */
@@ -562,9 +563,9 @@
   .apex-testimonial-row *::after,
   .apex-testimonial-compact *::after,
   .apex-testimonial-quote *::after {
+    transition: none;
     animation: none;
     scroll-behavior: auto;
-    transition: none;
   }
 }
 
@@ -578,7 +579,7 @@
   .apex-testimonial-row .apex-ct__facts,
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -595,7 +596,7 @@
   .apex-testimonial-row .apex-ct__facts,
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
   }
 }
 
@@ -606,7 +607,7 @@
   .apex-testimonial-compact .apex-ct__facts,
   .apex-testimonial-quote .apex-ct__facts {
     position: static;
-    border: 1px solid CanvasText;
+    border: var(--pb-px1, 1px) solid CanvasText;
     background: none;
     break-inside: avoid;
   }
