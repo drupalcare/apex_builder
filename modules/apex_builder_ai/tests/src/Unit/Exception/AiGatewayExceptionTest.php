@@ -39,6 +39,8 @@ final class AiGatewayExceptionTest extends TestCase {
         AiFailure::QuotaExceeded,
       ],
       'insufficient quota' => [
+        // The provider's own error text, quoted exactly.
+        // cspell:disable-next-line
         'You exceeded your current quota, please check your plan.',
         AiFailure::QuotaExceeded,
       ],

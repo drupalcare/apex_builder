@@ -180,3 +180,5 @@ nodeish
 sels
 hatchout
 flashwebcenter
+fname
+lightbox
