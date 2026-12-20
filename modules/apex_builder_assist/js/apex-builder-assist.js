@@ -5,6 +5,9 @@
  * Writes into a live CKEditor 5 instance when one is attached to a field, and
  * otherwise into the plain input — so rich-text and simple fields both update
  * without replacing any DOM.
+ *
+ * @param {object} Drupal
+ *   The Drupal global object.
  */
 
 ((Drupal) => {

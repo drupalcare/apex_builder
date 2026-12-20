@@ -7,6 +7,11 @@
  * lockstep by position, then write the spec back so Build re-validates exactly
  * what the editor sees. Fine text editing is deferred to the paragraph widget
  * after Build.
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Function} once
+ *   Core's once() function, which marks elements so a behavior runs once each.
  */
 
 ((Drupal, once) => {
