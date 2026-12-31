@@ -37,5 +37,6 @@
 
 # metatag and schema_metatag: annotation discovery and requirements hook.
 %Using @MetatagTag annotation for plugin with ID schema_%
+%Using @SchemaPropertyType annotation for plugin with ID%
 %Not supporting attribute discovery in Drupal\\schema_metatag\\%
 %^metatag_requirements without a #\[LegacyRequirementsHook\] attribute%
