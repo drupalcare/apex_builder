@@ -132,7 +132,8 @@ final class BuildAjaxNodeAccessTest extends KernelTestBase {
     $formObject->method('getEntity')->willReturn($node);
     $formState = (new FormState())
       ->setFormObject($formObject)
-      ->setUserInput([]);
+      // As the node form sends it. Without it Build stops before the access check.
+      ->setUserInput(['changed' => (string) $node->getChangedTime()]);
     $form = [];
 
     return ApexBuilderComposeHooks::buildAjax($form, $formState);

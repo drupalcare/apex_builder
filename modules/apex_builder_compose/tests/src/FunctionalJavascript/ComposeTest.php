@@ -77,6 +77,7 @@ final class ComposeTest extends WebDriverTestBase {
     $this->drupalLogin($this->drupalCreateUser([
       'use apex builder ai compose',
       'create apex_landing_page content',
+      'edit own apex_landing_page content',
       'access content',
     ]));
 

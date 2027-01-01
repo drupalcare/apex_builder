@@ -128,6 +128,8 @@ final class AiStudioTest extends WebDriverTestBase {
 
     $this->drupalGet('node/add/apex_article');
     $page = $this->getSession()->getPage();
+    // The Tags field is in a closed group.
+    $this->getSession()->executeScript("document.querySelectorAll('details').forEach((group) => { group.open = true; });");
     $chosen = sprintf('Kept tag (%d)', $kept->id());
     $page->fillField('apex_tags[target_id]', $chosen);
     $page->fillField('apex_studio_brief', 'An article about single-origin coffee.');
@@ -154,14 +156,14 @@ final class AiStudioTest extends WebDriverTestBase {
 
     $this->drupalGet('node/add/apex_article');
     $page = $this->getSession()->getPage();
-    $page->fillField('apex_body[0][value]', 'Written by the editor.');
-    $page->find('css', '[name="apex_improve__apex_body"]')->click();
+    $page->fillField('apex_summary[0][value]', 'Written by the editor.');
+    $page->find('css', '[name="apex_improve__apex_summary"]')->click();
     $preview = $this->assertSession()->waitForElement('css', '.apex-builder-assist__preview .apex-builder-studio__action--accept');
     $this->assertNotNull($preview);
-    $this->assertSame('Written by the editor.', $page->findField('apex_body[0][value]')->getValue());
+    $this->assertSame('Written by the editor.', $page->findField('apex_summary[0][value]')->getValue());
 
     $preview->click();
-    $this->assertNotSame('Written by the editor.', $page->findField('apex_body[0][value]')->getValue());
+    $this->assertSame('Stub response.', $page->findField('apex_summary[0][value]')->getValue());
   }
 
 }
