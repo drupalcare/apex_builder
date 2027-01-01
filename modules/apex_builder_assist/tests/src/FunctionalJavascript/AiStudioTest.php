@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_builder_assist\FunctionalJavascript;
 
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
+use Drupal\taxonomy\Entity\Term;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -111,6 +112,56 @@ final class AiStudioTest extends WebDriverTestBase {
     $tags = $page->find('css', 'input[name="apex_tags[target_id]"]');
     $this->assertNotNull($tags);
     $this->assertStringContainsString('Stub tag', (string) $tags->getValue());
+  }
+
+  /**
+   * Accept adds the suggested tags to the ones the editor already chose.
+   */
+  public function testAcceptKeepsTagsAlreadyChosen(): void {
+    $kept = Term::create(['vid' => 'apex_tx_tags', 'name' => 'Kept tag']);
+    $kept->save();
+    $this->drupalLogin($this->drupalCreateUser([
+      'use apex builder ai assist',
+      'create apex_article content',
+      'access content',
+    ]));
+
+    $this->drupalGet('node/add/apex_article');
+    $page = $this->getSession()->getPage();
+    $chosen = sprintf('Kept tag (%d)', $kept->id());
+    $page->fillField('apex_tags[target_id]', $chosen);
+    $page->fillField('apex_studio_brief', 'An article about single-origin coffee.');
+    $page->find('css', '.apex-builder-studio__generate')->click();
+    $accept = $this->assertSession()->waitForElement('css', '.apex-builder-studio__action--accept');
+    $this->assertNotNull($accept);
+    $accept->click();
+    $this->assertSession()->waitForElementRemoved('css', '.apex-builder-studio__preview-item');
+
+    $tags = (string) $page->findField('apex_tags[target_id]')->getValue();
+    $this->assertStringContainsString('Stub tag', $tags, 'Control: the suggested tag was added.');
+    $this->assertStringContainsString($chosen, $tags, 'The tag chosen before is still there.');
+  }
+
+  /**
+   * AI Improve changes the field only after Accept.
+   */
+  public function testImproveWaitsForAccept(): void {
+    $this->drupalLogin($this->drupalCreateUser([
+      'use apex builder ai assist',
+      'create apex_article content',
+      'access content',
+    ]));
+
+    $this->drupalGet('node/add/apex_article');
+    $page = $this->getSession()->getPage();
+    $page->fillField('apex_body[0][value]', 'Written by the editor.');
+    $page->find('css', '[name="apex_improve__apex_body"]')->click();
+    $preview = $this->assertSession()->waitForElement('css', '.apex-builder-assist__preview .apex-builder-studio__action--accept');
+    $this->assertNotNull($preview);
+    $this->assertSame('Written by the editor.', $page->findField('apex_body[0][value]')->getValue());
+
+    $preview->click();
+    $this->assertNotSame('Written by the editor.', $page->findField('apex_body[0][value]')->getValue());
   }
 
 }

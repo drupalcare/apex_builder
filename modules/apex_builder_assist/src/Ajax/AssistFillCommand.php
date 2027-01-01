@@ -7,10 +7,11 @@ namespace Drupal\apex_builder_assist\Ajax;
 use Drupal\Core\Ajax\CommandInterface;
 
 /**
- * Ajax command that fills a content field with AI-generated text.
+ * Ajax command that offers AI-generated text for one content field.
  *
- * The paired JS behavior writes the value into a live CKEditor 5 instance
- * when one is attached to the field, and otherwise into the plain input. This
+ * The paired JS behavior shows the text for review. Once the editor accepts
+ * it, the value goes into a live CKEditor 5 instance when one is attached to
+ * the field, and otherwise into the plain input. This
  * avoids replacing the field's DOM, so no wrapper markup is needed and rich
  * text editors stay in sync.
  */
@@ -22,7 +23,7 @@ final class AssistFillCommand implements CommandInterface {
    * @param string $field
    *   The target field machine name.
    * @param string $value
-   *   The generated text to place in the field.
+   *   The generated text to offer for the field.
    */
   public function __construct(
     private readonly string $field,

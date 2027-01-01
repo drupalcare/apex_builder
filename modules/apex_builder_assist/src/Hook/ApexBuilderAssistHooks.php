@@ -219,7 +219,7 @@ final class ApexBuilderAssistHooks {
         '#button_type' => 'primary',
         '#value' => $this->t('✨ Generate content'),
         '#limit_validation_errors' => [],
-        '#submit' => [],
+        '#submit' => [[self::class, 'keepStoredValues']],
         '#ajax' => [
           'callback' => [self::class, 'generateAjax'],
           'progress' => [
@@ -324,7 +324,7 @@ final class ApexBuilderAssistHooks {
       '#value' => $this->t('✨ AI Improve'),
       '#name' => 'apex_improve__' . $field,
       '#limit_validation_errors' => [],
-      '#submit' => [],
+      '#submit' => [[self::class, 'keepStoredValues']],
       '#apex_improve_field' => $field,
       '#weight' => 100,
       '#ajax' => [
@@ -338,6 +338,22 @@ final class ApexBuilderAssistHooks {
       '#attributes' => ['class' => ['apex-builder-assist__button', 'button--small']],
     ];
   }
+
+  /**
+   * Submit handler: leaves the node as it was loaded.
+   *
+   * With an empty #submit the button runs the form's own handler, without
+   * values. For a page with translations, Content Translation then sets the
+   * form's node to unpublished, without an author. A cached form keeps that
+   * node: the next click that rebuilds the form would show both, and Save would
+   * store them.
+   *
+   * @param array<string, mixed> $form
+   *   The node form render array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   */
+  public static function keepStoredValues(array &$form, FormStateInterface $form_state): void {}
 
   /**
    * Ajax callback: draft every field of the content type from the brief.
@@ -430,7 +446,7 @@ final class ApexBuilderAssistHooks {
    *   The form state.
    *
    * @return \Drupal\Core\Ajax\AjaxResponse
-   *   A fill command for the field, or an error message.
+   *   The suggested text for the editor to review, or an error message.
    */
   public static function improveAjax(array &$form, FormStateInterface $form_state): AjaxResponse {
     if (!\Drupal::currentUser()->hasPermission('use apex builder ai assist')) {

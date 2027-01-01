@@ -10,8 +10,8 @@ has installed.
 **It composes from your library, it does not invent markup.** Every section it
 places is a real paragraph bundle already on the site, configured through the
 same fields an editor would fill in by hand. The result is an ordinary node that
-can be edited, reordered and deleted like any other. There is no Compose-only
-storage and nothing breaks if the module is later uninstalled.
+can be edited, reordered and deleted like any other. The only other thing
+Compose creates is a View for a section that lists content (see below).
 
 
 ## Requirements
@@ -29,6 +29,9 @@ nothing needs configuring to add a fourth.
 
 
 ## Installation
+
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page and clear caches at Configuration > Development > Performance.
 
 ```bash
 composer require drupal/apex_builder
@@ -89,6 +92,49 @@ wrote (paragraph or emphasis tags) shows as literal tags. Grant that role
 **Regeneration is per section.** `section_regenerator` replaces one section
 without touching the rest, because rebuilding a whole page to fix its third band
 would discard edits the editor had already made by hand.
+
+
+## What Build saves
+
+- A new page, and a new translation, is saved as an unpublished draft, also when
+  a Content Moderation workflow starts in a published state.
+- An existing page gets a new revision with a log message and stays published or
+  unpublished as it was. With Content Moderation, an editor who may not publish
+  gets a draft and the live page does not change.
+- "Build page" replaces the sections. "Add to existing page" adds to them.
+- Only the title is taken from the form. Save other edits before you build.
+
+Compose stops with a message, and saves nothing, when:
+
+- the editor may not move the page to the draft state;
+- all languages of the page share its sections. "Add to existing page" still
+  works in the original language, and adds the sections to every language;
+- someone else changed the page, or deleted the draft, after you opened it;
+- the page is a new translation of a published page and all languages share the
+  published status.
+
+
+## Lists of content
+
+A section that lists content shows a View named
+`apex_compose_<type>_<pattern>_<count>`. Pages that ask for the same content
+type, pattern and count share that View. Compose never changes or deletes a View
+that exists, so your changes to it are kept. When a list cannot be made, for
+example because the View is disabled or has lost its block display, the section
+is saved empty and a warning names the list.
+
+The Views are site configuration. Export them before you deploy with a
+configuration import, or the import removes them.
+
+
+## Upgrading
+
+- Rebuild caches after the update (`drush cr`). Until then, a site that uses
+  Content Moderation refuses new builds.
+- The next build that needs a list makes a new `apex_compose_` View. Existing
+  pages keep their View.
+- Custom code that implements `ComposeEngineInterface` must add
+  `missingLists()`.
 
 
 ## Configuration

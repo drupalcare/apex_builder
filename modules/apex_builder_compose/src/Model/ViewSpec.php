@@ -29,4 +29,22 @@ final class ViewSpec {
     public readonly int $count,
   ) {}
 
+  /**
+   * Builds the deterministic, reusable id of the View for this spec.
+   *
+   * The full content type name is kept, because the View shows only that type:
+   * "event" and "apex_event" must not meet on one id. Views made up to 1.0.1
+   * are named apex_cmp_* without the leading "apex_" of the type. The prefix
+   * differs so that such a View is never reused for the wrong type; pages that
+   * show one keep it.
+   *
+   * @return string
+   *   The View config id.
+   */
+  public function viewId(): string {
+    $source = preg_replace('/[^a-z0-9_]/', '', strtolower($this->sourceBundle)) ?? 'node';
+
+    return sprintf('apex_compose_%s_%s_%d', $source, $this->pattern->id, $this->count);
+  }
+
 }

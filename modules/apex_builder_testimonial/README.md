@@ -7,7 +7,7 @@ A customer or client quote: social proof, review, endorsement. With Schema
 Metatag it gets plain `WebPage` markup, never `Review` (see Schema.org below).
 
 This content type installs standalone. It has no cross-type node references, so
-there is nothing else to enable first. `drush en apex_builder_testimonial` gives
+there is nothing else to enable first. `drush en apex_builder_testimonial` (Drush 13, or the Extend page) gives
 you a working type on its own.
 
 

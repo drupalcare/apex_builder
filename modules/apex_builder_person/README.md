@@ -34,6 +34,8 @@ This module prints no structured data itself. When Schema Metatag's
 Open Graph and X card tags are left to the site's own metatag defaults,
 so this file needs only Metatag and one Schema Metatag submodule.
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/schema_metatag
 drush en schema_person

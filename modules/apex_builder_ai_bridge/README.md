@@ -80,13 +80,15 @@ never appears. A site can take the read-only tools without any of them.
 
 ## Installation
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/ai
 drush en apex_builder_ai_bridge
 ```
 
-Use `drupal/ai` **1.4.x**. `^1.5@RC` drags in an alpha dependency chain and
-forces `minimum-stability: alpha` site-wide.
+Use a stable `drupal/ai` release: 1.4 or later on Drupal 11, 1.6 or later on
+Drupal 12.
 
 
 ## Configuration
@@ -156,7 +158,10 @@ anything else in these bridges:
 1. **A new node, every time.** It never composes into an existing page, because
    that could replace sections a person built, and APEX records nothing about
    what those sections were.
-1. **Unpublished, every time.** A published mistake is public immediately.
+1. **Unpublished, every time.** A published mistake is public immediately. The
+   compose engine enforces it, also under a Content Moderation workflow that
+   starts published. An account that may not save a draft is refused and nothing
+   is saved. A list that cannot be made is named in the reply.
 1. **Never appends**, which only means anything against an existing page.
 
 Together those make undo trivial: delete the draft. Widening any of them needs a

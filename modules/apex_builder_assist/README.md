@@ -23,6 +23,8 @@ on `apex_landing_page`, and neither shows up where the other belongs.
 
 ## Installation
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/apex_builder
 drush en apex_builder_assist
@@ -59,7 +61,9 @@ Two supporting services do work that is not text generation but belongs to the
 same moment:
 
 - **`apex_builder_assist.taxonomy_tagger`** proposes terms for `apex_tags`,
-  reusing existing terms rather than inventing near-duplicates.
+  reusing existing terms. For free-tagging fields it creates missing terms
+  while it drafts, before the editor accepts. Accepting adds the terms to the
+  ones already chosen; a single-choice list that has a value is left as it is.
 - **`apex_builder_assist.placeholder_image_provider`** supplies a stand-in image
   so a draft can be previewed before anyone has chosen artwork.
 
@@ -70,8 +74,9 @@ The controls are added by a `form_node_form_alter` hook and answered over
 Drupal's Ajax system with two commands, `apexBuilderAssistFill` and
 `apexBuilderAssistPreview`.
 
-**Nothing is written to the field until the editor accepts it.** A generation
-returns a preview; the editor reads it, then fills or discards. An AI that
+**Nothing is written to a field until the editor accepts it.** "Generate
+content" and "AI Improve" both show a preview; the editor reads it and chooses
+"Accept & fill", or leaves it. An AI that
 silently overwrote what someone had typed would be a data-loss bug, not a
 feature, so the accept step is not a nicety.
 

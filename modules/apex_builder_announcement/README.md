@@ -27,6 +27,8 @@ This module installs standalone. No other content-type module is required.
 
 ## Installation
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/apex_builder
 drush en apex_builder_announcement

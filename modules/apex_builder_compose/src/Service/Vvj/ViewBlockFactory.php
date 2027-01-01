@@ -40,14 +40,15 @@ final class ViewBlockFactory implements ViewBlockFactoryInterface {
   /**
    * {@inheritdoc}
    *
-   * Security note: this creates (and replaces) a View config entity from a
+   * Security note: this creates (never changes) a View config entity from a
    * Compose "Build" action gated by an editor-tier permission, not 'administer
    * views'. The crossing is bounded: the View id is deterministic
-   * (self::viewId()) and the structure is templated here (fixed base table,
+   * (ViewSpec::viewId()) and the structure is templated here (fixed base table,
    * published-only filter, validated bundle/pattern/count, access 'none' over
-   * public published nodes), so no caller-supplied config is injected. A
-   * colliding id would replace an identically named View, which the apex_cmp_
-   * prefix makes improbable.
+   * public published nodes), so no caller-supplied config is injected.
+   *
+   * An existing View with the same id is reused as it is: other pages may
+   * already show it, and a site builder may have changed it.
    */
   public function create(ViewSpec $spec): ?array {
     try {
@@ -57,10 +58,14 @@ final class ViewBlockFactory implements ViewBlockFactoryInterface {
       return NULL;
     }
 
-    $viewId = $this->viewId($spec);
+    $viewId = $spec->viewId();
     $existing = $storage->load($viewId);
     if ($existing !== NULL) {
-      $existing->delete();
+      // Without its block display there is nothing to embed, and a disabled
+      // View shows nothing.
+      return $existing->status() && isset($existing->get('display')[self::DISPLAY_ID])
+        ? ['view_id' => $viewId, 'display_id' => self::DISPLAY_ID]
+        : NULL;
     }
 
     try {
@@ -199,22 +204,6 @@ final class ViewBlockFactory implements ViewBlockFactoryInterface {
     }
 
     return NULL;
-  }
-
-  /**
-   * Builds the deterministic, reusable View id for a spec.
-   *
-   * @param \Drupal\apex_builder_compose\Model\ViewSpec $spec
-   *   The view spec.
-   *
-   * @return string
-   *   The View config id.
-   */
-  private function viewId(ViewSpec $spec): string {
-    $source = preg_replace('/[^a-z0-9_]/', '', strtolower($spec->sourceBundle)) ?? 'node';
-    $source = (string) preg_replace('/^apex_/', '', $source);
-
-    return sprintf('apex_cmp_%s_%s_%d', $source, $spec->pattern->id, $spec->count);
   }
 
 }

@@ -43,6 +43,13 @@ final class ComposeEngineStub implements ComposeEngineInterface {
   public ?\Throwable $failWith = NULL;
 
   /**
+   * The lists the engine says it could not make.
+   *
+   * @var list<string>
+   */
+  public array $missing = [];
+
+  /**
    * What the text-format preflight answers.
    */
   public bool $textFormatAvailable = TRUE;
@@ -63,6 +70,13 @@ final class ComposeEngineStub implements ComposeEngineInterface {
     $this->received = $node;
 
     return $node;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function missingLists(): array {
+    return $this->missing;
   }
 
   /**

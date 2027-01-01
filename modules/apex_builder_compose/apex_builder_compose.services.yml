@@ -45,6 +45,7 @@ services:
       - '@apex_builder_compose.view_block_factory'
       - '@entity_field.manager'
       - '@current_user'
+      - '@?content_moderation.state_transition_validation'
 
   # Renders the exposed bundle schemas as the AI prompt's section catalog.
   apex_builder_compose.catalog_builder:

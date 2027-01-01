@@ -6,7 +6,11 @@ namespace Drupal\Tests\apex_builder_compose\Kernel;
 
 use Drupal\apex_builder_compose\Model\PageSpec;
 use Drupal\apex_builder_compose\Model\SectionSpec;
+use Drupal\apex_builder_compose\Model\ViewSpec;
+use Drupal\apex_builder_compose\Model\VvjPattern;
+use Drupal\apex_builder_compose\Exception\PageRefusedException;
 use Drupal\apex_builder_compose\Exception\TextFormatRefusedException;
+use Drupal\apex_builder_compose\PageRefusal;
 use Drupal\apex_builder_compose\Service\Compose\ComposeEngine;
 use Drupal\apex_builder_compose\Service\Media\PlaceholderMediaProviderInterface;
 use Drupal\apex_builder_compose\Service\Registry\FieldClassifier;
@@ -19,6 +23,7 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\paragraphs\Entity\ParagraphsType;
+use Drupal\Tests\content_moderation\Traits\ContentModerationTestTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -30,6 +35,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class ComposeEngineTest extends KernelTestBase {
 
+  use ContentModerationTestTrait;
   use UserCreationTrait;
 
   /**
@@ -218,6 +224,73 @@ final class ComposeEngineTest extends KernelTestBase {
     $nested = $item->get('i_body')->referencedEntities()[0];
     $this->assertSame('hero', $nested->bundle());
     $this->assertSame('Nested', $nested->get('h_title')->value);
+  }
+
+  /**
+   * A new page is unpublished whatever the caller asked for.
+   *
+   * The rule lives here because the AI Bridge calls the engine directly.
+   * Content Moderation sets the status from the state on save, so status 0
+   * alone does not hold in a workflow that starts published.
+   */
+  public function testNewPageIsAlwaysUnpublished(): void {
+    $spec = new PageSpec([new SectionSpec('hero', ['h_title' => 'One'])]);
+    $node = Node::create(['type' => 'landing', 'title' => 'Page', 'status' => 1]);
+    $this->engine()->compose($spec, $node);
+    $this->assertFalse(Node::load($node->id())->isPublished());
+
+    $this->enableModules(['workflows', 'content_moderation']);
+    $this->installEntitySchema('content_moderation_state');
+    $workflow = $this->createEditorialWorkflow();
+    $configuration = $workflow->getTypePlugin()->getConfiguration();
+    $configuration['default_moderation_state'] = 'published';
+    $workflow->getTypePlugin()->setConfiguration($configuration);
+    $this->addEntityTypeAndBundleToWorkflow($workflow, 'node', 'landing');
+    $control = Node::create(['type' => 'landing', 'title' => 'Control', 'status' => 0]);
+    $control->save();
+    $this->assertTrue(Node::load($control->id())->isPublished(), 'Control: the workflow publishes a new page by itself.');
+
+    // The service itself, wired as on a site.
+    $this->enableModules(['apex_ai_gateway', 'apex_builder_ai', 'apex_builder_compose']);
+    $this->setCurrentUser($this->createUser(['use editorial transition create_new_draft']));
+    $node = Node::create(['type' => 'landing', 'title' => 'Bridge page', 'status' => 0]);
+    $this->container->get('apex_builder_compose.compose_engine')->compose($spec, $node);
+    $page = Node::load($node->id());
+    $this->assertFalse($page->isPublished());
+    $this->assertSame('draft', $page->get('moderation_state')->value);
+
+    // Without the draft transition nothing is saved at all.
+    $this->setCurrentUser($this->createUser(['use editorial transition publish']));
+    $before = $this->paragraphCount();
+    $node = Node::create(['type' => 'landing', 'title' => 'Refused', 'status' => 0]);
+    try {
+      $this->container->get('apex_builder_compose.compose_engine')->compose($spec, $node);
+      $this->fail('Compose must refuse an account that may not make a draft.');
+    }
+    catch (PageRefusedException $e) {
+      $this->assertSame(PageRefusal::NoDraft, $e->reason);
+    }
+    $this->assertTrue($node->isNew());
+    $this->assertSame($before, $this->paragraphCount());
+  }
+
+  /**
+   * The engine names the lists it could not make, for the last page only.
+   */
+  public function testReportsSectionsWithoutTheirList(): void {
+    $pattern = new VvjPattern('vvja', 'Accordion', 'purpose', 'default', NULL, TRUE);
+    // The view factory is a mock that returns NULL: no View.
+    $engine = $this->engine();
+    $engine->compose(new PageSpec([
+      new SectionSpec('hero', [], [], new ViewSpec($pattern, 'event', 6)),
+    ]), Node::create(['type' => 'landing', 'title' => 'Page']));
+    $this->assertSame(['event Accordion (apex_compose_event_vvja_6)'], $engine->missingLists());
+
+    $engine->compose(
+      new PageSpec([new SectionSpec('hero', ['h_title' => 'One'])]),
+      Node::create(['type' => 'landing', 'title' => 'Page']),
+    );
+    $this->assertSame([], $engine->missingLists());
   }
 
   /**

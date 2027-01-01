@@ -13,7 +13,8 @@
  * (docs/architecture/css-cascade-layers.md); this file renders only on a node
  * edit form, under the admin theme, where that ladder is never declared — so a
  * layer would buy no ordering and would misfile the CSS as front-end. All
- * selectors are `.apex-builder-studio__*`, so there is nothing to collide with.
+ * selectors are `.apex-builder-studio__*` or `.apex-builder-assist__*`, so there
+ * is nothing to collide with.
  */
 
 .apex-builder-studio__skip-group {
@@ -25,11 +26,13 @@
 }
 
 /* Hide the preview until the server fills it. */
-.apex-builder-studio__preview:empty {
+.apex-builder-studio__preview:empty,
+.apex-builder-assist__preview:empty {
   display: none;
 }
 
-.apex-builder-studio__preview {
+.apex-builder-studio__preview,
+.apex-builder-assist__preview {
   margin-block-start: 1rem;
 }
 

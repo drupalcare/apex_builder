@@ -7,6 +7,64 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **AI Compose saves a new page as an unpublished draft.** "Build page" could
+  publish AI text and placeholder images at once. The same now holds for a new
+  translation and for pages made through the AI Bridge, also when the site's
+  Content Moderation workflow starts in a published state. The other languages
+  of a page do not change. An editor who may create pages but not publish them
+  used to get a published page from Build; now someone who may publish has to do
+  that, and the message says so.
+- **AI Compose keeps the earlier version of a page.** Building or adding
+  sections on an existing page now creates a new revision with a log message,
+  and leaves the page published or unpublished as it was. With Content
+  Moderation, an editor who may not publish gets a draft and the live page does
+  not change. A page with translations also keeps its author and published
+  state; Build used to reset both. Build now works on the stored version the
+  editor opened, so no other button on the form can change them. When someone
+  else has changed the page since, or deleted the draft, Build stops with a
+  message.
+- **The AI Compose and AI Assist buttons no longer reset the author and
+  published state in an open form.** For a page with translations, a later Save
+  could take it offline.
+- **AI Compose stops with a message, and saves nothing, when it cannot keep
+  these rules:** when the editor may not move the page to the draft state; when
+  a new translation shares the published status of a live page; and when the
+  languages of a page share one set of sections. In that last case "Build page"
+  stops in every language, the original included. "Add to existing page" works
+  in the original language only. It adds the sections to every language, and the
+  message says so.
+- **After a build, an editor who may not edit the new page is no longer sent to
+  its edit form.** The AI Bridge also offers to edit or delete the draft only to
+  an account that may do so.
+- **AI Compose no longer deletes a View that another page shows.** Pages that
+  ask for the same content type, pattern and count share one View, and changes
+  a site builder made to that View are kept.
+- **Two content types no longer share one View.** A site's own "event" type next
+  to "apex_event" could show the wrong content. New lists use a View named
+  `apex_compose_<type>_<pattern>_<count>`. Existing pages keep the View they
+  use until they are built again. A rebuilt page gets a new View, without the
+  changes a site builder made to the old `apex_cmp_*` one. The old View is not
+  deleted.
+- **AI Compose and the AI Bridge say when a list could not be made**, and name
+  its View. The section was saved empty without a word. A disabled View now
+  counts as one that cannot be used.
+- **AI Assist adds suggested tags to the ones already chosen.** Accepting a
+  draft replaced them in tags and select fields. A tag name with a comma or a
+  quote now stays one tag.
+- **"AI Improve" waits for the editor.** The suggested text is shown under the
+  button, and the field changes only after "Accept & fill".
+
+### For developers
+
+- `ComposeEngineInterface` has a new required method, `missingLists()`. A class
+  that implements the interface without it stops with a PHP fatal error.
+- `ComposeEngineInterface::compose()` always saves a new page, and a new
+  translation, unpublished, whatever status the caller sets. Custom code that
+  wants a published page has to publish it after the call.
+- `compose()` can throw `PageRefusedException` before it saves anything.
+
 ## [1.0.1] - 2026-12-31
 
 ### Changed

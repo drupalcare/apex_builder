@@ -117,6 +117,52 @@ final class ComposeTest extends WebDriverTestBase {
   }
 
   /**
+   * Build leaves a new page unpublished; building again adds a revision.
+   */
+  public function testBuildLeavesDraftAndKeepsRevisions(): void {
+    $this->drupalLogin($this->drupalCreateUser([
+      'use apex builder ai compose',
+      'create apex_landing_page content',
+      'edit own apex_landing_page content',
+      'view own unpublished content',
+      'access content',
+    ]));
+    $page = $this->getSession()->getPage();
+    $assert = $this->assertSession();
+    $storage = \Drupal::entityTypeManager()->getStorage('node');
+    $revisions = static fn (): int => (int) $storage->getQuery()
+      ->allRevisions()
+      ->accessCheck(FALSE)
+      ->condition('type', 'apex_landing_page')
+      ->count()
+      ->execute();
+
+    $this->drupalGet('node/add/apex_landing_page');
+    $page->fillField('apex_compose_brief', 'A landing page for a coffee roaster.');
+    $page->find('css', '.apex-builder-compose__generate')->click();
+    $this->assertNotNull($assert->waitForElement('css', '.apex-builder-compose__section'));
+    $page->fillField('title[0][value]', 'Draft page');
+    $page->find('css', '.apex-builder-compose__build')->click();
+    $this->assertJsCondition('/\/node\/\d+\/edit/.test(window.location.pathname)');
+
+    $nodes = $storage->loadByProperties(['title' => 'Draft page']);
+    $this->assertCount(1, $nodes);
+    $node = reset($nodes);
+    $this->assertInstanceOf(NodeInterface::class, $node);
+    $this->assertFalse($node->isPublished(), 'A newly built page is unpublished.');
+    $this->assertSame(1, $revisions());
+
+    $page->fillField('apex_compose_brief', 'The same page again.');
+    $page->find('css', '.apex-builder-compose__generate')->click();
+    $this->assertNotNull($assert->waitForElement('css', '.apex-builder-compose__section'));
+    // Marks this page load, so the wait below sees the reload after Build.
+    $this->getSession()->executeScript('window.apexBeforeBuild = true;');
+    $page->find('css', '.apex-builder-compose__build')->click();
+    $this->assertJsCondition('window.apexBeforeBuild === undefined && document.readyState === "complete"');
+    $this->assertSame(2, $revisions(), 'Building an existing page creates a new revision.');
+  }
+
+  /**
    * A provider failure surfaces a categorized message and leaks no detail.
    */
   public function testGenerateSurfacesCategorizedErrorWithoutLeak(): void {

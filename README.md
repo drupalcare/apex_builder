@@ -20,15 +20,16 @@ APEX Builder is free and licensed GPL-2.0-or-later, like APEX itself.
 - Drupal 11.3+ or 12, PHP 8.3+
 
 > **Drupal 12:** APEX Builder declares Drupal 12 support. It needs
-> `field_group` and `paragraphs`; until both ship a Drupal 12 release, Composer
-> and Drupal refuse the install on Drupal 12 with a message naming them.
+> `field_group` and `paragraphs`. As of 2026-12-31 Paragraphs has no tagged
+> Drupal 12 release and Field Group has only a beta (5.0.0-beta1), so a
+> stable-only Composer install fails on Drupal 12.
 
 - [`apex`](https://www.drupal.org/project/apex): the parent design system
 - [`apex_ai_gateway`](https://www.drupal.org/project/apex): AI provider
   connectivity (OpenAI / Claude), used by the AI features
 - [`field_group`](https://www.drupal.org/project/field_group): groups fields on
   the content-type forms and displays
-- `paragraphs` (Drupal core contrib): for the landing-page content type and AI
+- `paragraphs` (a contributed module): for the landing-page content type and AI
   Compose
 
 **Recommended, not required:** the `apex_theme` theme. The content types render
@@ -47,6 +48,9 @@ be declared as module dependencies.)
 
 
 ## Installation
+
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page and clear caches at Configuration > Development > Performance.
 
 ```bash
 composer require drupal/apex_builder
@@ -107,7 +111,11 @@ page you want, for example "pricing page with three tiers and a testimonial
 section", and assembles a matching paragraph tree from the installed
 `paragraphs_bundles` library. You review the drafted sections, regenerate any
 single section, then build. Nothing is written to the node until you click
-Build.
+Build page or Add to existing page.
+
+A new page, and a new translation, is saved as an unpublished draft. An existing
+page gets a new revision and stays published or unpublished as it was. See
+[AI Compose](modules/apex_builder_compose/README.md) for the full rules.
 
 Compose validates every AI suggestion against what is actually installed:
 unknown bundles and fields are dropped, nesting is bounded, and image slots are
@@ -119,13 +127,15 @@ add real assets.
 
 On the other content types, the *AI Studio* panel sits under the title. Write
 one brief, pick a tone and length, and Assist drafts every prose field of the
-type at once. You review the draft and Accept before anything touches the form.
-Each assistable field also gets an *AI Improve* button for targeted rewrites.
+type at once. You review the draft and choose *Accept & fill* before any field
+changes. Each assistable field also gets an *AI Improve* button for targeted
+rewrites, which waits for *Accept & fill* in the same way.
 
 Assist also:
 
-- Suggests taxonomy terms for the node's tagging fields (matched against
-  existing terms; it never invents vocabulary).
+- Suggests taxonomy terms for the node's tagging fields, and adds them to the
+  ones already chosen. It reuses existing terms. For free-tagging fields it
+  also creates new terms while it drafts, even if you discard the draft.
 - Fills empty image fields with placeholder media.
 - Lets you skip fields: check anything the AI should leave alone before you
   generate.
@@ -147,6 +157,18 @@ Assist also:
 Sub-modules appear in the module list grouped under **APEX Builder**.
 
 
+## Upgrading
+
+- Rebuild caches after the update (`drush cr`). Until then, a site that uses
+  Content Moderation refuses new AI Compose builds.
+- The next build that needs a list makes a new View, named
+  `apex_compose_<type>_<pattern>_<count>`, once for each combination. Existing
+  pages keep their View. Changes made to an older `apex_cmp_` View are not
+  copied to the new one.
+- Custom code that implements `ComposeEngineInterface` must add
+  `missingLists()`.
+
+
 ## Roadmap
 
 Planned, not yet shipped: AI scheme generation from a brand description, SEO
@@ -156,8 +178,8 @@ are tracked in the issue queue; this README documents only what ships today.
 
 ## Accessibility & security
 
-AI drafts are announced to assistive technology when they arrive (WCAG 2.1 AA
-§4.1.3), and AI output is validated at every trust boundary before it becomes
+AI drafts are announced to assistive technology when they arrive, and AI output
+is validated at every trust boundary before it becomes
 content. Bundles and fields are allowlisted, link destinations are never taken
 from the model, and text is stored through a filtered text format. Provider
 errors surface as clean, actionable messages; raw provider detail goes only to

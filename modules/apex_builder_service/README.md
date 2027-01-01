@@ -30,6 +30,8 @@ optional, not a prerequisite. There is no "install X first."
 
 ## Installation
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/apex_builder
 drush en apex_builder_service

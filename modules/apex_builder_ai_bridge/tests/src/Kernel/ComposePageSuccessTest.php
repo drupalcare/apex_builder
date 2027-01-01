@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_builder_ai_bridge\Kernel;
 
+use Drupal\apex_builder_compose\Exception\PageRefusedException;
 use Drupal\apex_builder_compose\Exception\TextFormatRefusedException;
 use Drupal\apex_builder_compose\Model\PageSpec;
+use Drupal\apex_builder_compose\PageRefusal;
 use Drupal\apex_builder_compose\Service\Compose\ComposeEngineInterface;
 use Drupal\apex_builder_compose\Service\Compose\SpecValidatorInterface;
 use Drupal\apex_builder_compose\Service\Generate\SpecGeneratorInterface;
@@ -185,7 +187,25 @@ final class ComposePageSuccessTest extends KernelTestBase {
 
     self::assertStringContainsString('UNPUBLISHED', $output);
     self::assertStringContainsString('2 section(s)', $output);
-    self::assertStringContainsString('/node/' . $node->id() . '/edit', $output);
+    // This account may create pages, not edit or delete them.
+    self::assertStringNotContainsString('/node/' . $node->id() . '/edit', $output);
+    self::assertStringContainsString('You may not edit it', $output);
+    self::assertStringContainsString('ask someone who may delete that draft', $output);
+
+    $this->setUpCurrentUser(permissions: [
+      'access content',
+      'use apex builder ai compose',
+      'create ' . self::BUNDLE . ' content',
+      'edit own ' . self::BUNDLE . ' content',
+      'delete own ' . self::BUNDLE . ' content',
+    ]);
+    $output = $this->runTool('apex_content:compose_page', [
+      'brief' => 'A second page',
+      'title' => 'Second',
+    ]);
+    self::assertStringContainsString('/node/' . $this->engine->received->id() . '/edit', $output);
+    self::assertStringContainsString('delete that draft.', $output);
+    self::assertStringNotContainsString('ask someone', $output);
   }
 
   /**
@@ -300,6 +320,37 @@ final class ComposePageSuccessTest extends KernelTestBase {
     self::assertStringContainsString('Ask a site administrator', $output);
     // Control: the generic failure wording is not used for this case.
     self::assertStringNotContainsString('could not be composed', $output);
+  }
+
+  /**
+   * An account that may not make a draft is told so.
+   */
+  public function testDraftRefusalIsPermissionGap(): void {
+    $this->validatorReturns(1);
+    $this->engine->failWith = new PageRefusedException(PageRefusal::NoDraft);
+
+    $output = $this->runTool('apex_content:compose_page', [
+      'brief' => 'A page',
+      'title' => 'A page',
+    ]);
+
+    self::assertStringContainsString('may not save it as a draft', $output);
+    self::assertStringNotContainsString('UNPUBLISHED', $output);
+  }
+
+  /**
+   * A list that could not be made is named in the answer.
+   */
+  public function testMissingListIsNamed(): void {
+    $this->validatorReturns(1);
+    $context = ['brief' => 'A page', 'title' => 'A page'];
+    self::assertStringNotContainsString('could not be made', $this->runTool('apex_content:compose_page', $context));
+
+    $this->engine->missing = ['event Accordion (apex_compose_event_vvja_6)'];
+    $output = $this->runTool('apex_content:compose_page', $context);
+
+    self::assertStringContainsString('could not be made', $output);
+    self::assertStringContainsString('event Accordion (apex_compose_event_vvja_6)', $output);
   }
 
   /**

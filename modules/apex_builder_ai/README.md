@@ -32,6 +32,8 @@ the suite first and configure AI later.
 
 ## Installation
 
+`drush` needs Drush 13; without it, enable the module on the Extend page.
+
 ```bash
 composer require drupal/apex_builder
 drush en apex_builder_ai
@@ -46,7 +48,7 @@ automatically.
 This module has no settings page of its own. The provider and its key are
 configured once, in `apex_ai_gateway`:
 
-- **Provider and key:** `/admin/config/apex/ai`
+- **Provider and key:** `/admin/config/apex/ai-settings`
 
 Once that is set, the readiness report at `/admin/reports/status` shows an
 **APEX Builder AI** row: *Ready* when the gateway can reach a configured

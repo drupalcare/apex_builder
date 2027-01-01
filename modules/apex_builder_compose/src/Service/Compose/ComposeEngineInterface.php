@@ -15,6 +15,10 @@ interface ComposeEngineInterface {
   /**
    * Composes a page spec into the node's sections field.
    *
+   * A new page, and a new translation, is always saved unpublished: it holds
+   * AI copy and placeholders nobody has reviewed. An existing page keeps the
+   * status and moderation state the caller gives it.
+   *
    * @param \Drupal\apex_builder_compose\Model\PageSpec $spec
    *   The validated page spec.
    * @param \Drupal\node\NodeInterface $node
@@ -30,8 +34,21 @@ interface ComposeEngineInterface {
    * @throws \Drupal\apex_builder_compose\Exception\TextFormatRefusedException
    *   When a rich-text field allows no filtered format the composing account
    *   may use. Thrown before anything is saved.
+   * @throws \Drupal\apex_builder_compose\Exception\PageRefusedException
+   *   When the page cannot start as a draft, or the build would change the
+   *   other languages. Thrown before anything is saved.
    */
   public function compose(PageSpec $spec, NodeInterface $node, bool $append = FALSE): NodeInterface;
+
+  /**
+   * Names the lists the last compose() could not make.
+   *
+   * Their sections were saved without a list and show nothing.
+   *
+   * @return list<string>
+   *   One "content type pattern (View machine name)" text per missing list.
+   */
+  public function missingLists(): array;
 
   /**
    * Whether the composing account may use any filtered text format at all.

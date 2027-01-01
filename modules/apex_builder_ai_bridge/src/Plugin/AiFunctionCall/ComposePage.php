@@ -9,6 +9,7 @@ use Drupal\ai\Base\FunctionCallBase;
 use Drupal\ai\Service\FunctionCalling\ExecutableFunctionCallInterface;
 use Drupal\apex_builder_ai\Exception\AiGatewayException;
 use Drupal\apex_builder_ai_bridge\Tool\SafeContextTrait;
+use Drupal\apex_builder_compose\Exception\PageRefusedException;
 use Drupal\apex_builder_compose\Exception\TextFormatRefusedException;
 use Drupal\apex_builder_compose\Service\Compose\ComposeEngineInterface;
 use Drupal\apex_builder_compose\Service\Compose\SpecValidatorInterface;
@@ -27,7 +28,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * 1. A new node every time, never into an existing page (which could replace
  *    hand-built sections with no record of them).
- * 2. Unpublished every time.
+ * 2. Unpublished every time. The engine enforces it, also under a Content
+ *    Moderation workflow that starts published.
  * 3. Never `$append`, which only means anything against an existing page.
  *
  * Undo is then deleting the draft. Widening any of the three needs a real
@@ -247,6 +249,17 @@ final class ComposePage extends FunctionCallBase implements ExecutableFunctionCa
 
       return;
     }
+    catch (PageRefusedException) {
+      // A new page is refused for one reason only: this account may not use
+      // the draft state of the site's workflow.
+      $this->setOutput(
+        'The page was not built: you may not save it as a draft, and a composed '
+        . 'page is never published directly. Ask a site administrator for '
+        . 'permission to create drafts.',
+      );
+
+      return;
+    }
     catch (\Throwable $e) {
       // E.g. the bundle has no sections field (the site lacks
       // apex_builder_landing_page), or a storage error. The detail is logged,
@@ -260,16 +273,28 @@ final class ComposePage extends FunctionCallBase implements ExecutableFunctionCa
       return;
     }
 
+    $missing = $this->composeEngine->missingLists();
+    // Creating pages does not include editing or deleting them.
+    $review = $composed->access('update', $this->currentUser)
+      ? 'Review it at /node/%s/edit. Someone who may publish it can do so there.'
+      : 'It is node %s. You may not edit it: ask someone who may edit and publish it to finish it.';
+    $undo = $composed->access('delete', $this->currentUser)
+      ? 'To undo this, delete that draft.'
+      : 'To undo this, ask someone who may delete that draft.';
+
     $this->setOutput(sprintf(
       "Created the draft landing page \"%s\" with %d section(s).\n"
-      . "It is UNPUBLISHED — nobody can see it but you.\n"
-      . "Review it at /node/%s/edit, and publish it there when you are happy.\n"
-      . 'To undo this, delete that draft — composing does not change any '
-      . 'existing page.',
+      . "It is UNPUBLISHED: visitors cannot see it.\n"
+      . $review . "\n" . $undo . ' Composing does not change any existing page.',
       $title,
       count($spec->sections),
       (string) $composed->id(),
-    ));
+    ) . ($missing === [] ? '' : sprintf(
+      "\nThese lists could not be made, so their sections are empty: %s. The "
+      . 'View with the machine name in brackets may be disabled or may have lost '
+      . 'its block display; a site administrator can check it.',
+      implode(', ', $missing),
+    )));
   }
 
   /**

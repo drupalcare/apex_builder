@@ -7,6 +7,7 @@ namespace Drupal\Tests\apex_builder_compose\Unit\Service\Vvj;
 use Drupal\apex_builder_compose\Model\ViewSpec;
 use Drupal\apex_builder_compose\Model\VvjPattern;
 use Drupal\apex_builder_compose\Service\Vvj\ViewBlockFactory;
+use Drupal\Core\Config\Entity\ConfigEntityInterface;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
@@ -25,8 +26,8 @@ use PHPUnit\Framework\TestCase;
  *
  * Pinned:
  *
- * 1. The id is deterministic, so Build twice replaces rather than accumulates
- *    (the factory deletes a colliding id first).
+ * 1. The id is deterministic, so Build twice reuses one View rather than
+ *    accumulating them, and an existing View is never deleted or changed.
  * 2. The id is sanitized: everything outside `[a-z0-9_]` is stripped, which
  *    matters if the validator were ever loosened.
  * 3. Published-only: the `status` filter is `'1'`.
@@ -49,27 +50,71 @@ final class ViewBlockFactoryTest extends TestCase {
   private array $captured = [];
 
   /**
-   * Whether a colliding View was deleted before creation.
+   * Whether an existing View was deleted or saved again.
    */
-  private bool $deleted = FALSE;
+  private bool $touched = FALSE;
 
   /**
-   * The same spec yields the same id, so Build replaces rather than adds.
+   * The same spec yields the same id, and an existing View is reused.
+   *
+   * This test used to assert that the existing View was deleted and created
+   * again. That was the defect: pages asking for the same content type,
+   * pattern and count share one View, so a second Build threw away the View
+   * the first page shows, with every change a site builder had made to it.
    */
-  public function testTheIdIsDeterministicAndBuildingTwiceReplaces(): void {
-    $factory = $this->factory(existing: TRUE);
+  public function testTheIdIsDeterministicAndAnExistingViewIsReused(): void {
+    $created = $this->factory()->create($this->spec('apex_event', 'vvja', 6));
+    $this->assertSame('apex_compose_apex_event_vvja_6', $this->captured['id']);
+    $this->captured = [];
 
-    $first = $factory->create($this->spec('apex_event', 'vvja', 6));
-    $firstId = $this->captured['id'];
-    $second = $factory->create($this->spec('apex_event', 'vvja', 6));
+    $reused = $this->factory(existingDisplays: ['default' => [], 'block_1' => []])
+      ->create($this->spec('apex_event', 'vvja', 6));
 
-    $this->assertSame($firstId, $this->captured['id'], 'The id is not a pure '
-      . 'function of the spec, so building twice would leave two Views behind '
-      . 'and the delete-then-create in the factory would stop working.');
-    $this->assertSame($first, $second);
-    $this->assertTrue($this->deleted, 'A colliding View was not deleted before '
-      . 'creating, so repeated Builds accumulate config entities.');
-    $this->assertSame('apex_cmp_event_vvja_6', $firstId);
+    $this->assertSame($created, $reused, 'The id is not a pure function of the '
+      . 'spec, so building twice would leave two Views behind.');
+    $this->assertSame([], $this->captured, 'A second View was created.');
+    $this->assertFalse($this->touched, 'The existing View was deleted or saved, '
+      . 'so a site builder\'s change to it can be lost.');
+  }
+
+  /**
+   * An existing View that lost its block display is reported as unusable.
+   */
+  public function testAnExistingViewWithoutItsBlockDisplayReturnsNull(): void {
+    $factory = $this->factory(existingDisplays: ['default' => [], 'page_1' => []]);
+
+    $this->assertNull($factory->create($this->spec('apex_event', 'vvja', 6)));
+    $this->assertSame([], $this->captured);
+    $this->assertFalse($this->touched);
+  }
+
+  /**
+   * A disabled View shows nothing, so it is reported as unusable.
+   */
+  public function testDisabledViewReturnsNull(): void {
+    $factory = $this->factory(existingDisplays: ['default' => [], 'block_1' => []], enabled: FALSE);
+
+    $this->assertNull($factory->create($this->spec('apex_event', 'vvja', 6)));
+    $this->assertSame([], $this->captured);
+    $this->assertFalse($this->touched);
+  }
+
+  /**
+   * Two content types never meet on one View.
+   *
+   * The View filters on one type, so a site's own "event" next to
+   * "apex_event" would otherwise show the wrong content. Views made before
+   * this rule are named apex_cmp_* without the "apex_" of the type, so their
+   * ids say nothing certain about the type and must never be reused.
+   */
+  public function testContentTypesNeverShareOneView(): void {
+    $this->factory()->create($this->spec('apex_event', 'vvja', 6));
+    $apex = $this->captured['id'];
+    $this->factory()->create($this->spec('event', 'vvja', 6));
+
+    $this->assertNotSame($apex, $this->captured['id']);
+    $this->assertStringStartsNotWith('apex_cmp_', (string) $apex);
+    $this->assertStringStartsNotWith('apex_cmp_', (string) $this->captured['id']);
   }
 
   /**
@@ -80,7 +125,7 @@ final class ViewBlockFactoryTest extends TestCase {
     $factory->create($this->spec("apex_ev../ent<x>'\" 9", 'vvja', 6));
 
     $this->assertMatchesRegularExpression(
-      '/^apex_cmp_[a-z0-9_]+_vvja_6$/',
+      '/^apex_compose_[a-z0-9_]+_vvja_6$/',
       (string) $this->captured['id'],
       'A bundle string containing path or quote characters reached the View '
       . 'id unsanitized. ViewSpecValidator makes that unreachable today; this '
@@ -182,13 +227,15 @@ final class ViewBlockFactoryTest extends TestCase {
   /**
    * Builds a factory whose storage records what it is asked to create.
    *
-   * @param bool $existing
-   *   Whether a View with the same id already exists.
+   * @param array<string, mixed>|null $existingDisplays
+   *   The displays of an existing View with the same id, or NULL for none.
+   * @param bool $enabled
+   *   Whether that existing View is enabled.
    *
    * @return \Drupal\apex_builder_compose\Service\Vvj\ViewBlockFactory
    *   The factory.
    */
-  private function factory(bool $existing = FALSE): ViewBlockFactory {
+  private function factory(?array $existingDisplays = NULL, bool $enabled = TRUE): ViewBlockFactory {
     $created = $this->createMock(EntityInterface::class);
     $created->method('save')->willReturn(1);
 
@@ -201,10 +248,17 @@ final class ViewBlockFactoryTest extends TestCase {
       },
     );
 
-    if ($existing) {
-      $old = $this->createMock(EntityInterface::class);
+    if ($existingDisplays !== NULL) {
+      $old = $this->createMock(ConfigEntityInterface::class);
+      $old->method('get')->with('display')->willReturn($existingDisplays);
+      $old->method('status')->willReturn($enabled);
       $old->method('delete')->willReturnCallback(function (): void {
-        $this->deleted = TRUE;
+        $this->touched = TRUE;
+      });
+      $old->method('save')->willReturnCallback(function (): int {
+        $this->touched = TRUE;
+
+        return 2;
       });
       $storage->method('load')->willReturn($old);
     }

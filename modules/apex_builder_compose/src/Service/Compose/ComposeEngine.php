@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace Drupal\apex_builder_compose\Service\Compose;
 
+use Drupal\apex_builder_compose\Exception\PageRefusedException;
 use Drupal\apex_builder_compose\Exception\TextFormatRefusedException;
 use Drupal\apex_builder_compose\FieldRole;
 use Drupal\apex_builder_compose\Model\PageSpec;
 use Drupal\apex_builder_compose\Model\SectionSpec;
+use Drupal\apex_builder_compose\Model\ViewSpec;
+use Drupal\apex_builder_compose\PageRefusal;
 use Drupal\apex_builder_compose\Service\Media\PlaceholderMediaProviderInterface;
 use Drupal\apex_builder_compose\Service\Registry\FieldClassifierInterface;
 use Drupal\apex_builder_compose\Service\Vvj\ViewBlockFactoryInterface;
+use Drupal\content_moderation\ContentModerationState;
+use Drupal\content_moderation\StateTransitionValidationInterface;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -64,6 +69,13 @@ final class ComposeEngine implements ComposeEngineInterface {
   private int $imageSlot = 0;
 
   /**
+   * The lists the compose in progress could not make.
+   *
+   * @var list<string>
+   */
+  private array $missingLists = [];
+
+  /**
    * Constructs a ComposeEngine.
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
@@ -78,6 +90,8 @@ final class ComposeEngine implements ComposeEngineInterface {
    *   Reads each section's field definitions to resolve text formats.
    * @param \Drupal\Core\Session\AccountInterface $currentUser
    *   The account composing, whose format access decides the text format.
+   * @param \Drupal\content_moderation\StateTransitionValidationInterface|null $transitionValidation
+   *   Says which states the account may use; NULL without Content Moderation.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -86,6 +100,7 @@ final class ComposeEngine implements ComposeEngineInterface {
     private readonly ViewBlockFactoryInterface $viewFactory,
     private readonly EntityFieldManagerInterface $entityFieldManager,
     private readonly AccountInterface $currentUser,
+    private readonly ?StateTransitionValidationInterface $transitionValidation = NULL,
   ) {}
 
   /**
@@ -99,11 +114,15 @@ final class ComposeEngine implements ComposeEngineInterface {
       ));
     }
 
-    // Resolve every text format first: a refusal must come before any save.
+    // Every refusal must come before any save.
+    $this->refuseSharedLanguages($node, $append);
     $this->formats = [];
     $this->resolveFormats($spec->sections, $this->usableFormats());
 
+    $this->startUnpublished($node);
+
     $this->imageSlot = 0;
+    $this->missingLists = [];
     $paragraphs = [];
     foreach ($spec->sections as $section) {
       $paragraphs[] = $this->buildParagraph($section);
@@ -122,6 +141,86 @@ final class ComposeEngine implements ComposeEngineInterface {
     $node->save();
 
     return $node;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function missingLists(): array {
+    return $this->missingLists;
+  }
+
+  /**
+   * Refuses a build that would change the other languages.
+   *
+   * A site can switch translation off per field. The languages then share one
+   * value, so sections built for one replace the sections of all, the original
+   * language included, and a new translation can only be a draft by taking the
+   * live page offline. Adding sections in the original language stays possible:
+   * it does what adding one by hand does.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The page, in the language being built.
+   * @param bool $append
+   *   TRUE when sections are added, FALSE when they are replaced.
+   *
+   * @throws \Drupal\apex_builder_compose\Exception\PageRefusedException
+   *   When the build would change the other languages.
+   */
+  private function refuseSharedLanguages(NodeInterface $node, bool $append): void {
+    if (count($node->getTranslationLanguages()) > 1
+      && !($append && $node->isDefaultTranslation())
+      && !$node->get(self::HOST_FIELD)->getFieldDefinition()->isTranslatable()) {
+      throw new PageRefusedException(PageRefusal::SharedSections);
+    }
+    if ($node->isNewTranslation()
+      && $node->isPublished()
+      && !$node->get('status')->getFieldDefinition()->isTranslatable()) {
+      throw new PageRefusedException(PageRefusal::SharedStatus);
+    }
+  }
+
+  /**
+   * Makes a new page, or a new translation, start unpublished.
+   *
+   * Content Moderation sets the published status from the moderation state on
+   * save, so in a workflow that starts published the state has to change, not
+   * only the status. A translation starts with the state of its source, so it
+   * always goes to 'draft', a state every moderation workflow has.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The page about to be saved.
+   *
+   * @throws \Drupal\apex_builder_compose\Exception\PageRefusedException
+   *   When the account may not use the draft state. Core's node form refuses
+   *   the same.
+   */
+  private function startUnpublished(NodeInterface $node): void {
+    if (!$node->isNew() && !$node->isNewTranslation()) {
+      return;
+    }
+
+    $state = $node->hasField('moderation_state')
+      ? $node->get('moderation_state')->value
+      : NULL;
+    if ($state === NULL) {
+      $node->setUnpublished();
+      return;
+    }
+
+    $allowed = [];
+    foreach ($this->transitionValidation?->getValidTransitions($node, $this->currentUser) ?? [] as $transition) {
+      $allowed[$transition->to()->id()] = $transition->to();
+    }
+    $initial = $node->isNew() ? ($allowed[$state] ?? NULL) : NULL;
+    $target = $initial instanceof ContentModerationState && !$initial->isPublishedState()
+      ? $state
+      : 'draft';
+    if (!isset($allowed[$target])) {
+      throw new PageRefusedException(PageRefusal::NoDraft);
+    }
+    // Setting the state sets the published status with it.
+    $node->set('moderation_state', $target);
   }
 
   /**
@@ -284,6 +383,7 @@ final class ComposeEngine implements ComposeEngineInterface {
     }
     $ref = $this->viewFactory->create($section->view);
     if ($ref === NULL) {
+      $this->missingLists[] = $this->listName($section->view);
       return;
     }
 
@@ -299,6 +399,20 @@ final class ComposeEngine implements ComposeEngineInterface {
         return;
       }
     }
+    $this->missingLists[] = $this->listName($section->view);
+  }
+
+  /**
+   * Names a list and its View, for a message.
+   *
+   * @param \Drupal\apex_builder_compose\Model\ViewSpec $spec
+   *   The view spec.
+   *
+   * @return string
+   *   The content type, the pattern and the machine name of the View.
+   */
+  private function listName(ViewSpec $spec): string {
+    return sprintf('%s %s (%s)', $spec->sourceBundle, $spec->pattern->label, $spec->viewId());
   }
 
   /**

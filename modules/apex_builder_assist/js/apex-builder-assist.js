@@ -61,10 +61,110 @@
   };
 
   /**
-   * Fills a taxonomy field's widget with suggested terms.
+   * Splits an autocomplete-tags value into its tags.
    *
-   * Detects the widget from the DOM: an autocomplete-tags text input takes
-   * "Name (id)" references; a select takes the matching option values.
+   * Follows core's Tags::explode(): a tag holding a comma or a quote is wrapped
+   * in quotes, with inner quotes doubled.
+   *
+   * @param {string} value
+   *   The input's value.
+   *
+   * @return {Array<string>}
+   *   The tags, without their quoting.
+   */
+  const splitTags = (value) =>
+    Array.from(
+      value.matchAll(/(?:^|,\s*)("[^"]*(?:""[^"]*)*"|[^",]*)/g),
+      (match) =>
+        match[1]
+          .replace(/^"(.*)"$/, '$1')
+          .replace(/""/g, '"')
+          .trim(),
+    ).filter(Boolean);
+
+  /**
+   * Quotes one tag the way core's Tags::encode() does.
+   *
+   * @param {string} tag
+   *   The tag.
+   *
+   * @return {string}
+   *   The tag, quoted when it holds a comma or a quote.
+   */
+  const encodeTag = (tag) =>
+    /[",]/.test(tag) ? `"${tag.replace(/"/g, '""')}"` : tag;
+
+  /**
+   * Adds suggested terms to a tags input, after the tags already in it.
+   *
+   * @param {HTMLInputElement} input
+   *   The autocomplete-tags input.
+   * @param {Array<{id: number, name: string}>} terms
+   *   The suggested terms.
+   */
+  const addTags = (input, terms) => {
+    const chosen = splitTags(input.value);
+    // The editor may have typed a name without picking the suggestion, so a
+    // term counts as chosen by its id or by its bare name.
+    const isChosen = (term) =>
+      chosen.some(
+        (tag) =>
+          tag.endsWith(` (${term.id})`) ||
+          tag.toLowerCase() === term.name.toLowerCase(),
+      );
+    const added = terms
+      .filter((term) => !isChosen(term))
+      .map((term) => `${term.name} (${term.id})`);
+    if (added.length === 0) {
+      return;
+    }
+    // What the editor typed is kept as it is; only the separator is ours.
+    const typed = input.value.replace(/[\s,]+$/, '');
+    input.value = [typed, ...added.map(encodeTag)].filter(Boolean).join(', ');
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  /**
+   * Selects suggested terms, keeping every option already selected.
+   *
+   * @param {HTMLSelectElement} select
+   *   The select element.
+   * @param {Array<{id: number, name: string}>} terms
+   *   The suggested terms.
+   */
+  const addOptions = (select, terms) => {
+    const isNone = (value) => value === '' || value === '_none';
+    // A single select holds one term: never swap the editor's for ours.
+    if (!select.multiple && !isNone(select.value)) {
+      return;
+    }
+    const ids = terms.map((term) => String(term.id));
+    const options = Array.from(select.options);
+    const matches = options.filter((option) => ids.includes(option.value));
+    if (matches.length === 0) {
+      return;
+    }
+    if (select.multiple) {
+      options
+        .filter((option) => isNone(option.value))
+        .forEach((option) => {
+          option.selected = false;
+        });
+      matches.forEach((option) => {
+        option.selected = true;
+      });
+    } else {
+      matches[0].selected = true;
+    }
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  /**
+   * Adds suggested terms to a taxonomy field's widget.
+   *
+   * Terms the editor already chose always stay. Detects the widget from the
+   * DOM: an autocomplete-tags text input takes "Name (id)" references; a select
+   * takes the matching option values.
    *
    * @param {string} field
    *   The field machine name.
@@ -74,19 +174,14 @@
   const fillTaxonomy = (field, terms) => {
     const tags = document.querySelector(`input[name="${field}[target_id]"]`);
     if (tags) {
-      tags.value = terms.map((t) => `${t.name} (${t.id})`).join(', ');
-      tags.dispatchEvent(new Event('change', { bubbles: true }));
+      addTags(tags, terms);
       return;
     }
     const select = document.querySelector(
       `select[name="${field}[]"], select[name="${field}"]`,
     );
     if (select) {
-      const ids = terms.map((t) => String(t.id));
-      Array.from(select.options).forEach((option) => {
-        option.selected = ids.includes(option.value);
-      });
-      select.dispatchEvent(new Event('change', { bubbles: true }));
+      addOptions(select, terms);
       return;
     }
     terms.forEach((t) => {
@@ -132,9 +227,13 @@
    *   Machine name => { label, text } for each drafted field.
    * @param {object} taxonomy
    *   Machine name => { label, terms: [{id, name}] } for suggested terms.
+   * @param {?HTMLElement} host
+   *   The element to render into.
+   * @param {?HTMLElement} trigger
+   *   The button that asked for the draft: Regenerate presses it again, and it
+   *   takes the focus after Accept.
    */
-  const renderPreview = (fields, taxonomy) => {
-    const host = document.querySelector('.apex-builder-studio__preview');
+  const renderPreview = (fields, taxonomy, host, trigger) => {
     if (!host) {
       return;
     }
@@ -188,22 +287,16 @@
         if (Drupal.announce) {
           Drupal.announce(Drupal.t('Draft applied to the form.'));
         }
-        const generate = document.querySelector(
-          '.apex-builder-studio__generate',
-        );
-        if (generate) {
-          generate.focus();
+        if (trigger) {
+          trigger.focus();
         }
       }),
     );
     foot.appendChild(
       button(Drupal.t('Regenerate'), 'regenerate', () => {
-        const generate = document.querySelector(
-          '.apex-builder-studio__generate',
-        );
-        if (generate) {
-          generate.dispatchEvent(new MouseEvent('mousedown'));
-          generate.click();
+        if (trigger) {
+          trigger.dispatchEvent(new MouseEvent('mousedown'));
+          trigger.click();
         }
       }),
     );
@@ -211,19 +304,45 @@
   };
 
   /**
-   * Ajax command: fill one field directly (per-field Improve).
+   * Ajax command: offer new text for one field (per-field Improve).
+   *
+   * The text is shown for review under the Improve button; the field changes
+   * only when the editor accepts it.
    *
    * @param {Drupal.Ajax} ajax
-   *   The ajax object.
+   *   The ajax object; its element is the Improve button.
    * @param {object} response
    *   The command payload with `field` and `value`.
    */
   Drupal.AjaxCommands.prototype.apexBuilderAssistFill = (ajax, response) => {
-    fillField(response.field, response.value);
-    // The field content changes in place, without moving focus; announce it so
-    // assistive-technology users know the Improve completed (WCAG 4.1.3).
+    const trigger = ajax.element;
+    let host = trigger.nextElementSibling;
+    if (!host || !host.classList.contains('apex-builder-assist__preview')) {
+      host = document.createElement('div');
+      host.className = 'apex-builder-assist__preview';
+      trigger.after(host);
+    }
+    const input = document.querySelector(
+      `[name="${response.field}[0][value]"]`,
+    );
+    const label =
+      input && input.labels && input.labels.length > 0
+        ? input.labels[0].textContent.trim()
+        : response.field;
+    renderPreview(
+      { [response.field]: { label, text: response.value } },
+      {},
+      host,
+      trigger,
+    );
+    // The preview appears without moving focus; announce it so assistive
+    // technology users know the Improve completed (WCAG 4.1.3).
     if (Drupal.announce) {
-      Drupal.announce(Drupal.t('Field updated with the AI suggestion.'));
+      Drupal.announce(
+        Drupal.t(
+          'Suggestion ready. Review it below the button before applying.',
+        ),
+      );
     }
   };
 
@@ -236,6 +355,11 @@
    *   The command payload with `fields`.
    */
   Drupal.AjaxCommands.prototype.apexBuilderAssistPreview = (ajax, response) => {
-    renderPreview(response.fields, response.taxonomy);
+    renderPreview(
+      response.fields,
+      response.taxonomy,
+      document.querySelector('.apex-builder-studio__preview'),
+      document.querySelector('.apex-builder-studio__generate'),
+    );
   };
 })(Drupal);
